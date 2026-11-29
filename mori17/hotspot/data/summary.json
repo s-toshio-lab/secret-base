@@ -1,0 +1,18 @@
+{
+  "period_label": "2010-2020",
+  "metric_label": "A/H",
+  "years": [
+    "2010",
+    "2015",
+    "2020"
+  ],
+  "new_count": 0,
+  "intensifying_count": 0,
+  "wasserstein_shift_km": 0.09808516806763841,
+  "overlap_risk_count": 0,
+  "overlap_threshold_pct": 0.0,
+  "z_crit": 1.959963984540054,
+  "n_districts": 79,
+  "top_k": 8,
+  "proj_crs": "EPSG:32653"
+}
