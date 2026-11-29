@@ -9,6 +9,9 @@
 - method.html：分析手法
 - sources.html：出典・参考資料
 - seisaku.html：制作手法・このサイトについて（注記）
+- spec-en.html：Specification overview（英語の仕様概要）
+- spec-zh-hant.html：規格概要（繁體中文の仕様概要）
+- SPEC.md：仕様概要（英語・繁體中文）
 - fukuroi.html：袋井市オープンデータ ダッシュボード
 - mori.html：森町オープンデータ ダッシュボード
 - kakegawa.html：掛川市オープンデータ ダッシュボード

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="虛擬街いわた開放資料分析網站的規格概要：資料結構、數式與輕量化的工夫。">
+<title>規格概要 | 虛擬街いわた開放資料分析</title>
+<style>
+:root{--fg:#222;--bg:#fff;--muted:#666;--line:#e5e5e5;--accent:#14365e;--navy:#14365e;--navy-pale:#eef2f7;--max:720px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8;font-size:16px}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0;flex-wrap:wrap;gap:8px}
+.nav a{color:var(--fg);text-decoration:none}
+.nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+main{padding:24px 0 48px}
+h1{font-size:1.5rem;line-height:1.4;margin:16px 0}
+h2{font-size:1.2rem;margin-top:32px;border-left:4px solid var(--accent);padding-left:10px}
+.card{border:1px solid var(--line);padding:16px;margin:16px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:0.95rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:left}
+.note{color:var(--muted);font-size:0.9rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:0.9rem;padding:16px 0 32px}
+th{background:var(--navy-pale)}
+.gnav{background:var(--navy);color:#fff}
+.gnav .wrap{display:flex;flex-wrap:wrap;gap:2px}
+.gnav a{color:#fff;text-decoration:none;font-size:.85rem;padding:9px 10px}
+.gnav a:hover{background:rgba(255,255,255,.14)}
+.gnav a[aria-current="page"]{background:rgba(255,255,255,.2);font-weight:700}
+.more{font-size:.9rem;margin-top:16px}
+.more a{color:var(--accent);font-weight:600}
+@media(max-width:560px){.wrap{padding:0 12px}table{font-size:0.85rem}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<nav class="gnav" aria-label="網站選單">
+<div class="wrap">
+<a href="index.html">トップ</a>
+<a href="method.html">分析手法</a>
+<a href="sources.html">出典・参考資料</a>
+<a href="seisaku.html">制作手法</a>
+<a href="links.html">リンク集</a>
+</div>
+</nav>
+<header>
+<div class="wrap nav">
+<a href="index.html"><strong>仮想街いわたオープンデータ分析</strong></a>
+</div>
+</header>
+
+<main id="top" class="wrap">
+<h1>規格概要</h1>
+<p>本頁將這個開放資料分析專案的技術規格整理為三個部分：資料結構、數式、輕量化的工夫。以下內容全部依據本網站與其儲存庫既有的頁面與文件撰寫，未記載的手法並未使用。</p>
+<p class="note">本專案為完全由個人進行的技術驗證，不接受行政機關或企業的委託與資金提供，也不以業務提案或陳情為目的。評價與討論的對象，僅限於資料結構、數式的妥當性、Web 輕量化等技術領域。</p>
+<p class="note">其他語言：<a href="spec-en.html">English version</a> / <a href="method.html">日本語（分析手法）</a></p>
+
+<section id="data" aria-labelledby="data-h">
+<h2 id="data-h">1. 資料結構</h2>
+<p>輸入資料全部是公開的開放資料：市町村開放資料（經由 LinkData）、各市官方網站、總務省住宅・土地統計調査（e-Stat），以及國土交通省 PLATEAU 3D 都市模型。各頁面均標明出典，並將公開資料與本站自行分析的結果明確區分。</p>
+<ul>
+<li>頁面將資料直接內嵌在單一 HTML 檔案中。儀表板（Dashboard）在頁面內即時彙總內嵌資料，不經由伺服器端處理。</li>
+<li>いわた儀表板的總人口與總戶數，是 299 筆町別資料的合計。年齡結構以 5 歲為一組、按性別區分（共 21 個區分）。避難所數量是指定避難所資料 43 筆的件數。</li>
+<li>分析報告以「提問 → 假設 → 驗證 → 結論」的固定形式，涵蓋 17 個主題。基準為 2022 年（人口 167,663 人）。每個主題的輸入資料、彙總資料與後設資料（出典、對象年度、轉換規則）都與報告一併保存。</li>
+<li>某個主題不存在資料時，結果會明記為「無法判定」，不會以推測補齊。未來推計是線性外推的參考值，並非官方推計。</li>
+<li>熱點地圖以小地域為分析單位，指標為 A/H：戶數（A）除以人口總數（H）。A/H 愈高，代表每戶的人數愈少（家戶規模愈小）。熱點偵測使用 Gi* 統計量，分布的移動則以 Wasserstein 距離量測，比較 2010 年與 2020 年。</li>
+</ul>
+</section>
+
+<section id="formulas" aria-labelledby="formulas-h">
+<h2 id="formulas-h">2. 數式</h2>
+<p>數式清單是候選清單：數式本身是否成立，與目前手邊的資料是否真的能計算，是分開看待的。代表性的數式如下：</p>
+<table>
+<tr><th>指標</th><th>數式</th></tr>
+<tr><td>高齡化率</td><td>P<sub>65+</sub> / P × 100</td></tr>
+<tr><td>扶養比（從屬人口指數）</td><td>(P<sub>0-14</sub> + P<sub>65+</sub>) / P<sub>15-64</sub> × 100</td></tr>
+<tr><td>設施密度</td><td>D<sub>f</sub> = N<sub>f</sub> / A</td></tr>
+<tr><td>每人口設施數</td><td>N<sub>f</sub> / P × 1,000（醫院、圖書館、公園以 × 10,000 計）</td></tr>
+<tr><td>產業特化係數（區位商）</td><td>(E<sub>i</sub> / E) / (E<sub>ri</sub> / E<sub>r</sub>)</td></tr>
+<tr><td>變異係數</td><td>CV = σ / μ</td></tr>
+<tr><td>可及距離</td><td>d<sub>i</sub> = min<sub>j</sub> d(i, j)</td></tr>
+<tr><td>可及圈人口率</td><td>P<sub>圈內</sub> / P × 100</td></tr>
+<tr><td>家戶比率（熱點指標）</td><td>A / H（戶數 / 人口總數）</td></tr>
+<tr><td>增減率</td><td>(P<sub>t</sub> − P<sub>0</sub>) / P<sub>0</sub> × 100</td></tr>
+<tr><td>年平均增減率</td><td>(P<sub>t</sub> / P<sub>0</sub>)<sup>1/n</sup> − 1</td></tr>
+</table>
+<p>符號：P = 人口，P<sub>i</sub> = 按屬性或地區區分的人口，N = 設施數或事業所數，A = 面積，H = 住宅數或戶數（依指標定義），σ = 標準差，μ = 平均，t = 時點，n = 經過年數。</p>
+<p>實作時的共通檢查規則：</p>
+<ul>
+<li>分母為 0 或缺漏時，不進行計算。</li>
+<li>比率的單位必須明示（%、每千人件數、每萬人件數等）。</li>
+<li>面積單位必須統一（ha、km²、m²）。</li>
+<li>比較的年度、地區區分與母體人口必須一致。</li>
+<li>原始資料中不存在的數值，不以推測補完。</li>
+<li>每個算出值都要記錄所用的資料、出典與計算條件。</li>
+<li>相關性不代表因果關係。</li>
+</ul>
+</section>
+
+<section id="lightweight" aria-labelledby="lightweight-h">
+<h2 id="lightweight-h">3. 輕量化的工夫</h2>
+<ul>
+<li>每個頁面都是單一靜態 HTML 檔案，CSS 內嵌。原則上不使用 JavaScript、不載入外部資源、沒有廣告、沒有流量分析。即使停用 JavaScript，頁面仍可閱讀。</li>
+<li>資料內嵌在頁面本身，檢視時不需要呼叫 API，也不需要伺服器端彙總。</li>
+<li>事前彙總：不需要在瀏覽器即時計算的數值，先計算好再以最終數字內嵌。運用這項工夫後，其中一個儀表板頁面從 420,197 位元組縮減到 7,093 位元組，改為純顯示專用，且所有顯示數值都已核對與原版一致。</li>
+<li>明示的例外：儀表板頁面使用 CDN 上的 Tailwind 與 Chart.js；GIS 地圖從外部載入 Leaflet 與地圖圖磚。</li>
+<li>託管於 GitHub Pages，公開頁面沒有建置步驟。</li>
+<li>製作由 AI 代理依工程分工（Research、Data Engineering、Analysis、Design、Development、Quality Assurance）。人類負責目的設定與最終判斷、數值核對與公開前檢查；未經人類檢查，不會公開。</li>
+</ul>
+</section>
+
+<p class="more">▶ 相關頁面：<a href="method.html">分析手法（日文）</a> / <a href="seisaku.html">制作手法（日文）</a> / <a href="sources.html">出典・参考資料（日文）</a></p>
+</main>
+
+<footer>
+<div class="wrap">
+<p>© 2026 超輕量網站 | 本頁依據本站既有頁面撰寫 | 單一 HTML 構成</p>
+</div>
+</footer>
+</body>
+</html>
