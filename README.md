@@ -1,14 +1,23 @@
+<div align="center">
+
 # secret-base
 
-![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen) ![更新](https://img.shields.io/badge/最終更新-2026--12--03-blue) ![構成](https://img.shields.io/badge/構成-静的HTML-orange) ![JS](https://img.shields.io/badge/JS-原則なし-lightgrey) ![広告](https://img.shields.io/badge/広告・解析-なし-red)
+![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最終更新-2026--12--03-blue?style=for-the-badge) ![構成](https://img.shields.io/badge/静的HTML-単一ファイル-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則なし-lightgrey?style=for-the-badge) ![広告](https://img.shields.io/badge/広告・解析-なし-red?style=for-the-badge)
+
+**1990年代の個人ホームページ文化 × 公開オープンデータ分析**
+
+[公開サイト](https://s-toshio-lab.github.io/secret-base/) · [ダッシュボード](https://s-toshio-lab.github.io/secret-base/dashboard.html) · [データ置き場](https://s-toshio-lab.github.io/secret-base/data.html)
+
+</div>
 
 1990年代の個人ホームページ文化を再現した管理人ページと、静岡県西部などの公開オープンデータ分析で構成する個人の実験プロジェクトです。
-
-公開サイト: https://s-toshio-lab.github.io/secret-base/
 
 > 本サイトの数値・分析は公開オープンデータに基づく個人の試算です。自治体の公式見解ではありません。
 
 ## ページ一覧
+
+<details>
+<summary>主要ページ（クリックで展開）</summary>
 
 | ページ | 内容 |
 |---|---|
@@ -18,18 +27,36 @@
 | towns.html / themes.html | 町別・テーマ別 分析 |
 | links.html | サイト内リンク集 |
 | method.html / sources.html | 分析手法・出典 |
-| seisaku.html | 制作手法・このサイトについて |
-| fukuroi.html / mori.html / kakegawa.html | 袋井市・森町・掛川市 ダッシュボード |
+
+</details>
+
+<details>
+<summary>地域ダッシュボード</summary>
+
+| ページ | 内容 |
+|---|---|
+| fukuroi.html / mori.html / kakegawa.html | 袋井市・森町・掛川市 |
 | xx17/（iwata・fukuroi・kakegawa・kikugawa・kosai・mori・omaezaki・fujieda・shimada） | 17テーマ別ページ群 |
 | elderly-map.html | 高齢者マップ分析 |
-| kanji-ai*.html | 漢字AIシリーズ |
 | lab/ | 気候・公共施設アクセス分析 |
 | akiya/ | 空き家・住宅ストック統合分析（8画面） |
+
+</details>
+
+<details>
+<summary>読みもの・ツール</summary>
+
+| ページ | 内容 |
+|---|---|
+| kanji-ai*.html | 漢字AIシリーズ |
 | showcase.html | Web Tech Showcase 2026（技術デモ集） |
 | qc-tool.html | QC Analysis Tool v2 |
 | teigen.html | 製造業への提言 |
 | hdbe.html | 尊厳境界倫理モデル（HDBE） |
+| seisaku.html | 制作手法・このサイトについて |
 | spec-en.html / spec-zh-hant.html / SPEC.md | 仕様概要（英・繁體中文） |
+
+</details>
 
 ## 証明（このサイトの作り方）
 
