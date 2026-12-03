@@ -4,107 +4,55 @@
 <title>仮想街いわた 不動産マップ（500mメッシュ）</title>
 <meta name="description" content="仮想街いわたの500m四方ごとの不動産マップ。公開されている統計だけを使っています。">
 <style>
-:root{
-  --bg-color:#000033;
-  --panel-bg:#c0c0c0;
-  --window-title-bg:navy;
-  --window-title-color:#ffffff;
-  --text-color:#000000;
-  --link-color:#0000ee;
-  --visited-color:#551a8b;
-  --hover-bg:#ffff00;
-  --border-light:#ffffff;
-  --border-dark:#808080;
-  --border-shadow:#404040;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  color:var(--text-color);
-  background-color:var(--bg-color);
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><rect width='20' height='20' fill='%23000033'/><circle cx='2' cy='2' r='1' fill='%23ffffff'/><circle cx='12' cy='15' r='0.8' fill='%238888aa'/></svg>");
-  font-family:"MS P Gothic","ＭＳ Ｐゴシック",Osaka,Arial,sans-serif;
-  font-size:15px;
-  line-height:1.5;
-}
-a{color:var(--link-color);text-decoration:underline}
-a:visited{color:var(--visited-color)}
-a:hover{color:#ff0000;background-color:var(--hover-bg)}
-.site-shell{
-  max-width:980px;
-  margin:12px auto;
-  padding:8px;
-  background-color:#000066;
-  border:4px ridge #ffffff;
-}
-.site-header{
-  background:#ffffff;
-  border:3px inset #808080;
-  padding:14px;
-  margin-bottom:12px;
-}
-.sparkles{
-  text-align:center;
-  color:#cc00cc;
-  font-weight:bold;
-  letter-spacing:0.15em;
-  font-size:0.95rem;
-}
-h1{font-size:1.3rem;margin:6px 0 4px;color:#000080}
-.sub{font-size:12px;color:#333333;margin:0 0 8px}
-main{display:grid;grid-template-columns:7fr 3fr;gap:10px;align-items:start}
-.panel{
-  background-color:var(--panel-bg);
-  border:3px outset var(--border-light);
-  box-shadow:2px 2px 0px var(--border-shadow);
-  padding:10px;
-  margin-bottom:10px;
-}
-.panel h2{
-  margin:-10px -10px 10px -10px;
-  padding:6px 10px;
-  background:var(--window-title-bg);
-  color:var(--window-title-color);
-  font-size:1.05rem;
-  border-bottom:2px solid var(--border-dark);
-}
-canvas{width:100%;height:auto;display:block;border:2px inset #808080;background:#fff}
-.info{font-size:12px;color:#333333;margin-top:6px}
-.qbtn{
-  display:block;width:100%;margin:4px 0;padding:7px 9px;
-  background-color:var(--panel-bg);
-  border:3px outset var(--border-light);
-  box-shadow:1px 1px 0px var(--border-shadow);
-  cursor:pointer;font-size:13px;text-align:left;font-family:inherit;
-}
-.qbtn:active{border-style:inset}
-.qbtn.active{border-style:inset;background:#d4d4d4}
-.qbtn .row{display:flex;align-items:center;gap:8px}
-.qbtn .rule{font-size:11px;color:#444444;margin-top:3px}
-.dot{width:14px;height:14px;flex:none;border:1px solid #404040}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;background:#ffffff}
-th,td{border:1px solid #808080;padding:5px 6px;text-align:left}
-th{background:#000080;color:#ffffff}
-hr{border:none;border-top:2px groove #ffffff;margin:10px 0}
-.gauge{letter-spacing:2px;font-size:13px}
-.detail{background:#ffffff;border:2px inset #808080;padding:8px;font-size:13px;min-height:120px}
-.hint{font-size:11px;color:#555555}
-.gov{font-size:11px;color:#000000;background:#e8e8e8;border:2px groove #ffffff;padding:8px;margin-top:10px}
-.prof{font-size:11px;color:#333333;margin-top:8px}
-.trial{display:inline-block;font-size:12px;background:#ffff00;border:2px outset #ffffff;padding:2px 8px;margin-left:8px;vertical-align:middle;font-weight:bold}
-.banner{font-size:12px;background:#ffffe0;border:1px dashed #ff0000;padding:8px 10px;margin:0 0 8px}
-.hzlabel{font-size:12px;display:block;margin:0}
-.site-footer{
-  text-align:center;
-  background:#ffffff;
-  border:3px inset #808080;
-  padding:10px;
-  margin-top:12px;
-  font-size:0.85rem;
-}
-.site-footer p{margin:4px 0}
-.tiny{font-size:0.75rem;color:#666666}
-@media(max-width:860px){main{grid-template-columns:1fr}}
+  :root { --blue:#2E75B6; --orange:#ED7D31; --gray:#595959; --bg:#f7f9fc; --line:#d9e2ec; --text:#1f2933; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Yu Gothic","Meiryo",system-ui,sans-serif; color:var(--text); background:var(--bg); line-height:1.75; }
+  a { color:var(--blue); }
+  .site-shell { max-width:1080px; margin:0 auto; padding:0 20px 70px; }
+  .site-header { background:linear-gradient(135deg,#0f2f4f,#2E75B6); color:#fff; padding:32px 28px; margin:0 -20px 24px; border-radius:0 0 12px 12px; }
+  .sparkles { font-size:12px; letter-spacing:.08em; opacity:.9; }
+  .site-header h1 { font-size:26px; margin:8px 0; letter-spacing:.02em; }
+  .sub { font-size:14px; opacity:.92; margin:0; }
+  .trial { display:inline-block; background:rgba(255,255,255,.2); padding:3px 10px; border-radius:999px; font-size:12px; vertical-align:middle; margin-left:8px; font-weight:600; }
+  main { display:grid; grid-template-columns:7fr 3fr; gap:16px; align-items:start; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:16px; }
+  .panel h2 { font-size:18px; margin:0 0 16px; padding-left:12px; border-left:5px solid var(--orange); }
+  canvas { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; border-radius:8px; }
+  .info { font-size:12.5px; color:var(--gray); margin-top:8px; }
+  .hover-info { font-size:12.5px; color:var(--text); background:#eef4fa; border-left:4px solid var(--blue); padding:7px 10px; margin-top:8px; border-radius:0 8px 8px 0; min-height:34px; }
+  canvas:focus-visible { outline:3px solid rgba(46,117,182,.45); outline-offset:2px; }
+  #summary tr.sumrow { cursor:pointer; }
+  #summary tr.sumrow:hover { background:#eef4fa; }
+  #summary tr.active { background:#e8f1fb; font-weight:700; }
+  .usage { font-size:12px; color:var(--gray); margin:0 0 12px; padding:8px 10px; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  #filters { display:grid; gap:6px; }
+  .qbtn { display:block; width:100%; margin:0; padding:10px 12px 10px 14px; background:#fff; border:1px solid var(--line); border-left:4px solid transparent; border-radius:10px; cursor:pointer; font-size:13px; text-align:left; font-family:inherit; color:var(--text); transition:transform .15s,border-color .15s,background .15s,box-shadow .15s; }
+  .qbtn:hover { border-color:var(--blue); transform:translateY(-1px); box-shadow:0 4px 12px rgba(46,117,182,.12); }
+  .qbtn:focus-visible { outline:3px solid rgba(46,117,182,.35); outline-offset:2px; }
+  .qbtn.active { border-color:var(--blue); border-left-color:var(--blue); background:#eef4fa; font-weight:700; box-shadow:inset 0 0 0 1px var(--blue); }
+  .qbtn .row { display:flex; align-items:center; gap:9px; }
+  .qbtn .rule { font-size:11px; color:var(--gray); margin-top:2px; line-height:1.5; }
+  .qbtn .count { margin-left:auto; flex:none; min-width:46px; text-align:right; font:600 12px/1 "Courier New",monospace; color:var(--gray); }
+  .qbtn.active .count { color:var(--blue); }
+  .filter-clear { width:100%; margin:2px 0 4px; padding:8px 12px; border:1px dashed var(--line); border-radius:8px; background:transparent; color:var(--gray); font:inherit; font-size:12px; cursor:pointer; }
+  .filter-clear:hover:not(:disabled) { border-color:var(--blue); color:var(--blue); }
+  .filter-clear:disabled { opacity:.5; cursor:default; }
+  .dot { width:14px; height:14px; flex:none; border:1px solid rgba(0,0,0,.18); border-radius:4px; box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:10px; }
+  th,td { border-bottom:1px solid var(--line); padding:7px 8px; text-align:left; vertical-align:top; }
+  th { background:#eef4fa; font-weight:600; }
+  hr { border:none; border-top:1px solid var(--line); margin:14px 0; }
+  .gauge { letter-spacing:2px; font-size:13px; }
+  .detail { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; font-size:13px; min-height:120px; }
+  .hint { font-size:11.5px; color:var(--gray); }
+  .gov { font-size:12.5px; color:var(--text); background:#eef4fa; border-left:4px solid var(--blue); padding:10px 12px; margin-top:12px; border-radius:0 8px 8px 0; }
+  .prof { font-size:12.5px; color:var(--gray); margin-top:10px; }
+  .banner { font-size:12.5px; color:var(--text); background:#fff7ed; border-left:4px solid var(--orange); padding:10px 12px; margin:0 0 10px; border-radius:0 8px 8px 0; }
+  .hzlabel { font-size:12px; color:#fff; display:block; margin:0; padding:6px 0; }
+  .site-footer { text-align:center; color:var(--gray); font-size:12px; padding:20px 0 40px; border-top:1px solid var(--line); margin-top:20px; }
+  .site-footer p { margin:4px 0; }
+  .tiny { font-size:11.5px; color:var(--gray); }
+  @media(max-width:860px){ main { grid-template-columns:1fr; } }
 </style></head><body id="top">
 <div class="site-shell">
 <header class="site-header">
@@ -117,11 +65,13 @@ hr{border:none;border-top:2px groove #ffffff;margin:10px 0}
 <main>
 <section class="panel">
 <h2>◆ 地図 ◆</h2>
-<canvas id="m" width="700" height="460"></canvas>
+<canvas id="m" width="700" height="460" tabindex="0" aria-label="不動産マップ。マスをクリックすると詳細が表示されます"></canvas>
 <div id="info" class="info"></div>
+<div id="hoverInfo" class="hover-info" aria-live="polite">地図の上にマウスを置くとマスの概要がここに表示されます。</div>
 </section>
 <aside class="panel">
 <h2>◆ 色の意味と詳細 ◆</h2>
+<p class="usage">地図のマスをクリックすると詳細が表示されます。色ボタンか下の表の行で絞り込み、Esc で解除できます。</p>
 <div><strong>色で絞り込む（もう一度押すと解除）</strong></div>
 <div id="filters"></div>
 <table id="summary"><tr><th>色の名前</th><th>マスの数</th><th>割合</th></tr></table>
@@ -170,7 +120,7 @@ function applyMode(prof){ const b=document.getElementById("modebanner-text"), m=
  const tgl=document.getElementById("hzpri");
  const defOff=!prof || !prof.ui || !prof.ui.hazard_toggle || prof.ui.hazard_toggle.default!=="on";
  if(tgl){ tgl.checked=!defOff; HZPRI=tgl.checked;
-  tgl.addEventListener("change",()=>{HZPRI=tgl.checked;draw();summary();}); } }
+  tgl.addEventListener("change",()=>{HZPRI=tgl.checked;draw();summary();updateFilterUI();}); } }
 function applyProfile(prof){ try{
  const l={},ru={}; (prof.quadrants||[]).forEach(q=>{ l[q.color]=q.label; ru[q.color]=q.rule; });
  ["red","yellow","purple","green","gray"].forEach(k=>{ if(l[k]) LABEL[k]=l[k]; if(ru[k]) RULE[k]=ru[k]; }); }catch(e){} }
@@ -195,26 +145,39 @@ function draw(){ const c=document.getElementById("m"),x=c.getContext("2d");
   x.globalAlpha=1; x.lineWidth=hov?3:(watch?2.5:1.5); x.strokeStyle=hov?"#0F172A":(watch?"#6D28D9":"#FFFFFF"); x.stroke(); });
  document.getElementById("info").textContent="マスの数: "+FC.features.length+(FILTER?"（絞り込み: "+LABEL[FILTER]+"、他は薄く表示）":""); }
 function buildFilters(){ const d=document.getElementById("filters"); d.textContent="";
- ORDER.forEach(k=>{ const b=document.createElement("button"); b.className="qbtn"; b.dataset.k=k;
+ const cnt={}; FC.features.forEach(f=>{const k=dispColor(f);cnt[k]=(cnt[k]||0)+1;});
+ const clear=document.createElement("button"); clear.className="filter-clear"; clear.id="filterClear"; clear.type="button";
+ clear.addEventListener("click",()=>{FILTER=null;updateFilterUI();draw();});
+ d.appendChild(clear);
+ ORDER.forEach(k=>{ const b=document.createElement("button"); b.className="qbtn"; b.dataset.k=k; b.type="button";
   const row=document.createElement("div"); row.className="row";
-  const dot=document.createElement("span"); dot.className="dot"; dot.style.background=COL[k];
+  const dot=document.createElement("span"); dot.className="dot"; dot.style.background=COL[k]; dot.setAttribute("aria-hidden","true");
   const name=document.createElement("span"); name.textContent=LABEL[k];
-  row.appendChild(dot); row.appendChild(name); b.appendChild(row);
+  const count=document.createElement("span"); count.className="count"; count.textContent=(cnt[k]||0)+" マス";
+  row.appendChild(dot); row.appendChild(name); row.appendChild(count); b.appendChild(row);
   const rule=document.createElement("div"); rule.className="rule"; rule.textContent=RULE[k]||"";
   b.appendChild(rule);
-  b.addEventListener("click",()=>{FILTER=(FILTER===k?null:k);
-   d.querySelectorAll(".qbtn").forEach(e=>e.classList.toggle("active",e.dataset.k===FILTER)); draw();});
-  d.appendChild(b); }); }
+  b.addEventListener("click",()=>{FILTER=(FILTER===k?null:k);updateFilterUI();draw();});
+  d.appendChild(b); });
+ updateFilterUI(); }
+function updateFilterUI(){ const d=document.getElementById("filters");
+ const cnt={}; if(FC) FC.features.forEach(f=>{const k=dispColor(f);cnt[k]=(cnt[k]||0)+1;});
+ d.querySelectorAll(".qbtn").forEach(e=>{ const on=e.dataset.k===FILTER; e.classList.toggle("active",on); e.setAttribute("aria-pressed",on?"true":"false");
+  const c=e.querySelector(".count"); if(c) c.textContent=(cnt[e.dataset.k]||0)+" マス"; });
+ document.querySelectorAll("#summary .sumrow").forEach(r=>r.classList.toggle("active",r.dataset.k===FILTER));
+ const c=document.getElementById("filterClear"); if(c){ c.disabled=!FILTER; c.textContent=FILTER?"■ 絞り込みを解除（すべて表示）":"□ すべて表示中"; } }
 function summary(){ const t=document.getElementById("summary");
  while(t.rows.length>1) t.deleteRow(1);
  const n=FC.features.length, cnt={};
  FC.features.forEach(f=>{const dc=dispColor(f);cnt[dc]=(cnt[dc]||0)+1;});
  ORDER.forEach(k=>{ const c=cnt[k]||0, r=n?Math.round(c/n*100):0;
-  const tr=document.createElement("tr");
+  const tr=document.createElement("tr"); tr.className="sumrow"; tr.dataset.k=k; tr.title="クリックでこの色に絞り込み";
   const a=document.createElement("td"); a.textContent=LABEL[k];
   const b2=document.createElement("td"); b2.textContent=c;
   const c2=document.createElement("td"); c2.textContent=r+"%";
-  tr.appendChild(a); tr.appendChild(b2); tr.appendChild(c2); t.appendChild(tr); }); }
+  tr.appendChild(a); tr.appendChild(b2); tr.appendChild(c2);
+  tr.addEventListener("click",()=>{FILTER=(FILTER===k?null:k);updateFilterUI();draw();});
+  t.appendChild(tr); }); }
 function showDetail(i){ const d=document.getElementById("detail"); d.textContent="";
  if(i==null){d.textContent="地図のマスを選んでください。";return;}
  const f=FC.features[i], p=f.properties;
@@ -241,8 +204,10 @@ const cv=document.getElementById("m");
 function clearSel(){HOVER=null;showDetail(null);draw();}
 cv.addEventListener("click",e=>{const r=cv.getBoundingClientRect();const i=hit(e.clientX-r.left,e.clientY-r.top);HOVER=i;showDetail(i);draw();});
 cv.addEventListener("mousemove",e=>{const r=cv.getBoundingClientRect();const i=hit(e.clientX-r.left,e.clientY-r.top);
+ const h=document.getElementById("hoverInfo");
+ if(h) h.textContent=i!=null ? ("mesh_id: "+FC.features[i].properties.mesh_id+" ／ "+(LABEL[dispColor(FC.features[i])]||dispColor(FC.features[i]))) : "地図のマスにカーソルを合わせてください。";
  if(i!==HOVER){HOVER=i;if(i!=null)showDetail(i);draw();}});
-cv.addEventListener("mouseleave",()=>{HOVER=null;draw();});
+cv.addEventListener("mouseleave",()=>{HOVER=null;const h=document.getElementById("hoverInfo");if(h)h.textContent="地図の上にマウスを置くとマスの概要がここに表示されます。";draw();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){FILTER=null;
- document.querySelectorAll(".qbtn").forEach(x=>x.classList.remove("active"));clearSel();}});
+ updateFilterUI();clearSel();}});
 </script></body></html>

@@ -1,133 +1,88 @@
-<!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>不動産マップ 西部6市町（500mメッシュ）</title>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="仮想街いわた・かけがわ・もり・きくがわ・こさい・おまえざきの500m四方ごとの不動産マップ。公開されている統計だけを使っています。">
+<title>不動産マップ 西部6市町（500mメッシュ）</title>
 <style>
-:root{
-  --bg-color:#000033;
-  --panel-bg:#c0c0c0;
-  --window-title-bg:navy;
-  --window-title-color:#ffffff;
-  --text-color:#000000;
-  --link-color:#0000ee;
-  --visited-color:#551a8b;
-  --hover-bg:#ffff00;
-  --border-light:#ffffff;
-  --border-dark:#808080;
-  --border-shadow:#404040;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  color:var(--text-color);
-  background-color:var(--bg-color);
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><rect width='20' height='20' fill='%23000033'/><circle cx='2' cy='2' r='1' fill='%23ffffff'/><circle cx='12' cy='15' r='0.8' fill='%238888aa'/></svg>");
-  font-family:"MS P Gothic","ＭＳ Ｐゴシック",Osaka,Arial,sans-serif;
-  font-size:15px;
-  line-height:1.5;
-}
-a{color:var(--link-color);text-decoration:underline}
-a:visited{color:var(--visited-color)}
-a:hover{color:#ff0000;background-color:var(--hover-bg)}
-.site-shell{
-  max-width:980px;
-  margin:12px auto;
-  padding:8px;
-  background-color:#000066;
-  border:4px ridge #ffffff;
-}
-.site-header{
-  background:#ffffff;
-  border:3px inset #808080;
-  padding:14px;
-  margin-bottom:12px;
-}
-.sparkles{
-  text-align:center;
-  color:#cc00cc;
-  font-weight:bold;
-  letter-spacing:0.15em;
-  font-size:0.95rem;
-}
-h1{font-size:1.3rem;margin:6px 0 4px;color:#000080}
-.sub{font-size:12px;color:#333333;margin:0 0 8px}
-main{display:grid;grid-template-columns:7fr 3fr;gap:10px;align-items:start}
-.panel{
-  background-color:var(--panel-bg);
-  border:3px outset var(--border-light);
-  box-shadow:2px 2px 0px var(--border-shadow);
-  padding:10px;
-  margin-bottom:10px;
-}
-.panel h2{
-  margin:-10px -10px 10px -10px;
-  padding:6px 10px;
-  background:var(--window-title-bg);
-  color:var(--window-title-color);
-  font-size:1.05rem;
-  border-bottom:2px solid var(--border-dark);
-}
-canvas{width:100%;height:auto;display:block;border:2px inset #808080;background:#fff}
-.info{font-size:12px;color:#333333;margin-top:6px}
-.qbtn{
-  display:block;width:100%;margin:4px 0;padding:7px 9px;
-  background-color:var(--panel-bg);
-  border:3px outset var(--border-light);
-  box-shadow:1px 1px 0px var(--border-shadow);
-  cursor:pointer;font-size:13px;text-align:left;font-family:inherit;
-}
-.qbtn:active{border-style:inset}
-.qbtn.active{border-style:inset;background:#d4d4d4}
-.qbtn .row{display:flex;align-items:center;gap:8px}
-.qbtn .rule{font-size:11px;color:#444444;margin-top:3px}
-.dot{width:14px;height:14px;flex:none;border:1px solid #404040}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;background:#ffffff}
-th,td{border:1px solid #808080;padding:5px 6px;text-align:left}
-th{background:#000080;color:#ffffff}
-hr{border:none;border-top:2px groove #ffffff;margin:10px 0}
-.gauge{letter-spacing:2px;font-size:13px}
-.detail{background:#ffffff;border:2px inset #808080;padding:8px;font-size:13px;min-height:120px}
-.hint{font-size:11px;color:#555555}
-.gov{font-size:11px;color:#000000;background:#e8e8e8;border:2px groove #ffffff;padding:8px;margin-top:10px}
-.prof{font-size:11px;color:#333333;margin-top:8px}
-.trial{display:inline-block;font-size:12px;background:#ffff00;border:2px outset #ffffff;padding:2px 8px;margin-left:8px;vertical-align:middle;font-weight:bold}
-.banner{font-size:12px;background:#ffffe0;border:1px dashed #ff0000;padding:8px 10px;margin:0 0 8px}
-.hzlabel{font-size:12px;display:block;margin:0}
-.site-footer{
-  text-align:center;
-  background:#ffffff;
-  border:3px inset #808080;
-  padding:10px;
-  margin-top:12px;
-  font-size:0.85rem;
-}
-.site-footer p{margin:4px 0}
-.tiny{font-size:0.75rem;color:#666666}
-@media(max-width:860px){main{grid-template-columns:1fr}}
-</style></head><body id="top">
-<div class="site-shell">
-<header class="site-header">
-<div class="sparkles" aria-hidden="true">★☆★ 管理人の秘密基地 ・ ひみつラボ ★☆★</div>
-<h1>不動産マップ（500mメッシュ）西部6市町</h1>
-<p class="sub">仮想街いわたと西部の5市町、あわせて6市町の不動産マップです。土地の値段と、まちの様子を500m四方ごとに色で分けた地図です。4つの目安（地価の水準・人の増え減り・駅までの近さ・災害の危なさ）を0〜3の4段階に丸めて判定しています。個人の情報や、個別の建物・土地の情報は入っていません。外部のサーバーとの通信はしません。</p>
+  :root { --blue:#2E75B6; --orange:#ED7D31; --gray:#595959; --bg:#f7f9fc; --line:#d9e2ec; --text:#1f2933; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Yu Gothic","Meiryo",system-ui,sans-serif; color:var(--text); background:var(--bg); line-height:1.75; }
+  header { background:linear-gradient(135deg,#0f2f4f,#2E75B6); color:#fff; padding:56px 24px 44px; }
+  header .wrap { max-width:1080px; margin:0 auto; }
+  header h1 { margin:0 0 8px; font-size:32px; letter-spacing:.02em; }
+  header p { margin:0; opacity:.92; font-size:15px; }
+  .badge { display:inline-block; background:rgba(255,255,255,.18); padding:4px 10px; border-radius:999px; font-size:12px; margin-top:12px; }
+  main { max-width:1080px; margin:0 auto; padding:32px 20px 70px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:0 0 30px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .kpi .label { font-size:12.5px; color:var(--gray); }
+  .kpi .value { font-size:28px; font-weight:700; color:var(--blue); line-height:1.2; margin-top:4px; }
+  .kpi .sub { font-size:12px; color:var(--gray); margin-top:4px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin-bottom:24px; }
+  h2 { font-size:20px; margin:0 0 14px; padding-left:12px; border-left:5px solid var(--orange); }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  p { margin:0 0 12px; }
+  ul { margin:0 0 12px; padding-left:20px; }
+  li { margin:4px 0; }
+  .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin:16px 0; }
+  .city-card { display:block; padding:16px 18px; border:1px solid var(--line); border-left:5px solid var(--blue); border-radius:10px; background:#fff; color:var(--text); text-decoration:none; transition:transform .18s,box-shadow .18s,border-color .18s; }
+  .city-card:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(40,70,140,.14); border-color:var(--blue); }
+  .city-card:focus-visible { outline:3px solid rgba(46,117,182,.4); outline-offset:2px; }
+  .city-card .name { display:block; font-size:16px; font-weight:700; }
+  .city-card .meta { display:block; margin-top:5px; font-size:12.5px; color:var(--gray); }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; background:var(--blue); color:#fff; text-decoration:none; font-weight:600; font-size:14px; }
+  .btn.secondary { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+  .note { font-size:12.5px; color:var(--gray); }
+  footer { text-align:center; color:var(--gray); font-size:12px; padding:20px 0 40px; }
+  @media (max-width:720px){ header h1 { font-size:24px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>不動産マップ（500mメッシュ）西部6市町</h1>
+    <p>仮想街いわたと西部の5市町、あわせて6市町の不動産マップです。公開されている統計だけを使っています。</p>
+    <span class="badge">Open Data Experimental Lab ／ 個人情報・外部通信なし</span>
+  </div>
 </header>
 <main>
-<section class="panel">
-<h2>◆ 街を選ぶ ◆</h2>
-<ul>
-<li><a href="iwata/index.html">仮想街いわた 不動産マップ（全718マス）</a></li>
-<li><a href="kakegawa/index.html">仮想街かけがわ 不動産マップ（全1,130マス）</a></li>
-<li><a href="kosai/index.html">仮想街こさい 不動産マップ（全378マス）</a></li>
-<li><a href="omaezaki/index.html">仮想街おまえざき 不動産マップ（全323マス）</a></li>
-<li><a href="kikugawa/index.html">仮想街きくがわ 不動産マップ（全424マス）</a></li>
-<li><a href="mori/index.html">仮想街もり 不動産マップ（全598マス）</a></li>
-</ul>
-</section>
-</main>
-<footer class="site-footer">
-<p><a href="../index.html">◀ ラボのトップへもどる</a></p>
-<p class="tiny">管理人の秘密基地 ・ Open Data Experimental Lab</p>
-</footer>
+
+<div class="kpis">
+  <div class="kpi"><div class="label">対象</div><div class="value">6市町</div><div class="sub">いわた・かけがわ・こさい・おまえざき・きくがわ・もり</div></div>
+  <div class="kpi"><div class="label">総メッシュ数</div><div class="value">3,571</div><div class="sub">500m四方のマス（6市町合計）</div></div>
+  <div class="kpi"><div class="label">判定段階</div><div class="value">4段階</div><div class="sub">地価・人口増減・駅近さ・災害リスクを0〜3に丸め</div></div>
+  <div class="kpi"><div class="label">データ</div><div class="value">公開統計</div><div class="sub">個別の建物・土地の情報は使いません</div></div>
 </div>
-</body></html>
+
+<section>
+  <h2>街を選ぶ</h2>
+  <p>土地の値段と、まちの様子を500m四方ごとに色で分けた地図です。4つの目安（地価の水準・人の増え減り・駅までの近さ・災害の危なさ）を0〜3の4段階に丸めて判定しています。</p>
+  <div class="links">
+    <a class="city-card" href="iwata/index.html"><span class="name">仮想街いわた</span><span class="meta">718 マス ・ 地図を開く →</span></a>
+    <a class="city-card" href="kakegawa/index.html"><span class="name">仮想街かけがわ</span><span class="meta">1,130 マス ・ 地図を開く →</span></a>
+    <a class="city-card" href="kosai/index.html"><span class="name">仮想街こさい</span><span class="meta">378 マス ・ 地図を開く →</span></a>
+    <a class="city-card" href="omaezaki/index.html"><span class="name">仮想街おまえざき</span><span class="meta">323 マス ・ 地図を開く →</span></a>
+    <a class="city-card" href="kikugawa/index.html"><span class="name">仮想街きくがわ</span><span class="meta">424 マス ・ 地図を開く →</span></a>
+    <a class="city-card" href="mori/index.html"><span class="name">仮想街もり</span><span class="meta">598 マス ・ 地図を開く →</span></a>
+  </div>
+</section>
+
+<section>
+  <h2>データと限界</h2>
+  <ul>
+    <li>個人の情報、個別の建物や土地の情報は入っていません。</li>
+    <li>外部のサーバーとの通信はしません。</li>
+    <li>4つの目安は0〜3の4段階に丸めた参考値です。実際の取引価格や投資判断には使えません。</li>
+    <li>各市町ページの「このページについて」に、確定値と推計値の区分を記載しています。</li>
+  </ul>
+  <div class="links">
+    <a class="btn secondary" href="../index.html">◀ ラボのトップへもどる</a>
+  </div>
+</section>
+
+</main>
+<footer>管理人の秘密基地 ・ Open Data Experimental Lab</footer>
+</body>
+</html>
