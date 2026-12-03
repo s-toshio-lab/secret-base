@@ -8,6 +8,8 @@
 
 [公開サイト](https://s-toshio-lab.github.io/secret-base/) · [ダッシュボード](https://s-toshio-lab.github.io/secret-base/dashboard.html) · [データ置き場](https://s-toshio-lab.github.io/secret-base/data.html)
 
+[English](README.en.md) · [繁體中文](README.zh-Hant.md)
+
 </div>
 
 1990年代の個人ホームページ文化を再現した管理人ページと、静岡県西部などの公開オープンデータ分析で構成する個人の実験プロジェクトです。
