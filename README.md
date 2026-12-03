@@ -1,29 +1,35 @@
 # secret-base
 
-個人制作の実験プロジェクトです。1990年代の個人ホームページ文化を再現した管理人ページと、磐田市のオープンデータ分析ページで構成されています。
+![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen) ![更新](https://img.shields.io/badge/最終更新-2026--12--03-blue) ![構成](https://img.shields.io/badge/構成-静的HTML-orange) ![JS](https://img.shields.io/badge/JS-原則なし-lightgrey) ![広告](https://img.shields.io/badge/広告・解析-なし-red)
+
+1990年代の個人ホームページ文化を再現した管理人ページと、静岡県西部などの公開オープンデータ分析で構成する個人の実験プロジェクトです。
 
 公開サイト: https://s-toshio-lab.github.io/secret-base/
 
-- index.html：管理人ページ（トップ）
-- dashboard.html：磐田市オープンデータ ダッシュボード
-- method.html：分析手法
-- sources.html：出典・参考資料
-- seisaku.html：制作手法・このサイトについて（注記）
-- spec-en.html：Specification overview（英語の仕様概要）
-- spec-zh-hant.html：規格概要（繁體中文の仕様概要）
-- SPEC.md：仕様概要（英語・繁體中文）
-- fukuroi.html：袋井市オープンデータ ダッシュボード
-- mori.html：森町オープンデータ ダッシュボード
-- kakegawa.html：掛川市オープンデータ ダッシュボード
-- showcase.html：Web Tech Showcase 2026（技術デモ集）
-- qc-tool.html：QC Analysis Tool v2（品質管理分析ツール）
-- teigen.html：日本の製造業を立て直す — 現場で働く一人の労働者からの提言
-- hdbe.html：尊厳境界倫理モデル（HDBE）— 人間の尊厳を護る実践的倫理体系
-- lab/：静岡の気候 1940-2025 分析・公共施設アクセス分析
-- akiya/：磐田市 空き家・地域住宅ストック統合分析（8画面ダッシュボード）
-- data.html：地域データ置き場（真面目な紹介用の入口・幾何学デザイン）
+> 本サイトの数値・分析は公開オープンデータに基づく個人の試算です。自治体の公式見解ではありません。
 
-最終更新：2026年11月6日
+## ページ一覧
+
+| ページ | 内容 |
+|---|---|
+| index.html | 管理人ページ（トップ） |
+| dashboard.html | 磐田市オープンデータ ダッシュボード |
+| data.html | 地域データ置き場（紹介用入口） |
+| towns.html / themes.html | 町別・テーマ別 分析 |
+| links.html | サイト内リンク集 |
+| method.html / sources.html | 分析手法・出典 |
+| seisaku.html | 制作手法・このサイトについて |
+| fukuroi.html / mori.html / kakegawa.html | 袋井市・森町・掛川市 ダッシュボード |
+| xx17/（iwata・fukuroi・kakegawa・kikugawa・kosai・mori・omaezaki・fujieda・shimada） | 17テーマ別ページ群 |
+| elderly-map.html | 高齢者マップ分析 |
+| kanji-ai*.html | 漢字AIシリーズ |
+| lab/ | 気候・公共施設アクセス分析 |
+| akiya/ | 空き家・住宅ストック統合分析（8画面） |
+| showcase.html | Web Tech Showcase 2026（技術デモ集） |
+| qc-tool.html | QC Analysis Tool v2 |
+| teigen.html | 製造業への提言 |
+| hdbe.html | 尊厳境界倫理モデル（HDBE） |
+| spec-en.html / spec-zh-hant.html / SPEC.md | 仕様概要（英・繁體中文） |
 
 ## 証明（このサイトの作り方）
 
@@ -56,11 +62,9 @@ flowchart LR
 - 高齢化率 ＝ 65歳以上人口 ÷ 総人口 × 100
 - 総人口・総世帯数 ＝ 町別データ299件の合計
 
-### 更新日
-
-2026年11月6日
-
 ### AIが担った工程と、人間が止めた箇所
 
 - AI：データ整理、集計補助、HTML作成、リンクの整合性チェック
 - 人間：数値の最終照合、公開前の個人情報チェック、全変更のマージ判断（AIは勝手に公開しない）
+
+最終更新：2026年12月3日
