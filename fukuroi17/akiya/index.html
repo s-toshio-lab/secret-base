@@ -61,10 +61,10 @@
 </header>
 <main><nav class="tabs"><button class="tabbtn on" data-t="dash">1 総合</button><button class="tabbtn" data-t="aki">2 住宅・空き家</button><button class="tabbtn" data-t="pop">3 人口・世帯</button><button class="tabbtn" data-t="gis">4 GIS</button><button class="tabbtn" data-t="bld">5 建物</button><button class="tabbtn" data-t="risk">6 リスク</button><button class="tabbtn" data-t="meta">8 出典・品質</button></nav><div class="panel on" id="p-dash">
 <div class="kpis">
-  <div class="kpi"><div class="label">地区数</div><div class="value">113</div><div class="sub">仮想街ふくろい全域・未採点7件</div></div>
+  <div class="kpi"><div class="label">地区数</div><div class="value">113</div><div class="sub">仮想街ふくろい全域（変化率を算出できない7町を含む）</div></div>
   <div class="kpi"><div class="label">総人口</div><div class="value">86,813人</div><div class="sub">町別人口 2026-10-31 集計</div></div>
   <div class="kpi"><div class="label">高齢化率</div><div class="value">26.3%</div><div class="sub">65歳以上・町別年齢集計</div></div>
-  <div class="kpi"><div class="label">スコア最大</div><div class="value">41.2（三門町）</div><div class="sub">score45順TOP</div></div>
+  <div class="kpi"><div class="label">変化率を算出できない町</div><div class="value">7町</div><div class="sub">新設分割のため（「3 人口・世帯」に理由つきで掲載）</div></div>
   <div class="kpi"><div class="label">メッシュ</div><div class="value">149区画</div><div class="sub">浸水・土砂・駅集計</div></div>
 </div>
 <section>
@@ -84,10 +84,10 @@
 </section>
 </div><div class="panel" id="p-pop"><section>
   <h2>人口構造</h2>
-  <p>仮想街ふくろい113町の人口合計86,813人、高齢化率26.3%（65歳以上）。人口上位10町と未採点7町を示します。</p>
+  <p>仮想街ふくろい113町の人口合計86,813人、高齢化率26.3%（65歳以上）。人口上位10町と、変化率を算出できない7町を示します。</p>
   <h3>人口上位10町</h3>
   <table><tr><th>町</th><th>人口</th><th>世帯</th><th>高齢化率</th></tr><tr><td>浅羽</td><td>4,336</td><td>1,908</td><td>28.3%</td></tr><tr><td>久能</td><td>3,723</td><td>1,612</td><td>20.5%</td></tr><tr><td>高尾</td><td>3,621</td><td>1,670</td><td>26.0%</td></tr><tr><td>豊沢</td><td>3,169</td><td>1,219</td><td>25.0%</td></tr><tr><td>川井</td><td>3,068</td><td>1,474</td><td>22.5%</td></tr><tr><td>諸井</td><td>2,633</td><td>1,204</td><td>26.8%</td></tr><tr><td>愛野</td><td>2,378</td><td>918</td><td>18.9%</td></tr><tr><td>堀越</td><td>2,212</td><td>897</td><td>19.3%</td></tr><tr><td>下山梨</td><td>1,954</td><td>861</td><td>28.9%</td></tr><tr><td>国本</td><td>1,929</td><td>890</td><td>27.5%</td></tr></table>
-  <h3>未採点の町（新設分割）</h3>
+  <h3>変化率を算出できない町（新設分割）</h3>
   <table><tr><th>町</th><th>人口</th><th>理由</th></tr><tr><td>掛之上</td><td>406</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南一丁目</td><td>654</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南二丁目</td><td>508</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南三丁目</td><td>296</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南四丁目</td><td>432</td><td>新設分割のため変化率除外</td></tr><tr><td>春岡一丁目</td><td>853</td><td>新設分割のため変化率除外</td></tr><tr><td>春岡二丁目</td><td>409</td><td>新設分割のため変化率除外</td></tr></table>
 </section>
 </div><div class="panel" id="p-gis"><section>
@@ -123,10 +123,43 @@
   <p class="note">出典：国土交通省 PLATEAU（袋井市）。用途名称はBuilding_usage.xml準拠。</p>
 </section>
 </div><div class="panel" id="p-risk"><section>
-  <h2>空き家リスク分析</h2>
-  <p>score45順TOP10（仮想街ふくろい実測・高齢化率つき）。</p>
-  <p>各指標を市内パーセンタイル0-100に換算し加重：高齢化率20＋人口減少率15＋世帯減少率10＝45点満点。高齢単身・空き家率・災害・交通は未取得のため除外（0扱いせず）。出典：risk_towns.py。</p>
-  <table><tr><th>順位</th><th>町</th><th>スコア</th><th>高齢化率</th><th>人口</th></tr><tr><td>1</td><td>三門町</td><td>41.2</td><td>39.3%</td><td>163</td></tr><tr><td>2</td><td>大谷</td><td>39.4</td><td>40.9%</td><td>347</td></tr><tr><td>3</td><td>袋井</td><td>38.8</td><td>41.2%</td><td>524</td></tr><tr><td>4</td><td>太郎助</td><td>38.3</td><td>33.8%</td><td>213</td></tr><tr><td>5</td><td>沖山梨</td><td>37.9</td><td>34.2%</td><td>225</td></tr><tr><td>6</td><td>方丈二丁目</td><td>36.2</td><td>34.1%</td><td>173</td></tr><tr><td>7</td><td>東同笠</td><td>35.1</td><td>38.8%</td><td>472</td></tr><tr><td>8</td><td>永楽町</td><td>35.0</td><td>29.7%</td><td>155</td></tr><tr><td>9</td><td>方丈五丁目</td><td>35.0</td><td>34.0%</td><td>194</td></tr><tr><td>10</td><td>新屋二丁目</td><td>34.8</td><td>30.5%</td><td>141</td></tr></table>
+  <h2>町丁別指標</h2>
+  <p>合成した数値は使わず、指標そのものを並べます。見出しをクリックすると、その列で並び替えできます。</p>
+  <div style="max-height:480px;overflow:auto">
+  <table class="town-sort">
+    <thead><tr><th>町</th><th>人口</th><th>世帯</th><th>高齢化率</th><th>備考</th></tr></thead>
+    <tbody>
+    <tr><td>浅羽</td><td>4,336</td><td>1,908</td><td>28.3%</td><td></td></tr>
+    <tr><td>久能</td><td>3,723</td><td>1,612</td><td>20.5%</td><td></td></tr>
+    <tr><td>高尾</td><td>3,621</td><td>1,670</td><td>26.0%</td><td></td></tr>
+    <tr><td>豊沢</td><td>3,169</td><td>1,219</td><td>25.0%</td><td></td></tr>
+    <tr><td>川井</td><td>3,068</td><td>1,474</td><td>22.5%</td><td></td></tr>
+    <tr><td>諸井</td><td>2,633</td><td>1,204</td><td>26.8%</td><td></td></tr>
+    <tr><td>愛野</td><td>2,378</td><td>918</td><td>18.9%</td><td></td></tr>
+    <tr><td>堀越</td><td>2,212</td><td>897</td><td>19.3%</td><td></td></tr>
+    <tr><td>下山梨</td><td>1,954</td><td>861</td><td>28.9%</td><td></td></tr>
+    <tr><td>国本</td><td>1,929</td><td>890</td><td>27.5%</td><td></td></tr>
+    <tr><td>三門町</td><td>163</td><td>―</td><td>39.3%</td><td></td></tr>
+    <tr><td>大谷</td><td>347</td><td>―</td><td>40.9%</td><td></td></tr>
+    <tr><td>袋井</td><td>524</td><td>―</td><td>41.2%</td><td></td></tr>
+    <tr><td>太郎助</td><td>213</td><td>―</td><td>33.8%</td><td></td></tr>
+    <tr><td>沖山梨</td><td>225</td><td>―</td><td>34.2%</td><td></td></tr>
+    <tr><td>方丈二丁目</td><td>173</td><td>―</td><td>34.1%</td><td></td></tr>
+    <tr><td>東同笠</td><td>472</td><td>―</td><td>38.8%</td><td></td></tr>
+    <tr><td>永楽町</td><td>155</td><td>―</td><td>29.7%</td><td></td></tr>
+    <tr><td>方丈五丁目</td><td>194</td><td>―</td><td>34.0%</td><td></td></tr>
+    <tr><td>新屋二丁目</td><td>141</td><td>―</td><td>30.5%</td><td></td></tr>
+    <tr><td>掛之上</td><td>406</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    <tr><td>愛野南一丁目</td><td>654</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    <tr><td>愛野南二丁目</td><td>508</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    <tr><td>愛野南三丁目</td><td>296</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    <tr><td>愛野南四丁目</td><td>432</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    <tr><td>春岡一丁目</td><td>853</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    <tr><td>春岡二丁目</td><td>409</td><td>―</td><td>―</td><td>新設分割のため変化率を算出できない</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">出典：袋井市 町別人口（2026-10-31）・年齢別集計。本表は、このページの他の節に掲載された町の指標（人口上位10町、高齢化率の高い10町、変化率を算出できない7町）を1つにまとめたものです。全113町の町別指標は提出素材に含まれていないため、残りの町は本表に含まれていません。「―」は掲載値がない項目です。</p>
 </section>
 </div><div class="panel" id="p-meta"><section>
   <h2>データソース一覧</h2>
@@ -140,7 +173,7 @@
     <tr><td>建物集計</td><td>国土交通省 PLATEAU（袋井市）</td><td class="ok">取得済み（54,341棟）</td></tr>
     <tr><td>高齢化率</td><td>袋井市 町別人口（2026-10-31・年齢別集計）</td><td class="ok">取得済み（全市26.3%）</td></tr>
   </table>
-  <p class="note">低信頼地区：7地区。人口・世帯の変化率が算出できない地区はスコア45の算出対象から除外しています。該当する未採点7町は「3 人口・世帯」タブに理由つきで掲載しています。人口の基準日は2026-10-31です。</p>
+  <p class="note">低信頼地区：7地区。人口・世帯の変化率が算出できない地区は、変化率の集計対象から除外しています。該当する7町は「3 人口・世帯」タブに理由つきで掲載しています。人口の基準日は2026-10-31です。</p>
 </section>
 </div><script>
   var mapInited = false;
@@ -156,5 +189,30 @@
 </script>
 </main>
 <footer>Open Data Experimental Lab ／ 仮想街ふくろい版 ／ <a href="../index.html" style="color:#666">← トップへ戻る</a></footer>
+<script>
+function sortTownTable(tbl, col, th) {
+  var tbody = tbl.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var dir = th.dataset.dir === 'asc' ? 'desc' : 'asc';
+  rows.sort(function(a, b) {
+    var x = a.cells[col].textContent.replace(/[,％%]/g, '').trim();
+    var y = b.cells[col].textContent.replace(/[,％%]/g, '').trim();
+    var nx = parseFloat(x), ny = parseFloat(y);
+    var cmp;
+    if (!isNaN(nx) && !isNaN(ny)) { cmp = nx - ny; } else { cmp = x.localeCompare(y, 'ja'); }
+    return dir === 'asc' ? cmp : -cmp;
+  });
+  rows.forEach(function(r) { tbody.appendChild(r); });
+  Array.prototype.forEach.call(tbl.querySelectorAll('th'), function(h) { delete h.dataset.dir; });
+  th.dataset.dir = dir;
+}
+document.querySelectorAll('table.town-sort').forEach(function(tbl) {
+  Array.prototype.forEach.call(tbl.querySelectorAll('th'), function(th, i) {
+    th.style.cursor = 'pointer';
+    th.title = 'クリックで並び替え';
+    th.addEventListener('click', function() { sortTownTable(tbl, i, th); });
+  });
+});
+</script>
 </body>
 </html>

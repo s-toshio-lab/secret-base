@@ -357,23 +357,315 @@
 </section>
 
 <section>
-  <h2>町丁別リスクスコア（スコア45）</h2>
-  <p>各指標を市内パーセンタイル0-100に換算し加重：高齢化率20＋人口減少率15＋世帯減少率10＝45点満点。高齢単身・空き家率・災害・交通は未取得のため除外（0扱いせず）。出典：risk_towns.py。</p>
-  <h3>リスク上位10町</h3>
-  <table>
-    <tr><th>町</th><th>人口</th><th>スコア</th></tr>
-    <tr><td>清水町</td><td>33</td><td>44.4</td></tr>
-    <tr><td>大平北</td><td>39</td><td>44.3</td></tr>
-    <tr><td>大平南</td><td>49</td><td>44.2</td></tr>
-    <tr><td>虫生</td><td>42</td><td>43.9</td></tr>
-    <tr><td>4番組</td><td>46</td><td>43.5</td></tr>
-    <tr><td>清庵新田</td><td>54</td><td>43.1</td></tr>
-    <tr><td>9の1番組</td><td>80</td><td>42.8</td></tr>
-    <tr><td>東小島</td><td>239</td><td>42.5</td></tr>
-    <tr><td>大藤四区</td><td>387</td><td>41.9</td></tr>
-    <tr><td>豊岡団地</td><td>69</td><td>41.4</td></tr>
+  <h2>町丁別指標</h2>
+  <p>合成した数値は使わず、指標そのものを並べます。見出しをクリックすると、その列で並び替えできます。優先順位は指標ごとの並び替えで見てください。</p>
+  <div style="max-height:480px;overflow:auto">
+  <table class="town-sort">
+    <thead><tr><th>町名</th><th>人口</th><th>世帯数</th><th>備考</th></tr></thead>
+    <tbody>
+    <tr><td>東大久保</td><td>3,478</td><td>1,522</td><td></td></tr>
+    <tr><td>富士見町</td><td>4,359</td><td>1,904</td><td></td></tr>
+    <tr><td>東坂町</td><td>285</td><td>154</td><td></td></tr>
+    <tr><td>権現町</td><td>1,255</td><td>712</td><td></td></tr>
+    <tr><td>住吉町</td><td>1,094</td><td>470</td><td></td></tr>
+    <tr><td>宿町</td><td>87</td><td>39</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>中川町</td><td>192</td><td>108</td><td></td></tr>
+    <tr><td>新通町</td><td>279</td><td>134</td><td></td></tr>
+    <tr><td>清水町</td><td>33</td><td>14</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>天王町</td><td>81</td><td>35</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>地脇町</td><td>1,426</td><td>642</td><td></td></tr>
+    <tr><td>馬場町</td><td>81</td><td>37</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>元倉町</td><td>104</td><td>40</td><td></td></tr>
+    <tr><td>二番町</td><td>1,053</td><td>462</td><td></td></tr>
+    <tr><td>西坂町</td><td>192</td><td>83</td><td></td></tr>
+    <tr><td>一番町</td><td>363</td><td>170</td><td></td></tr>
+    <tr><td>幸町</td><td>1,484</td><td>640</td><td></td></tr>
+    <tr><td>梅屋町</td><td>212</td><td>100</td><td></td></tr>
+    <tr><td>河原町</td><td>1,337</td><td>613</td><td></td></tr>
+    <tr><td>加茂川通</td><td>567</td><td>290</td><td></td></tr>
+    <tr><td>美登里町</td><td>2,039</td><td>765</td><td></td></tr>
+    <tr><td>北見町</td><td>242</td><td>108</td><td></td></tr>
+    <tr><td>元宮町</td><td>1,293</td><td>562</td><td></td></tr>
+    <tr><td>元天神町</td><td>1,305</td><td>521</td><td></td></tr>
+    <tr><td>緑ケ丘</td><td>710</td><td>303</td><td></td></tr>
+    <tr><td>水堀</td><td>1,025</td><td>489</td><td></td></tr>
+    <tr><td>今之浦一丁目</td><td>451</td><td>232</td><td></td></tr>
+    <tr><td>今之浦二丁目</td><td>384</td><td>236</td><td></td></tr>
+    <tr><td>今之浦三丁目</td><td>250</td><td>133</td><td></td></tr>
+    <tr><td>今之浦四丁目</td><td>552</td><td>313</td><td></td></tr>
+    <tr><td>今之浦五丁目</td><td>402</td><td>200</td><td></td></tr>
+    <tr><td>中央町</td><td>449</td><td>209</td><td></td></tr>
+    <tr><td>中町</td><td>353</td><td>186</td><td></td></tr>
+    <tr><td>東町</td><td>533</td><td>248</td><td></td></tr>
+    <tr><td>七軒町</td><td>244</td><td>112</td><td></td></tr>
+    <tr><td>西町</td><td>401</td><td>209</td><td></td></tr>
+    <tr><td>田町</td><td>358</td><td>195</td><td></td></tr>
+    <tr><td>久保町</td><td>937</td><td>391</td><td></td></tr>
+    <tr><td>坂上町</td><td>885</td><td>388</td><td></td></tr>
+    <tr><td>西新町</td><td>2,327</td><td>1,008</td><td></td></tr>
+    <tr><td>石原町</td><td>1,151</td><td>557</td><td></td></tr>
+    <tr><td>栄町</td><td>206</td><td>122</td><td></td></tr>
+    <tr><td>御殿</td><td>1,341</td><td>706</td><td></td></tr>
+    <tr><td>泉町</td><td>915</td><td>448</td><td></td></tr>
+    <tr><td>桜ケ丘</td><td>687</td><td>309</td><td></td></tr>
+    <tr><td>旭ケ丘</td><td>464</td><td>208</td><td></td></tr>
+    <tr><td>本町</td><td>267</td><td>109</td><td></td></tr>
+    <tr><td>二之宮浅間通</td><td>896</td><td>439</td><td></td></tr>
+    <tr><td>二之宮一丁目</td><td>291</td><td>139</td><td></td></tr>
+    <tr><td>二之宮二丁目</td><td>300</td><td>162</td><td></td></tr>
+    <tr><td>二之宮三丁目</td><td>167</td><td>97</td><td></td></tr>
+    <tr><td>二之宮四丁目</td><td>788</td><td>370</td><td></td></tr>
+    <tr><td>二之宮中通</td><td>296</td><td>157</td><td></td></tr>
+    <tr><td>二之宮宮本</td><td>1,053</td><td>561</td><td></td></tr>
+    <tr><td>京見塚</td><td>1,175</td><td>612</td><td></td></tr>
+    <tr><td>一言南原</td><td>359</td><td>187</td><td></td></tr>
+    <tr><td>大泉町</td><td>1,011</td><td>455</td><td></td></tr>
+    <tr><td>鳥之瀬町</td><td>383</td><td>244</td><td></td></tr>
+    <tr><td>天竜</td><td>1,578</td><td>797</td><td></td></tr>
+    <tr><td>豊島</td><td>2,173</td><td>960</td><td></td></tr>
+    <tr><td>北島</td><td>285</td><td>121</td><td></td></tr>
+    <tr><td>千手堂</td><td>1,883</td><td>836</td><td></td></tr>
+    <tr><td>万正寺</td><td>312</td><td>136</td><td></td></tr>
+    <tr><td>中野</td><td>685</td><td>297</td><td></td></tr>
+    <tr><td>上大之郷</td><td>1,168</td><td>621</td><td></td></tr>
+    <tr><td>下岡田</td><td>425</td><td>192</td><td></td></tr>
+    <tr><td>上岡田</td><td>1,548</td><td>781</td><td></td></tr>
+    <tr><td>西貝塚</td><td>1,886</td><td>810</td><td></td></tr>
+    <tr><td>西之島</td><td>415</td><td>200</td><td></td></tr>
+    <tr><td>上南田</td><td>39</td><td>18</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>安久路</td><td>2,427</td><td>1,103</td><td></td></tr>
+    <tr><td>城之崎</td><td>1,654</td><td>743</td><td></td></tr>
+    <tr><td>大藤一区</td><td>382</td><td>156</td><td></td></tr>
+    <tr><td>大藤二区</td><td>484</td><td>197</td><td></td></tr>
+    <tr><td>大藤三区</td><td>243</td><td>103</td><td></td></tr>
+    <tr><td>大藤四区</td><td>387</td><td>180</td><td></td></tr>
+    <tr><td>大藤五区</td><td>320</td><td>154</td><td></td></tr>
+    <tr><td>大藤六区</td><td>376</td><td>143</td><td></td></tr>
+    <tr><td>大藤七区</td><td>512</td><td>173</td><td></td></tr>
+    <tr><td>大藤八区</td><td>152</td><td>70</td><td></td></tr>
+    <tr><td>大藤九区</td><td>335</td><td>119</td><td></td></tr>
+    <tr><td>大藤十区</td><td>354</td><td>126</td><td></td></tr>
+    <tr><td>大藤十一区</td><td>159</td><td>51</td><td></td></tr>
+    <tr><td>大藤十二区</td><td>83</td><td>31</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>大藤十三区</td><td>153</td><td>54</td><td></td></tr>
+    <tr><td>大藤団地</td><td>332</td><td>139</td><td></td></tr>
+    <tr><td>笠梅</td><td>252</td><td>120</td><td></td></tr>
+    <tr><td>笠梅原</td><td>327</td><td>147</td><td></td></tr>
+    <tr><td>向笠新屋</td><td>129</td><td>46</td><td></td></tr>
+    <tr><td>向笠新屋原</td><td>403</td><td>164</td><td></td></tr>
+    <tr><td>向笠竹之内</td><td>388</td><td>150</td><td></td></tr>
+    <tr><td>向笠竹之内原</td><td>280</td><td>110</td><td></td></tr>
+    <tr><td>向笠西</td><td>123</td><td>45</td><td></td></tr>
+    <tr><td>向笠西原</td><td>414</td><td>160</td><td></td></tr>
+    <tr><td>篠原</td><td>67</td><td>30</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>岩井</td><td>136</td><td>59</td><td></td></tr>
+    <tr><td>岩井原</td><td>944</td><td>427</td><td></td></tr>
+    <tr><td>鎌田</td><td>1,135</td><td>442</td><td></td></tr>
+    <tr><td>新貝</td><td>1,993</td><td>863</td><td></td></tr>
+    <tr><td>東貝塚</td><td>619</td><td>251</td><td></td></tr>
+    <tr><td>稗原</td><td>119</td><td>45</td><td></td></tr>
+    <tr><td>東脇</td><td>58</td><td>23</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>新出</td><td>239</td><td>87</td><td></td></tr>
+    <tr><td>和口</td><td>291</td><td>114</td><td></td></tr>
+    <tr><td>東新屋</td><td>150</td><td>60</td><td></td></tr>
+    <tr><td>大立野</td><td>296</td><td>113</td><td></td></tr>
+    <tr><td>東新町一丁目</td><td>778</td><td>410</td><td></td></tr>
+    <tr><td>東新町二丁目</td><td>538</td><td>234</td><td></td></tr>
+    <tr><td>東新町三丁目</td><td>448</td><td>206</td><td></td></tr>
+    <tr><td>鮫島</td><td>485</td><td>238</td><td></td></tr>
+    <tr><td>小島</td><td>1,715</td><td>777</td><td></td></tr>
+    <tr><td>野箱</td><td>91</td><td>40</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>白拍子</td><td>311</td><td>128</td><td></td></tr>
+    <tr><td>草崎</td><td>1,452</td><td>638</td><td></td></tr>
+    <tr><td>前野</td><td>1,111</td><td>466</td><td></td></tr>
+    <tr><td>新島</td><td>321</td><td>137</td><td></td></tr>
+    <tr><td>長須賀</td><td>343</td><td>136</td><td></td></tr>
+    <tr><td>刑部島</td><td>273</td><td>116</td><td></td></tr>
+    <tr><td>匂坂新</td><td>171</td><td>68</td><td></td></tr>
+    <tr><td>匂坂中下</td><td>373</td><td>130</td><td></td></tr>
+    <tr><td>匂坂中上</td><td>327</td><td>138</td><td></td></tr>
+    <tr><td>匂坂上</td><td>420</td><td>169</td><td></td></tr>
+    <tr><td>匂坂上原</td><td>69</td><td>24</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>寺谷圦下</td><td>202</td><td>78</td><td></td></tr>
+    <tr><td>寺谷圦上</td><td>245</td><td>97</td><td></td></tr>
+    <tr><td>寺谷新田</td><td>56</td><td>23</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>玉越</td><td>78</td><td>31</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>西島(彦島含む)</td><td>458</td><td>231</td><td></td></tr>
+    <tr><td>三ケ野</td><td>1,460</td><td>695</td><td></td></tr>
+    <tr><td>明ケ島</td><td>2,185</td><td>984</td><td></td></tr>
+    <tr><td>大和田</td><td>286</td><td>127</td><td></td></tr>
+    <tr><td>上大原</td><td>158</td><td>70</td><td></td></tr>
+    <tr><td>中大原</td><td>461</td><td>210</td><td></td></tr>
+    <tr><td>下大之郷</td><td>723</td><td>333</td><td></td></tr>
+    <tr><td>浜部</td><td>197</td><td>77</td><td></td></tr>
+    <tr><td>1番組</td><td>918</td><td>434</td><td></td></tr>
+    <tr><td>2番組</td><td>215</td><td>84</td><td></td></tr>
+    <tr><td>3番組</td><td>276</td><td>118</td><td></td></tr>
+    <tr><td>4番組</td><td>46</td><td>18</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>5番組</td><td>493</td><td>202</td><td></td></tr>
+    <tr><td>6の1番組</td><td>192</td><td>96</td><td></td></tr>
+    <tr><td>6の2番組</td><td>269</td><td>112</td><td></td></tr>
+    <tr><td>6の3番組</td><td>531</td><td>257</td><td></td></tr>
+    <tr><td>8番組</td><td>135</td><td>53</td><td></td></tr>
+    <tr><td>9の1番組</td><td>80</td><td>33</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>9の2番組</td><td>336</td><td>141</td><td></td></tr>
+    <tr><td>10の1番組</td><td>126</td><td>68</td><td></td></tr>
+    <tr><td>10の2番組</td><td>109</td><td>43</td><td></td></tr>
+    <tr><td>10の3番組</td><td>234</td><td>93</td><td></td></tr>
+    <tr><td>11番組</td><td>303</td><td>145</td><td></td></tr>
+    <tr><td>12番組</td><td>756</td><td>328</td><td></td></tr>
+    <tr><td>13番組</td><td>343</td><td>143</td><td></td></tr>
+    <tr><td>14番組</td><td>246</td><td>100</td><td></td></tr>
+    <tr><td>14番北組</td><td>78</td><td>37</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>昭和組</td><td>1,556</td><td>734</td><td></td></tr>
+    <tr><td>下太</td><td>147</td><td>58</td><td></td></tr>
+    <tr><td>本田東</td><td>386</td><td>160</td><td></td></tr>
+    <tr><td>本田中</td><td>148</td><td>60</td><td></td></tr>
+    <tr><td>本田西</td><td>161</td><td>60</td><td></td></tr>
+    <tr><td>新田東</td><td>284</td><td>121</td><td></td></tr>
+    <tr><td>新田中</td><td>207</td><td>77</td><td></td></tr>
+    <tr><td>新田西</td><td>133</td><td>55</td><td></td></tr>
+    <tr><td>7番組</td><td>1,016</td><td>473</td><td></td></tr>
+    <tr><td>15番組</td><td>381</td><td>189</td><td></td></tr>
+    <tr><td>石田組</td><td>485</td><td>222</td><td></td></tr>
+    <tr><td>中島新町</td><td>96</td><td>53</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>塩新田</td><td>195</td><td>80</td><td></td></tr>
+    <tr><td>一色</td><td>146</td><td>59</td><td></td></tr>
+    <tr><td>清庵新田</td><td>54</td><td>25</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>太郎馬新田</td><td>54</td><td>21</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>南田</td><td>175</td><td>101</td><td></td></tr>
+    <tr><td>長池</td><td>115</td><td>40</td><td></td></tr>
+    <tr><td>大原</td><td>333</td><td>137</td><td></td></tr>
+    <tr><td>大原新町</td><td>411</td><td>195</td><td></td></tr>
+    <tr><td>五十子</td><td>130</td><td>49</td><td></td></tr>
+    <tr><td>南島</td><td>617</td><td>270</td><td></td></tr>
+    <tr><td>蛭池</td><td>333</td><td>139</td><td></td></tr>
+    <tr><td>東小島</td><td>239</td><td>100</td><td></td></tr>
+    <tr><td>豊浜中野</td><td>1,166</td><td>503</td><td></td></tr>
+    <tr><td>小島方</td><td>357</td><td>152</td><td></td></tr>
+    <tr><td>大島</td><td>452</td><td>194</td><td></td></tr>
+    <tr><td>雁代</td><td>623</td><td>251</td><td></td></tr>
+    <tr><td>掛塚本町</td><td>267</td><td>113</td><td></td></tr>
+    <tr><td>掛塚砂町</td><td>148</td><td>80</td><td></td></tr>
+    <tr><td>掛塚中町</td><td>161</td><td>80</td><td></td></tr>
+    <tr><td>掛塚田町</td><td>95</td><td>42</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>掛塚大当町</td><td>98</td><td>45</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>掛塚横町</td><td>297</td><td>136</td><td></td></tr>
+    <tr><td>掛塚新町</td><td>347</td><td>154</td><td></td></tr>
+    <tr><td>掛塚蟹町</td><td>373</td><td>188</td><td></td></tr>
+    <tr><td>掛塚東町(白寿園含む)</td><td>853</td><td>470</td><td></td></tr>
+    <tr><td>十郎島</td><td>43</td><td>21</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>白羽</td><td>1,150</td><td>537</td><td></td></tr>
+    <tr><td>川袋</td><td>1,221</td><td>558</td><td></td></tr>
+    <tr><td>野崎</td><td>320</td><td>133</td><td></td></tr>
+    <tr><td>西堀</td><td>709</td><td>322</td><td></td></tr>
+    <tr><td>敷地</td><td>1,413</td><td>702</td><td></td></tr>
+    <tr><td>内名</td><td>190</td><td>79</td><td></td></tr>
+    <tr><td>吹上</td><td>126</td><td>48</td><td></td></tr>
+    <tr><td>江口</td><td>438</td><td>170</td><td></td></tr>
+    <tr><td>金洗</td><td>1,407</td><td>672</td><td></td></tr>
+    <tr><td>竜洋雇用促進</td><td>103</td><td>70</td><td></td></tr>
+    <tr><td>豊岡団地</td><td>69</td><td>36</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>駒場</td><td>1,052</td><td>507</td><td></td></tr>
+    <tr><td>岡</td><td>797</td><td>371</td><td></td></tr>
+    <tr><td>西平松</td><td>430</td><td>194</td><td></td></tr>
+    <tr><td>中平松</td><td>214</td><td>88</td><td></td></tr>
+    <tr><td>飛平松</td><td>336</td><td>135</td><td></td></tr>
+    <tr><td>東平松</td><td>258</td><td>126</td><td></td></tr>
+    <tr><td>海老島</td><td>317</td><td>139</td><td></td></tr>
+    <tr><td>竜洋稗原</td><td>136</td><td>49</td><td></td></tr>
+    <tr><td>大中瀬</td><td>115</td><td>51</td><td></td></tr>
+    <tr><td>小中瀬</td><td>101</td><td>42</td><td></td></tr>
+    <tr><td>南平松</td><td>3</td><td>3</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>請負新田</td><td>25</td><td>23</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>竜洋中島</td><td>1,194</td><td>509</td><td></td></tr>
+    <tr><td>宮本</td><td>129</td><td>53</td><td></td></tr>
+    <tr><td>高木</td><td>564</td><td>221</td><td></td></tr>
+    <tr><td>松本</td><td>226</td><td>119</td><td></td></tr>
+    <tr><td>堀之内</td><td>1,408</td><td>597</td><td></td></tr>
+    <tr><td>平間</td><td>316</td><td>119</td><td></td></tr>
+    <tr><td>ニュータウン</td><td>135</td><td>66</td><td></td></tr>
+    <tr><td>あおば</td><td>133</td><td>57</td><td></td></tr>
+    <tr><td>匂坂中之郷</td><td>136</td><td>52</td><td></td></tr>
+    <tr><td>七蔵新田</td><td>149</td><td>48</td><td></td></tr>
+    <tr><td>匂坂下</td><td>314</td><td>114</td><td></td></tr>
+    <tr><td>中野戸</td><td>710</td><td>268</td><td></td></tr>
+    <tr><td>気賀西</td><td>148</td><td>60</td><td></td></tr>
+    <tr><td>気賀東</td><td>503</td><td>195</td><td></td></tr>
+    <tr><td>加茂東</td><td>779</td><td>339</td><td></td></tr>
+    <tr><td>加茂西</td><td>782</td><td>333</td><td></td></tr>
+    <tr><td>加茂川原</td><td>195</td><td>64</td><td></td></tr>
+    <tr><td>富里</td><td>485</td><td>193</td><td></td></tr>
+    <tr><td>富丘広野</td><td>1,033</td><td>432</td><td></td></tr>
+    <tr><td>富丘下原(農林大学含む)</td><td>466</td><td>206</td><td></td></tr>
+    <tr><td>富丘下原南</td><td>376</td><td>109</td><td></td></tr>
+    <tr><td>富丘原新田</td><td>914</td><td>438</td><td></td></tr>
+    <tr><td>東原西(豊田一空園を含む)</td><td>821</td><td>335</td><td></td></tr>
+    <tr><td>東原東</td><td>513</td><td>180</td><td></td></tr>
+    <tr><td>高見丘</td><td>337</td><td>132</td><td></td></tr>
+    <tr><td>池田上</td><td>1,477</td><td>661</td><td></td></tr>
+    <tr><td>池田藤美</td><td>947</td><td>388</td><td></td></tr>
+    <tr><td>池田中</td><td>360</td><td>161</td><td></td></tr>
+    <tr><td>池田南</td><td>1,544</td><td>674</td><td></td></tr>
+    <tr><td>上新屋</td><td>1,150</td><td>493</td><td></td></tr>
+    <tr><td>小立野</td><td>751</td><td>362</td><td></td></tr>
+    <tr><td>上万能</td><td>363</td><td>177</td><td></td></tr>
+    <tr><td>弥藤太島</td><td>307</td><td>126</td><td></td></tr>
+    <tr><td>森岡</td><td>128</td><td>54</td><td></td></tr>
+    <tr><td>一言里(一言国道含む)</td><td>1,024</td><td>404</td><td></td></tr>
+    <tr><td>一言北原</td><td>830</td><td>380</td><td></td></tr>
+    <tr><td>一言エクレール</td><td>271</td><td>155</td><td></td></tr>
+    <tr><td>豊田西之島</td><td>620</td><td>250</td><td></td></tr>
+    <tr><td>源平新田</td><td>98</td><td>49</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>長森</td><td>400</td><td>170</td><td></td></tr>
+    <tr><td>森下</td><td>1,654</td><td>712</td><td></td></tr>
+    <tr><td>中田</td><td>533</td><td>186</td><td></td></tr>
+    <tr><td>気子島</td><td>658</td><td>265</td><td></td></tr>
+    <tr><td>宮之一色</td><td>917</td><td>417</td><td></td></tr>
+    <tr><td>海老塚(笹原島含む)</td><td>1,065</td><td>499</td><td></td></tr>
+    <tr><td>下万能</td><td>496</td><td>198</td><td></td></tr>
+    <tr><td>立野</td><td>1,228</td><td>618</td><td></td></tr>
+    <tr><td>ジエイハイム豊田立野</td><td>179</td><td>95</td><td></td></tr>
+    <tr><td>ベルメゾン豊田</td><td>175</td><td>80</td><td></td></tr>
+    <tr><td>森本</td><td>811</td><td>326</td><td></td></tr>
+    <tr><td>赤池</td><td>828</td><td>333</td><td></td></tr>
+    <tr><td>下本郷</td><td>1,048</td><td>441</td><td></td></tr>
+    <tr><td>上本郷</td><td>512</td><td>231</td><td></td></tr>
+    <tr><td>ジエイハイム豊田本郷</td><td>216</td><td>104</td><td></td></tr>
+    <tr><td>神田</td><td>171</td><td>64</td><td></td></tr>
+    <tr><td>栗下</td><td>249</td><td>84</td><td></td></tr>
+    <tr><td>本村</td><td>466</td><td>181</td><td></td></tr>
+    <tr><td>太郎馬</td><td>322</td><td>120</td><td></td></tr>
+    <tr><td>田川</td><td>367</td><td>166</td><td></td></tr>
+    <tr><td>川原</td><td>268</td><td>111</td><td></td></tr>
+    <tr><td>亀井戸</td><td>229</td><td>142</td><td></td></tr>
+    <tr><td>大楽地</td><td>155</td><td>55</td><td></td></tr>
+    <tr><td>合代島上</td><td>98</td><td>40</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>合代島下</td><td>569</td><td>239</td><td></td></tr>
+    <tr><td>新開</td><td>710</td><td>278</td><td></td></tr>
+    <tr><td>雇用促進住宅</td><td>80</td><td>61</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>上神増</td><td>1,262</td><td>462</td><td></td></tr>
+    <tr><td>社山</td><td>180</td><td>68</td><td></td></tr>
+    <tr><td>壱貫地</td><td>962</td><td>460</td><td></td></tr>
+    <tr><td>神増</td><td>492</td><td>179</td><td></td></tr>
+    <tr><td>惣兵衛下新田</td><td>97</td><td>36</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>平松</td><td>411</td><td>160</td><td></td></tr>
+    <tr><td>掛下</td><td>172</td><td>58</td><td></td></tr>
+    <tr><td>松之木島上</td><td>332</td><td>124</td><td></td></tr>
+    <tr><td>松之木島下</td><td>377</td><td>140</td><td></td></tr>
+    <tr><td>三家</td><td>197</td><td>84</td><td></td></tr>
+    <tr><td>下神増</td><td>636</td><td>232</td><td></td></tr>
+    <tr><td>中野東川原地区</td><td>439</td><td>140</td><td></td></tr>
+    <tr><td>敷南区</td><td>362</td><td>147</td><td></td></tr>
+    <tr><td>敷上区</td><td>471</td><td>176</td><td></td></tr>
+    <tr><td>大平南</td><td>49</td><td>22</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>大平北</td><td>39</td><td>17</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>虫生</td><td>42</td><td>17</td><td>参考値（低信頼度）</td></tr>
+    <tr><td>万瀬</td><td>25</td><td>11</td><td>参考値（低信頼度）</td></tr>
+    </tbody>
   </table>
-  <p class="note">出典：磐田市 町別人口 R080930（2026-09-30）ほか。仮想街いわたの町丁集計のみで、個別位置は含みません。</p>
+  </div>
+  <p class="note">出典：磐田市 町別人口 R080930（2026-09-30）。299町・人口合計162,983人。備考が「参考値（低信頼度）」の町は32町で、元の町別集計で参考値とされたものです。町別の高齢化率・人口減少率・世帯減少率は、提供された町別CSV（iwata_regional_summary.csv）の項目に含まれていないため、本表の列は人口と世帯数のみです。仮想街いわたの町丁集計のみで、個別位置は含みません。</p>
 </section>
 
 </div><div class="panel" id="p-meta"><section>
@@ -452,5 +744,30 @@
 </script>
 </main>
 <footer>Open Data Experimental Lab ／ 仮想街いわた 空き家・地域住宅ストック統合分析システム ／ Phase 1 ／ <a href="../index.html" style="color:var(--gray)">← トップへ戻る</a> ／ <a href="../links.html" style="color:var(--gray)">リンク集へ</a></footer>
+<script>
+function sortTownTable(tbl, col, th) {
+  var tbody = tbl.tBodies[0];
+  var rows = Array.prototype.slice.call(tbody.rows);
+  var dir = th.dataset.dir === 'asc' ? 'desc' : 'asc';
+  rows.sort(function(a, b) {
+    var x = a.cells[col].textContent.replace(/[,％%]/g, '').trim();
+    var y = b.cells[col].textContent.replace(/[,％%]/g, '').trim();
+    var nx = parseFloat(x), ny = parseFloat(y);
+    var cmp;
+    if (!isNaN(nx) && !isNaN(ny)) { cmp = nx - ny; } else { cmp = x.localeCompare(y, 'ja'); }
+    return dir === 'asc' ? cmp : -cmp;
+  });
+  rows.forEach(function(r) { tbody.appendChild(r); });
+  Array.prototype.forEach.call(tbl.querySelectorAll('th'), function(h) { delete h.dataset.dir; });
+  th.dataset.dir = dir;
+}
+document.querySelectorAll('table.town-sort').forEach(function(tbl) {
+  Array.prototype.forEach.call(tbl.querySelectorAll('th'), function(th, i) {
+    th.style.cursor = 'pointer';
+    th.title = 'クリックで並び替え';
+    th.addEventListener('click', function() { sortTownTable(tbl, i, th); });
+  });
+});
+</script>
 </body>
 </html>
