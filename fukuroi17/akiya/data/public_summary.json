@@ -1,0 +1,13 @@
+{
+  "virtual_name": "仮想街ふくろい",
+  "city_code": "22216",
+  "districts": 113,
+  "population_total": 86813,
+  "households_total": 37779,
+  "low_confidence_districts": 7,
+  "mesh_count": 149,
+  "reference_date_town": "2026-10-31",
+  "has_aging_rate": true,
+  "has_change_rates": true,
+  "generated": "2026-12-05"
+}
