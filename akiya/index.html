@@ -6,10 +6,10 @@
 <meta name="description" content="仮想街いわた 空き家・地域住宅ストック統合分析システム（Phase 1 プロトタイプ）">
 <title>仮想街いわた 空き家・地域住宅ストック統合分析システム（ダッシュボード）</title>
 <style>
-  :root { --blue:#2E75B6; --orange:#ED7D31; --gray:#595959; --bg:#f7f9fc; --line:#d9e2ec; --text:#1f2933; --green:#2e7d32; }
+  :root { --accent:#1f6feb; --accent-soft:#e8f0fe; --gray:#6b6b6b; --bg:#faf8f4; --line:#e5e0d8; --text:#2b2b2b; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Yu Gothic","Meiryo",system-ui,sans-serif; color:var(--text); background:var(--bg); line-height:1.75; }
-  header { background:linear-gradient(135deg,#1b5e20,#2e7d32); color:#fff; padding:56px 24px 44px; }
+  header { background:#1c2b39; color:#fff; padding:56px 24px 44px; }
   header .wrap { max-width:1120px; margin:0 auto; }
   header h1 { margin:0 0 8px; font-size:28px; }
   header p { margin:0; opacity:.92; font-size:15px; }
@@ -18,35 +18,35 @@
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:0 0 30px; }
   .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
   .kpi .label { font-size:12.5px; color:var(--gray); }
-  .kpi .value { font-size:26px; font-weight:700; color:var(--green); line-height:1.2; margin-top:4px; }
+  .kpi .value { font-size:26px; font-weight:700; color:var(--accent); line-height:1.2; margin-top:4px; }
   .kpi .sub { font-size:12px; color:var(--gray); margin-top:4px; }
   section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin-bottom:24px; }
-  h2 { font-size:20px; margin:0 0 14px; padding-left:12px; border-left:5px solid var(--orange); }
+  h2 { font-size:20px; margin:0 0 14px; padding-left:12px; border-left:5px solid var(--accent); }
   h3 { font-size:15px; margin:18px 0 8px; }
   p { margin:0 0 12px; }
   ul { margin:0 0 12px; padding-left:20px; }
   li { margin:4px 0; }
   table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
   th,td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
-  th { background:#eef4fa; font-weight:600; }
-  .ok { color:#1a7f37; font-weight:700; }
+  th { background:#f2f4f7; font-weight:600; }
+  .ok { color:var(--accent); font-weight:700; }
   .no { color:#b42318; font-weight:700; }
-  .hold { color:#b54708; font-weight:700; }
+  .hold { color:#8a7a4b; font-weight:700; }
   img { width:100%; height:auto; border-radius:8px; display:block; }
   .fig { margin:14px 0 6px; }
   .caption { font-size:12px; color:var(--gray); margin:0 0 16px; }
   .links { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
-  .btn { display:inline-block; padding:11px 18px; border-radius:8px; background:var(--green); color:#fff; text-decoration:none; font-weight:600; font-size:14px; }
-  .btn.secondary { background:#fff; color:var(--green); border:1px solid var(--green); }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:14px; }
+  .btn.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
   .note { font-size:12.5px; color:var(--gray); }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  .screen { background:#f0f7f0; border:1px dashed #a5d6a7; border-radius:8px; padding:12px 16px; margin:8px 0; }
-  .screen h4 { margin:0 0 4px; color:var(--green); }
+  .screen { background:var(--accent-soft); border:1px dashed #a9c3f5; border-radius:8px; padding:12px 16px; margin:8px 0; }
+  .screen h4 { margin:0 0 4px; color:var(--accent); }
   #map { height:480px; border-radius:8px; border:1px solid var(--line); }
   @media (max-width:720px){ .two { grid-template-columns:1fr; } header h1 { font-size:22px; } }
   .tabs { position:sticky; top:0; z-index:1000; background:var(--bg); padding:10px 0; display:flex; flex-wrap:wrap; gap:8px; }
-  .tabbtn { padding:9px 16px; border-radius:999px; border:1px solid var(--green); background:#fff; color:var(--green); font-weight:600; font-size:14px; cursor:pointer; }
-  .tabbtn.on { background:var(--green); color:#fff; }
+  .tabbtn { padding:9px 16px; border-radius:999px; border:1px solid var(--accent); background:#fff; color:var(--accent); font-weight:600; font-size:14px; cursor:pointer; }
+  .tabbtn.on { background:var(--accent); color:#fff; }
   .panel { display:none; } .panel.on { display:block; }
 </style>
 </head>
@@ -221,7 +221,7 @@
         L.geoJSON(gj,{style:{color:'#888',weight:1,opacity:0.6}}).addTo(map);
       });
       fetch('data/iwata_parks.geojson').then(r=>r.json()).then(gj=>{
-        L.geoJSON(gj,{style:{color:'#2e7d32',weight:1,fillColor:'#2e7d32',fillOpacity:0.4},
+        L.geoJSON(gj,{style:{color:'#1f6feb',weight:1,fillColor:'#1f6feb',fillOpacity:0.4},
           onEachFeature:function(f,l){l.bindPopup(f.properties.name||'公園');}}).addTo(map);
       });
       // 土砂災害警戒区域
@@ -231,6 +231,13 @@
       });
     });
   </script>
+</section>
+
+<section>
+  <h2>集計169升GIS（洪水・土砂）</h2>
+  <p>仮想街いわた全域を169升に集計し、升ごとに洪水浸水想定と土砂災害警戒区域の有無を示すGISです。クリックで升IDと最寄駅名が表示されます。個別位置は含まず、詳細な500mメッシュは公開していません。</p>
+  <div class="links"><a class="btn" href="gis/index.html">集計169升GISを開く</a></div>
+  <p class="note">出典：国土数値情報（洪水浸水想定・土砂災害警戒区域）。背景地図：© OpenStreetMap contributors。</p>
 </section>
 
 <section>
@@ -351,6 +358,26 @@
     <tr><td>10</td><td>東新町三丁目</td><td>70.4</td><td>52.0%</td><td>448</td></tr>
   </table>
   <p class="note">仮配点であることを明記。欠損データの地区は利用可能な指標のみでスコアを計算。算出不能な指標は「未取得」と表示。重みは変更可能設計。分類は分析モデルによる仮説であり、確定的な行政評価として表示しない。</p>
+</section>
+
+<section>
+  <h2>町丁別リスクスコア（スコア45）</h2>
+  <p>各指標を市内パーセンタイル0-100に換算し加重：高齢化率20＋人口減少率15＋世帯減少率10＝45点満点。高齢単身・空き家率・災害・交通は未取得のため除外（0扱いせず）。出典：risk_towns.py。</p>
+  <h3>リスク上位10町</h3>
+  <table>
+    <tr><th>町</th><th>人口</th><th>スコア</th></tr>
+    <tr><td>清水町</td><td>33</td><td>44.4</td></tr>
+    <tr><td>大平北</td><td>39</td><td>44.3</td></tr>
+    <tr><td>大平南</td><td>49</td><td>44.2</td></tr>
+    <tr><td>虫生</td><td>42</td><td>43.9</td></tr>
+    <tr><td>4番組</td><td>46</td><td>43.5</td></tr>
+    <tr><td>清庵新田</td><td>54</td><td>43.1</td></tr>
+    <tr><td>9の1番組</td><td>80</td><td>42.8</td></tr>
+    <tr><td>東小島</td><td>239</td><td>42.5</td></tr>
+    <tr><td>大藤四区</td><td>387</td><td>41.9</td></tr>
+    <tr><td>豊岡団地</td><td>69</td><td>41.4</td></tr>
+  </table>
+  <p class="note">出典：磐田市 町別人口 R080930（2026-09-30）ほか。仮想街いわたの町丁集計のみで、個別位置は含みません。</p>
 </section>
 
 </div><div class="panel" id="p-pol"><section>

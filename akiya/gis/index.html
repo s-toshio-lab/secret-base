@@ -1,0 +1,11 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIS（集計169升）</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>body{margin:0;font-family:system-ui}#map{height:78vh}.bar{background:#1c2b39;color:#fff;padding:10px 14px}.box{max-width:900px;margin:0 auto}</style></head><body>
+<div class="bar"><a href="../index.html" style="color:#fff">←概要へ</a>　GIS（集計169升・洪水/土砂）個別位置なし</div>
+<div class="box"><div id="map"></div><p style="font-size:12px;color:#555">紺=洪水あり・赤枠=土砂あり。クリックで升ID・最寄駅表示。詳細500m・個別点は非公開。</p></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>fetch('../gis_data.geojson').then(r=>r.json()).then(g=>{
+const map=L.map('map').setView([34.75,137.85],11);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'©OpenStreetMap'}).addTo(map);
+function st(f){return {color:f.properties.land?'#d00':'#555',weight:f.properties.land?3:1,fillColor:f.properties.flood?'#1e3a8a':'#cfe3ff',fillOpacity:0.7};}
+L.geoJSON(g,{style:st,onEachFeature:(f,l)=>l.bindPopup('升'+f.properties.mesh+' 洪水'+f.properties.flood+' 土砂'+f.properties.land+' '+f.properties.jr)}).addTo(map);
+});</script></body></html>
