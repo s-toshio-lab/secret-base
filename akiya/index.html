@@ -59,7 +59,7 @@
     <span class="badge">Open Data Experimental Lab ／ 開発仕様書に基づく Phase 1</span>
   </div>
 </header>
-<main><nav class="tabs"><button class="tabbtn on" data-t="dash">1 総合</button><button class="tabbtn" data-t="aki">2 住宅・空き家</button><button class="tabbtn" data-t="pop">3 人口・世帯</button><button class="tabbtn" data-t="gis">4 GIS</button><button class="tabbtn" data-t="bld">5 建物</button><button class="tabbtn" data-t="risk">6 リスク</button><button class="tabbtn" data-t="meta">8 出典・品質</button></nav><div class="panel on" id="p-dash">
+<main><nav class="tabs"><button class="tabbtn on" data-t="dash">1 総合</button><button class="tabbtn" data-t="aki">2 住宅・空き家</button><button class="tabbtn" data-t="pop">3 人口・世帯</button><button class="tabbtn" data-t="gis">4 GIS</button><button class="tabbtn" data-t="bld">5 建物</button><button class="tabbtn" data-t="risk">6 リスク</button><button class="tabbtn" data-t="meta">7 出典・品質</button></nav><div class="panel on" id="p-dash">
 
 <div class="kpis">
   <div class="kpi"><div class="label">地区数</div><div class="value">299</div><div class="sub">仮想街いわた全域（令和8年9月）</div></div>
@@ -71,18 +71,18 @@
 <section>
   <h2>プロジェクト概要</h2>
   <p>仮想街いわたのオープンデータ、国の統計データ、地理空間データを統合し、空き家問題を地域単位で可視化・分析するWebシステムの <b>Phase 1 プロトタイプ</b>です。空き家専用のオープンデータが不足しているため、複数の公開データを結合して独自の分析基盤を構築する方針です。</p>
-  <p class="note">当初は Phase 1 としてデータ取得・GIS基盤・ダッシュボード骨格を構築し、その後 e-Stat 空き家統計・PLATEAU 建物集計まで統合が進み、現在は8画面のうち7画面を公開しています。</p>
+  <p class="note">当初は Phase 1 としてデータ取得・GIS基盤・ダッシュボード骨格を構築し、その後 e-Stat 空き家統計・PLATEAU 建物集計まで統合が進み、現在は7画面すべてが実装済みです。</p>
 </section>
 
 <section>
-  <h2>必須画面（8画面）の状況</h2>
+  <h2>必須画面（7画面）の状況</h2>
   <div class="screen"><h4>1. 総合ダッシュボード</h4><p class="ok">実装済み — KPIカード（地区数・総人口・高齢化率）とプロジェクト概要を表示。地図は「4 GIS」タブにあります。</p></div>
   <div class="screen"><h4>2. 住宅・空き家統計分析</h4><p class="ok">実装済み — e-Stat 住宅・土地統計調査（令和5年）から仮想街いわたの空き家7,840戸の種類別内訳・腐朽破損状況・建て方別・構造別を表示。</p></div>
   <div class="screen"><h4>3. 人口・世帯構造分析</h4><p class="ok">実装済み — 299地区の人口・年齢階層別データ（令和8年9月末、162,983人）。高齢化率30.1%。人口上位・高齢化率上位の地区表を表示。</p></div>
   <div class="screen"><h4>4. GIS空間分析</h4><p class="ok">実装済み — Leafletによるインタラクティブマップ（メッシュ・道路・公園・レイヤー切り替え）。</p></div>
   <div class="screen"><h4>5. 建物ストック分析</h4><p class="ok">実装済み — PLATEAU 2023の建物89,329棟を集計（用途別・建築年代別・メッシュ分布）。形状データは非掲載、集計値のみ表示。</p></div>
   <div class="screen"><h4>6. 空き家リスク分析</h4><p class="ok">実装済み — 3指標（高齢化率・人口減少率・空き家率）でリスクスコアを算出。299地区を3分類。4指標はデータ未取得のため欠損。</p></div>
-  <div class="screen"><h4>8. データソース・データ品質管理</h4><p class="ok">実装済み — 下記のデータソース一覧を表示。</p></div>
+  <div class="screen"><h4>7. データソース・データ品質管理</h4><p class="ok">実装済み — 下記のデータソース一覧を表示。</p></div>
 </section>
 
 </div><div class="panel" id="p-aki"><section>
