@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="仮想街ふくろい 空き家・地域住宅ストック統合分析（7画面）">
+<title>仮想街ふくろい 空き家・地域住宅ストック統合分析システム</title>
+<style>
+  :root { --accent:#1f6feb; --accent-soft:#e8f0fe; --gray:#6b6b6b; --bg:#faf8f4; --line:#e5e0d8; --text:#2b2b2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Yu Gothic","Meiryo",system-ui,sans-serif; color:var(--text); background:var(--bg); line-height:1.75; }
+  header { background:#1c2b39; color:#fff; padding:56px 24px 44px; }
+  header .wrap { max-width:1120px; margin:0 auto; }
+  header h1 { margin:0 0 8px; font-size:28px; }
+  header p { margin:0; opacity:.92; font-size:15px; }
+  .badge { display:inline-block; background:rgba(255,255,255,.18); padding:4px 10px; border-radius:999px; font-size:12px; margin-top:12px; }
+  main { max-width:1120px; margin:0 auto; padding:32px 20px 70px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:0 0 30px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .kpi .label { font-size:12.5px; color:var(--gray); }
+  .kpi .value { font-size:26px; font-weight:700; color:var(--accent); line-height:1.2; margin-top:4px; }
+  .kpi .sub { font-size:12px; color:var(--gray); margin-top:4px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 26px; margin-bottom:24px; }
+  h2 { font-size:20px; margin:0 0 14px; padding-left:12px; border-left:5px solid var(--accent); }
+  h3 { font-size:15px; margin:18px 0 8px; }
+  p { margin:0 0 12px; }
+  ul { margin:0 0 12px; padding-left:20px; }
+  li { margin:4px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
+  th,td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+  th { background:#f2f4f7; font-weight:600; }
+  .ok { color:var(--accent); font-weight:700; }
+  .no { color:#b42318; font-weight:700; }
+  .hold { color:#8a7a4b; font-weight:700; }
+  img { width:100%; height:auto; border-radius:8px; display:block; }
+  .fig { margin:14px 0 6px; }
+  .caption { font-size:12px; color:var(--gray); margin:0 0 16px; }
+  .links { display:flex; flex-wrap:wrap; gap:12px; margin:16px 0; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; font-size:14px; }
+  .btn.secondary { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  .note { font-size:12.5px; color:var(--gray); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .screen { background:var(--accent-soft); border:1px dashed #a9c3f5; border-radius:8px; padding:12px 16px; margin:8px 0; }
+  .screen h4 { margin:0 0 4px; color:var(--accent); }
+  #map { height:480px; border-radius:8px; border:1px solid var(--line); }
+  @media (max-width:720px){ .two { grid-template-columns:1fr; } header h1 { font-size:22px; } }
+  .tabs { position:sticky; top:0; z-index:1000; background:var(--bg); padding:10px 0; display:flex; flex-wrap:wrap; gap:8px; }
+  .tabbtn { padding:9px 16px; border-radius:999px; border:1px solid var(--accent); background:#fff; color:var(--accent); font-weight:600; font-size:14px; cursor:pointer; }
+  .tabbtn.on { background:var(--accent); color:#fff; }
+  .panel { display:none; } .panel.on { display:block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>仮想街ふくろい 空き家・地域住宅ストック統合分析システム</h1>
+    <p>公開データの統合基盤とGISマップ</p>
+    <p style="font-size:13px">ダッシュボード版：上のボタンで7画面を切り替えて表示します。</p>
+    <span class="badge">Open Data Experimental Lab ／ 仮想街ふくろい版 2026-12-05</span>
+  </div>
+</header>
+<main><nav class="tabs"><button class="tabbtn on" data-t="dash">1 総合</button><button class="tabbtn" data-t="aki">2 住宅・空き家</button><button class="tabbtn" data-t="pop">3 人口・世帯</button><button class="tabbtn" data-t="gis">4 GIS</button><button class="tabbtn" data-t="bld">5 建物</button><button class="tabbtn" data-t="risk">6 リスク</button><button class="tabbtn" data-t="meta">8 出典・品質</button></nav><div class="panel on" id="p-dash">
+<div class="kpis">
+  <div class="kpi"><div class="label">地区数</div><div class="value">113</div><div class="sub">仮想街ふくろい全域・未採点7件</div></div>
+  <div class="kpi"><div class="label">総人口</div><div class="value">86,813人</div><div class="sub">町別人口 2026-10-31 集計</div></div>
+  <div class="kpi"><div class="label">高齢化率</div><div class="value">26.3%</div><div class="sub">65歳以上・町別年齢集計</div></div>
+  <div class="kpi"><div class="label">スコア最大</div><div class="value">41.2（三門町）</div><div class="sub">score45順TOP</div></div>
+  <div class="kpi"><div class="label">メッシュ</div><div class="value">149区画</div><div class="sub">浸水・土砂・駅集計</div></div>
+</div>
+<section>
+  <h2>プロジェクト概要</h2>
+  <p>仮想街ふくろいの公開データを地域単位で可視化・分析する7画面ダッシュボードです。いわたの数値は含みません。未取得は未取得と明示します。</p>
+</section>
+</div><div class="panel" id="p-aki"><section>
+  <h2>住宅・空き家統計（e-Stat 令和5年住宅・土地統計調査）</h2>
+  <p>仮想街ふくろいの空き家総数は <b>5,490戸</b>（令和5年）。総住宅数 39,400戸に対する空き家率は <b>13.93%</b>。</p>
+  <h3>種類別内訳</h3>
+  <table><tr><th>種類</th><th>戸数</th></tr><tr><td>賃貸用</td><td>3,410</td></tr><tr><td>賃貸・売却・二次以外</td><td>1,830</td></tr><tr><td>売却用</td><td>190</td></tr><tr><td>二次的</td><td>50</td></tr></table>
+  <h3>腐朽・破損・建て方・構造</h3>
+  <table><tr><th>区分</th><th>戸数</th></tr><tr><td>腐朽あり</td><td>430</td></tr><tr><td>一戸建</td><td>1,620</td></tr><tr><td>長屋共同他</td><td>3,870</td></tr><tr><td>木造計</td><td>2,210</td></tr><tr><td>非木造計</td><td>3,280</td></tr></table>
+  <h3>空き家率の推移</h3>
+  <table><tr><th>年</th><th>総住宅数</th><th>空き家数</th><th>空き家率</th></tr><tr><td>2003年</td><td>22,800</td><td>2,420</td><td>10.61%※</td></tr><tr><td>2008年</td><td>34,090</td><td>4,320</td><td>12.67%</td></tr><tr><td>2013年</td><td>36,250</td><td>6,030</td><td>16.63%</td></tr><tr><td>2018年</td><td>38,110</td><td>6,130</td><td>16.09%</td></tr><tr><td>2023年</td><td>39,400</td><td>5,490</td><td>13.93%</td></tr></table>
+  <p class="note">出典：総務省 住宅・土地統計調査。2008〜2023年は原表突合済み。※2003年は合併前旧袋井市の値（浅羽町合併は2005年）のため人口・率とも以降と比較不可。</p>
+</section>
+</div><div class="panel" id="p-pop"><section>
+  <h2>人口構造</h2>
+  <p>仮想街ふくろい113町の人口合計86,813人、高齢化率26.3%（65歳以上）。人口上位10町と未採点7町を示します。</p>
+  <h3>人口上位10町</h3>
+  <table><tr><th>町</th><th>人口</th><th>世帯</th><th>高齢化率</th></tr><tr><td>浅羽</td><td>4,336</td><td>1,908</td><td>28.3%</td></tr><tr><td>久能</td><td>3,723</td><td>1,612</td><td>20.5%</td></tr><tr><td>高尾</td><td>3,621</td><td>1,670</td><td>26.0%</td></tr><tr><td>豊沢</td><td>3,169</td><td>1,219</td><td>25.0%</td></tr><tr><td>川井</td><td>3,068</td><td>1,474</td><td>22.5%</td></tr><tr><td>諸井</td><td>2,633</td><td>1,204</td><td>26.8%</td></tr><tr><td>愛野</td><td>2,378</td><td>918</td><td>18.9%</td></tr><tr><td>堀越</td><td>2,212</td><td>897</td><td>19.3%</td></tr><tr><td>下山梨</td><td>1,954</td><td>861</td><td>28.9%</td></tr><tr><td>国本</td><td>1,929</td><td>890</td><td>27.5%</td></tr></table>
+  <h3>未採点の町（新設分割）</h3>
+  <table><tr><th>町</th><th>人口</th><th>理由</th></tr><tr><td>掛之上</td><td>406</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南一丁目</td><td>654</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南二丁目</td><td>508</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南三丁目</td><td>296</td><td>新設分割のため変化率除外</td></tr><tr><td>愛野南四丁目</td><td>432</td><td>新設分割のため変化率除外</td></tr><tr><td>春岡一丁目</td><td>853</td><td>新設分割のため変化率除外</td></tr><tr><td>春岡二丁目</td><td>409</td><td>新設分割のため変化率除外</td></tr></table>
+</section>
+</div><div class="panel" id="p-gis"><section>
+  <h2>GISマップ</h2>
+  <p>メッシュ149区画（浸水あり105・なし44、土砂あり77・なし72、袋井駅北口76・袋井駅南口73）。赤色メッシュ＝浸水想定あり。</p>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <div id="map" style="height:480px;border-radius:8px;border:1px solid var(--line);"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+  (window.__mapInits = window.__mapInits || []).push(function(){
+    var map = L.map('map'); (window.__maps = window.__maps || []).push(map);
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'国土地理院 標準地図',maxZoom:18}).addTo(map);
+    function meshStyle(f){var fl=f.properties.flood;return {color:'#666',weight:0.4,fillColor:fl?'#d32f2f':'#9e9e9e',fillOpacity:fl?0.55:0.3};}
+    var layers=[];
+    var jobs=[];
+    jobs.push(fetch('data/fukuroi_mesh.geojson').then(function(r){return r.json();}).then(function(gj){
+      var ml=L.geoJSON(gj,{style:meshStyle,onEachFeature:function(f,l){var p=f.properties;l.bindPopup('メッシュ '+p.mesh+'<br>浸水想定:'+(p.flood?'あり':'なし')+'<br>土砂:'+(p.land?'あり':'なし')+'<br>最寄:'+p.jr);}}).addTo(map);
+      layers.push(ml);}));
+    Promise.all(jobs).then(function(){
+      var g=L.featureGroup(layers); map.fitBounds(g.getBounds().pad(0.05));
+      L.control.scale({imperial:false}).addTo(map);
+      map.setMaxBounds(g.getBounds().pad(0.3)); map.setMinZoom(9);});
+  });
+  </script>
+</section>
+</div><div class="panel" id="p-bld"><section>
+  <h2>建物ストック分析（PLATEAU）</h2>
+  <p>国土交通省 PLATEAU 3D都市モデル（仮想街ふくろい）の建物 <b>54,341棟</b>を集計しました。</p>
+  <h3>用途別（上位10・国交省正式名称）</h3>
+  <table><tr><th>用途</th><th>棟数</th></tr><tr><td>411</td><td>35,737</td></tr><tr><td>441</td><td>3,611</td></tr><tr><td>461</td><td>2,802</td></tr><tr><td>451</td><td>2,715</td></tr><tr><td>412</td><td>2,409</td></tr><tr><td>431</td><td>1,884</td></tr><tr><td>422</td><td>1,805</td></tr><tr><td>402</td><td>1,101</td></tr><tr><td>413</td><td>1,005</td></tr><tr><td>401</td><td>955</td></tr></table>
+  <h3>建築年代別</h3>
+  <table><tr><th>年代</th><th>棟数</th></tr><tr><td>1900s</td><td>39</td></tr><tr><td>1910s</td><td>101</td></tr><tr><td>1920s</td><td>163</td></tr><tr><td>1930s</td><td>167</td></tr><tr><td>1940s</td><td>431</td></tr><tr><td>1950s</td><td>1,207</td></tr><tr><td>1960s</td><td>1,899</td></tr><tr><td>1970s</td><td>6,358</td></tr><tr><td>1980s</td><td>8,192</td></tr><tr><td>1990s</td><td>8,409</td></tr><tr><td>2000s</td><td>7,163</td></tr><tr><td>2010s</td><td>5,562</td></tr><tr><td>2020s</td><td>561</td></tr><tr><td>pre1900_suspect</td><td>739</td></tr></table>
+  <p class="note">出典：国土交通省 PLATEAU（袋井市）。用途名称はBuilding_usage.xml準拠。</p>
+</section>
+</div><div class="panel" id="p-risk"><section>
+  <h2>空き家リスク分析</h2>
+  <p>score45順TOP10（仮想街ふくろい実測・高齢化率つき）。</p>
+  <p>各指標を市内パーセンタイル0-100に換算し加重：高齢化率20＋人口減少率15＋世帯減少率10＝45点満点。高齢単身・空き家率・災害・交通は未取得のため除外（0扱いせず）。出典：risk_towns.py。</p>
+  <table><tr><th>順位</th><th>町</th><th>スコア</th><th>高齢化率</th><th>人口</th></tr><tr><td>1</td><td>三門町</td><td>41.2</td><td>39.3%</td><td>163</td></tr><tr><td>2</td><td>大谷</td><td>39.4</td><td>40.9%</td><td>347</td></tr><tr><td>3</td><td>袋井</td><td>38.8</td><td>41.2%</td><td>524</td></tr><tr><td>4</td><td>太郎助</td><td>38.3</td><td>33.8%</td><td>213</td></tr><tr><td>5</td><td>沖山梨</td><td>37.9</td><td>34.2%</td><td>225</td></tr><tr><td>6</td><td>方丈二丁目</td><td>36.2</td><td>34.1%</td><td>173</td></tr><tr><td>7</td><td>東同笠</td><td>35.1</td><td>38.8%</td><td>472</td></tr><tr><td>8</td><td>永楽町</td><td>35.0</td><td>29.7%</td><td>155</td></tr><tr><td>9</td><td>方丈五丁目</td><td>35.0</td><td>34.0%</td><td>194</td></tr><tr><td>10</td><td>新屋二丁目</td><td>34.8</td><td>30.5%</td><td>141</td></tr></table>
+</section>
+</div><div class="panel" id="p-meta"><section>
+  <h2>データソース一覧</h2>
+  <table>
+    <tr><th>データ</th><th>出典</th><th>状態</th></tr>
+    <tr><td>地域サマリ（113町）</td><td>袋井市 町別人口（2026-10-31）</td><td class="ok">取得済み</td></tr>
+    <tr><td>人口変化率</td><td>国勢調査 小地域集計（平成27年・令和2年）。変化率は令和2年から2026年10月までの同月比較</td><td class="ok">取得済み</td></tr>
+    <tr><td>メッシュ分析（149区画）</td><td>国土数値情報 洪水浸水想定区域・土砂災害警戒区域データとOpenStreetMap（最寄駅）をもとに集計</td><td class="ok">取得済み</td></tr>
+    <tr><td>最寄駅</td><td>OpenStreetMap（Nominatim取得 2026-12-05）© OpenStreetMap contributors（ODbL）</td><td class="ok">取得済み</td></tr>
+    <tr><td>住宅統計</td><td>e-Stat 住宅・土地統計調査（令和5年）</td><td class="ok">取得済み（空き家5,490戸・率13.93%）</td></tr>
+    <tr><td>建物集計</td><td>国土交通省 PLATEAU（袋井市）</td><td class="ok">取得済み（54,341棟）</td></tr>
+    <tr><td>高齢化率</td><td>袋井市 町別人口（2026-10-31・年齢別集計）</td><td class="ok">取得済み（全市26.3%）</td></tr>
+  </table>
+  <p class="note">低信頼地区：7地区。人口・世帯の変化率が算出できない地区はスコア45の算出対象から除外しています。該当する未採点7町は「3 人口・世帯」タブに理由つきで掲載しています。人口の基準日は2026-10-31です。</p>
+</section>
+</div><script>
+  var mapInited = false;
+  function showTab(t) {
+    document.querySelectorAll('.tabbtn').forEach(function(b){ b.classList.toggle('on', b.dataset.t === t); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'p-' + t); });
+    if(t==='gis'){ if(!mapInited && window.__mapInits){ mapInited=true; window.__mapInits.forEach(function(f){ f(); }); } setTimeout(function(){ (window.__maps||[]).forEach(function(m){ m.invalidateSize(); }); },60); }
+    window.scrollTo({top: 0});
+  }
+  document.querySelectorAll('.tabbtn').forEach(function(b){
+    b.addEventListener('click', function(){ showTab(b.dataset.t); });
+  });
+</script>
+</main>
+<footer>Open Data Experimental Lab ／ 仮想街ふくろい版 ／ <a href="../index.html" style="color:#666">← トップへ戻る</a></footer>
+</body>
+</html>
