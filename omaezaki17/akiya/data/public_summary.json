@@ -1,0 +1,13 @@
+{
+  "virtual_name": "仮想街おまえざき",
+  "city_code": "22223",
+  "districts": 33,
+  "population_total": 27443,
+  "households_total": 11476,
+  "low_confidence_districts": 33,
+  "mesh_count": 95,
+  "reference_date_town": "令和8年10月（町別PDF）",
+  "has_aging_rate": true,
+  "has_change_rates": false,
+  "generated": "2026-12-06"
+}

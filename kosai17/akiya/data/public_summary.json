@@ -1,0 +1,13 @@
+{
+  "virtual_name": "仮想街こさい",
+  "city_code": "22221",
+  "districts": 67,
+  "population_total": 57885,
+  "households_total": 23005,
+  "low_confidence_districts": 7,
+  "mesh_count": 106,
+  "reference_date_town": "2026年10月（町別）",
+  "has_aging_rate": true,
+  "has_change_rates": true,
+  "generated": "2026-12-06"
+}

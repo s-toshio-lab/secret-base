@@ -1,0 +1,13 @@
+{
+  "virtual_name": "仮想街もり",
+  "city_code": "22461",
+  "districts": 79,
+  "population_total": 17457,
+  "households_total": 6242,
+  "low_confidence_districts": 29,
+  "mesh_count": 171,
+  "reference_date_town": "2026-12-01現在",
+  "has_aging_rate": true,
+  "has_change_rates": true,
+  "generated": "2026-12-06"
+}

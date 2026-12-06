@@ -1,0 +1,13 @@
+{
+  "virtual_name": "仮想街かけがわ",
+  "city_code": "22213",
+  "districts": 186,
+  "population_total": 114954,
+  "households_total": 43770,
+  "low_confidence_districts": 60,
+  "mesh_count": 307,
+  "reference_date_town": "2026-10-31（大字別）・変化率2026-04-30→2026-10-31",
+  "has_aging_rate": true,
+  "has_change_rates": true,
+  "generated": "2026-12-06"
+}

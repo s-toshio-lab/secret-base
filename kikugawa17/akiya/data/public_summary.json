@@ -1,0 +1,13 @@
+{
+  "virtual_name": "仮想街きくがわ",
+  "city_code": "22224",
+  "districts": 138,
+  "population_total": 47789,
+  "households_total": 17759,
+  "low_confidence_districts": 32,
+  "mesh_count": 122,
+  "reference_date_town": "令和8年11月末（全域）・町別は地域集計",
+  "has_aging_rate": true,
+  "has_change_rates": true,
+  "generated": "2026-12-06"
+}
