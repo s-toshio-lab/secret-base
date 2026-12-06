@@ -15,7 +15,7 @@ th{background:#f2f4f7;cursor:pointer;user-select:none}th.nosort{cursor:default}.
 footer{color:#666;font-size:12px;text-align:center;padding:20px}#map{height:520px;border-radius:8px;border:1px solid var(--line);}</style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head>
 <body><header><div class="wrap"><h1>仮想街おまえざき GIS</h1><p>升ポリゴン（属性 mesh・flood・land・jr のみ）・町集計と升集計のみ公開</p></div></header>
-<main><section><h2>地図</h2><div id="map"></div><p class="note">flood＝洪水浸水想定の有無、land＝土砂災害警戒区域の有無、jr＝最寄駅名。土砂・行政区域の生ポリゴンは含まない。個人の位置情報・個別物件座標は含まない。</p><p class="note">土砂災害警戒区域は未取得のため判定していません。表示の0は「区域なし」を意味しません</p><p class="note">洪水浸水想定区域は未取得のため判定していません。表示の0は「区域なし」を意味しません</p><p><a href="../index.html">← 総合ページへ戻る</a></p></section></main>
+<main><section><h2>地図</h2><div id="map"></div><p class="note">flood＝洪水浸水想定の有無、land＝土砂災害警戒区域の有無、jr＝最寄駅名。土砂・行政区域の生ポリゴンは含まない。個人の位置情報・個別物件座標は含まない。</p><p><a href="../index.html">← 総合ページへ戻る</a></p></section></main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>var map=L.map('map');L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{attribution:'国土地理院 標準地図',maxZoom:18}).addTo(map);
 function st(f){var fl=f.properties.flood;return {color:'#666',weight:0.4,fillColor:fl?'#d32f2f':'#9e9e9e',fillOpacity:fl?0.55:0.3};}

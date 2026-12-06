@@ -6,7 +6,7 @@
   "households_total": 23005,
   "low_confidence_districts": 7,
   "mesh_count": 106,
-  "reference_date_town": "2026年10月（町別）",
+  "reference_date_town": "国勢小地域R02（年齢・人口）・H27→R02変化率",
   "has_aging_rate": true,
   "has_change_rates": true,
   "generated": "2026-12-06"
