@@ -2,65 +2,573 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="仮想街の入口（9市）。仮想の街『いわた』『もり』『ふくろい』『かけがわ』『ふじえだ』『きくがわ』『こさい』『おまえざき』の17テーマ分析と、『しまだ』の生活マップへの入口。">
-<title>仮想街の入口（9市）</title>
+<title>仮想街の入口（9市）｜選んで進むポータル</title>
 <style>
+/* ポータルドラフト: デザインはデザイン型化で決定したDADS初期値
+   （プライマリ #0017C1、リンク #00118F、本文 #333333、白地、角丸はカード16px・ボタン8px、
+   システムフォント、本文16px・行間1.5以上・タップ領域44px以上）。
+   towns.html（市町の入口）用に、ポータルのドラフトから整えたもの。 */
 :root{
-  --bg:#faf8f4; --card:#ffffff; --ink:#2b2b2b; --muted:#6b6b6b;
-  --accent:#1f6feb; --accent-soft:#e8f0fe; --line:#e5e0d8; --radius:12px;
+  --primary:#0017C1; --link:#00118F; --ink:#333333; --bg:#ffffff;
+  --muted:#595959; --line:#d9d9d9; --soft:#e8eefa; --thead:#f0f0f0;
+  --radius-card:16px; --radius-ui:8px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-  line-height:1.7}
-header.top{background:#1c2b39;color:#fff;padding:20px 16px}
-header.top h1{margin:0 0 4px;font-size:1.25rem}
-header.top p{margin:0;color:#c8d3de;font-size:.85rem}
-nav.bread{padding:10px 16px;font-size:.85rem;color:var(--muted)}
-nav.bread a{color:var(--accent);text-decoration:none}
-main{max-width:960px;margin:0 auto;padding:0 16px 48px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.card h2{margin:0 0 8px;font-size:1.05rem}
-.card ul{margin:0;padding-left:1.4em}
-.card li{margin:4px 0}
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",sans-serif;
+  font-size:16px;line-height:1.7}
+header.top{background:var(--primary);color:#fff;padding:40px 16px 32px;border-radius:0}
+header.top h1{max-width:960px;margin:0 auto 8px;font-size:2rem;line-height:1.4;letter-spacing:.06em}
+header.top p{max-width:960px;margin:0 auto;color:#dbe2f8;font-size:1rem}
+main{max-width:960px;margin:0 auto;padding:0 16px 64px}
+nav.bread{padding:16px 0 0;font-size:.875rem;color:var(--muted)}
+nav.bread a{color:var(--link)}
+.notice{background:#fff8e1;border:1px solid #e3cf8a;border-radius:var(--radius-ui);
+  padding:16px;font-size:.875rem;margin:24px 0}
+/* 現在地のステップ表示 */
+.steps{margin:24px 0 8px}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 32px}
+.steps .step{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--muted)}
+.steps .stepnum{display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  font-weight:700;font-size:1rem;background:var(--bg);color:var(--muted)}
+.steps .steplabel{font-size:1rem}
+.steps .step.done .stepnum{border-color:var(--primary);color:var(--primary)}
+.steps .step.done .steplabel{color:var(--ink)}
+.steps .step.current .stepnum{background:var(--primary);border-color:var(--primary);color:#fff}
+.steps .step.current .steplabel{color:var(--ink);font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-card);
+  padding:32px;margin:24px 0;animation:rise .35s ease both}
+.card h2{margin:0 0 16px;font-size:1.375rem;line-height:1.5;letter-spacing:.02em;
+  border-left:4px solid var(--primary);padding-left:16px}
 .card p{margin:0 0 8px}
-.card p:last-child{margin-bottom:0}
-.card a{color:var(--accent)}
-.src{font-size:.78rem;color:var(--muted);margin-top:10px}
-.src a{color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:16px;text-align:center;
-  font-size:.78rem;color:var(--muted)}
+.step-label{font-size:.875rem;color:var(--primary);font-weight:700;letter-spacing:.12em;margin:0 0 8px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{display:inline-flex;align-items:center;min-height:44px;
+  padding:8px 24px;border:1px solid var(--primary);border-radius:var(--radius-ui);
+  background:var(--bg);color:var(--primary);font-size:1rem;cursor:pointer;font-family:inherit;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.choice:hover{background:var(--soft)}
+.choice.selected{background:var(--primary);color:#fff}
+.choice:disabled{border-color:var(--line);color:var(--muted);background:#f7f7f7;cursor:not-allowed}
+/* 1段目: 市はカード型グリッド */
+#cityChoices{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+#cityChoices .choice{flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:88px;padding:16px;border-radius:var(--radius-card);text-align:left}
+#cityChoices .cityname{font-size:1.25rem;font-weight:700;line-height:1.5}
+#cityChoices .citymeta{font-size:.875rem;color:var(--muted);margin-top:4px;line-height:1.5}
+#cityChoices .choice.selected .citymeta{color:#dbe2f8}
+.disabled-note{font-size:.875rem;color:var(--muted);margin-top:8px}
+.backrow{margin:24px 0 0}
+.btn-link{display:inline-flex;align-items:center;min-height:44px;
+  padding:8px 24px;border:1px solid var(--primary);border-radius:var(--radius-ui);
+  background:var(--bg);color:var(--primary);text-decoration:none;font-size:1rem;cursor:pointer;font-family:inherit;
+  transition:background-color .2s ease,color .2s ease}
+.btn-link:hover{background:var(--soft)}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.linklist{list-style:none;margin:16px 0 0;padding:0}
+.linklist li{border-top:1px solid var(--line)}
+.linklist li:first-child{border-top:none}
+.linklist a{display:flex;align-items:center;min-height:44px;padding:8px 16px;text-decoration:none;
+  transition:background-color .2s ease}
+.linklist a::after{content:"›";margin-left:auto;color:var(--muted);font-size:1.25rem;line-height:1}
+.linklist a:hover{background:var(--soft)}
+.linklist .no{color:var(--muted);font-size:.875rem;margin-right:8px;min-width:2.2em}
+.stats{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.stat{flex:1 1 120px;border:1px solid var(--line);border-radius:var(--radius-ui);
+  padding:16px;background:#fbfbfc}
+.stat .k{font-size:.875rem;color:var(--muted)}
+.stat .v{font-size:1.75rem;font-weight:700;margin-top:4px;color:var(--primary);
+  font-variant-numeric:tabular-nums;line-height:1.4}
+.meta{font-size:.875rem;color:var(--muted);margin-top:16px}
+.err{border:1px solid #e5534b;background:#fff5f5;color:#8c2b26;
+  border-radius:var(--radius-ui);padding:16px}
+.note{font-size:.875rem;color:var(--muted)}
+.searchrow{margin:0 0 16px}
+.searchrow label{font-size:.875rem;color:var(--muted);display:block;margin-bottom:4px}
+.searchrow input{font-size:16px;padding:8px 16px;border:1px solid var(--line);
+  border-radius:var(--radius-ui);width:100%;max-width:420px;min-height:44px;font-family:inherit}
+.tblwrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:var(--radius-ui)}
+table.data{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:12px 16px;text-align:right;white-space:nowrap}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data thead th{background:var(--thead);cursor:pointer;user-select:none;position:sticky;top:0}
+table.data thead th.sorted{background:var(--soft);box-shadow:inset 0 -2px 0 var(--primary)}
+table.data tbody tr:not(.low):hover td{background:#f5f7ff}
+table.data th .arr{color:var(--primary);font-size:.875rem}
+tr.low td{background:#fdf6e5}
+.lowtag{color:#9a6a00;font-size:.875rem}
+.src{font-size:.875rem;color:var(--muted);margin-top:16px}
+footer{border-top:1px solid var(--line);padding:32px 16px;text-align:center;
+  font-size:.875rem;color:var(--muted)}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  .card{animation:none}
+  .choice,.btn-link,.linklist a{transition:none}
+}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>仮想街の入口（9市）</h1>
+  <h1>仮想街の入口（9市）</h1>
+  <p>市を選ぶ → 分類を選ぶ → 地区・テーマへ。静岡県9市町の公開データへの入口です。</p>
 </header>
-<nav class="bread"><a href="index.html">管理人の部屋（トップ）</a></nav>
 <main>
-<section class="card">
-<p>仮想の街9市の入口をまとめた置き場です。8市は同じ17テーマの形でそろえています。『しまだ』は生活マップ（テーマ09 生活空白地）のみです。</p>
-<ul>
-<li><a href="iwata17/">仮想街いわた 17テーマ</a>：仮想の街『いわた』の17テーマ分析。</li>
-<li><a href="mori17/">仮想街もり 17テーマ</a>：仮想の街『もり』の17テーマ分析。</li>
-<li><a href="mori17/akiya/">仮想街もり 空き家・地域ストック</a>：仮想の街『もり』の空き家・地域住宅ストック分析。</li>
-<li><a href="fukuroi17/">仮想街ふくろい 17テーマ</a>：仮想の街『ふくろい』の17テーマ分析。</li>
-<li><a href="fukuroi17/akiya/">仮想街ふくろい 空き家・地域ストック</a>：仮想の街『ふくろい』の空き家・地域住宅ストック分析。</li>
-<li><a href="kakegawa17/">仮想街かけがわ 17テーマ</a>：仮想の街『かけがわ』の17テーマ分析。</li>
-<li><a href="kakegawa17/akiya/">仮想街かけがわ 空き家・地域ストック</a>：仮想の街『かけがわ』の空き家・地域住宅ストック分析。</li>
-<li><a href="fujieda17/">仮想街ふじえだ 17テーマ</a>：仮想の街『ふじえだ』の17テーマ分析。</li>
-<li><a href="kikugawa17/">仮想街きくがわ 17テーマ</a>：仮想の街『きくがわ』の17テーマ分析。</li>
-<li><a href="kikugawa17/akiya/">仮想街きくがわ 空き家・地域ストック</a>：仮想の街『きくがわ』の空き家・地域住宅ストック分析。</li>
-<li><a href="kosai17/">仮想街こさい 17テーマ</a>：仮想の街『こさい』の17テーマ分析。</li>
-<li><a href="kosai17/akiya/">仮想街こさい 空き家・地域ストック</a>：仮想の街『こさい』の空き家・地域住宅ストック分析。</li>
-<li><a href="omaezaki17/">仮想街おまえざき 17テーマ</a>：仮想の街『おまえざき』の17テーマ分析。</li>
-<li><a href="omaezaki17/akiya/">仮想街おまえざき 空き家・地域ストック</a>：仮想の街『おまえざき』の空き家・地域住宅ストック分析。</li>
-<li><a href="shimada17/">仮想街しまだ 生活マップ</a>：仮想の街『しまだ』の生活マップ（テーマ09 生活空白地）のみ。</li>
-</ul>
-</section>
+<nav class="bread" aria-label="パンくず"><a href="index.html">管理人の部屋（トップ）</a> ＞ 仮想街の入口（9市）</nav>
+<p class="notice">仮想の街9市の入口です。8市は同じ17テーマの形でそろえています。『しまだ』は生活マップ（テーマ09 生活空白地帯）のみです。藤枝・島田は空き家・地域ストックの横展開の対象外です。データとリンクは公開済みのものをそのまま読みます。</p>
+
+<nav class="steps" aria-label="進み具合">
+  <ol>
+    <li class="step current" id="st1" aria-current="step"><span class="stepnum">1</span><span class="steplabel">市を選ぶ</span></li>
+    <li class="step" id="st2"><span class="stepnum">2</span><span class="steplabel">分類を選ぶ</span></li>
+    <li class="step" id="st3"><span class="stepnum">3</span><span class="steplabel">地区・テーマ・地図</span></li>
+  </ol>
+</nav>
+
+<div class="card" id="step1">
+  <p class="step-label">1段目</p>
+  <h2>市を選んでください</h2>
+  <div class="choices" id="cityChoices"></div>
+</div>
+
+<div class="card" id="step2" hidden>
+  <p class="step-label">2段目</p>
+  <h2 id="catTitle">分類を選んでください</h2>
+  <div class="choices" id="catChoices"></div>
+  <p class="disabled-note" id="akiyaDisabledNote" hidden></p>
+  <div class="backrow"><button type="button" class="btn-link" id="backToCity">← 市の選択に戻る</button></div>
+</div>
+
+<div id="step3"></div>
 </main>
-<footer>仮想街の入口（9市）</footer>
+<footer>
+  データ出典: GitHub リポジトリ s-toshio-lab/secret-base の公開ファイル（public_summary.json / towns.csv ほか）と、公開済みページへのリンク。<br>
+  表示名は「仮想街＋ひらがな」。
+</footer>
+
+<script>
+"use strict";
+var RAW = "https://raw.githubusercontent.com/s-toshio-lab/secret-base/main/";
+var PAGES = "https://s-toshio-lab.github.io/secret-base/";
+var THEMES = "https://s-toshio-lab.github.io/iwata-open-data-themes/";
+
+/* テーマの正式タイトル（各テーマページの <title> で確認した共通タイトル） */
+var THEME_TITLES = [
+  "公共施設×人口","人口構造","製造業・産業構造","子育て環境","文化・観光",
+  "医療・福祉施設","商業・買い物環境","公共交通","生活空白地帯","公園・緑地",
+  "災害リスク","避難・孤立","農地・住宅・土地利用","公共施設の将来負担","緑地・暑熱",
+  "統合","将来シナリオ"
+];
+
+/* リンクはすべて実在を確認したものだけを使う（確認日 2026-12-11）。
+   地図のファイル名は市によって gis_flood.html 型と gis-flood.html 型がある。 */
+var CITIES = [
+  { key:"iwata", name:"磐田市", vname:"仮想街いわた", kind:"iwata", folder:null,
+    akiyaPage: PAGES + "akiya/",
+    themeBase: THEMES, themeOnly:null,
+    maps:[
+      {label:"GIS 生活マップ", url: THEMES + "gis_life.html"},
+      {label:"GIS 公園誘致圏マップ", url: THEMES + "gis_parks.html"},
+      {label:"GIS 洪水浸水マップ", url: THEMES + "gis_flood.html"},
+      {label:"GIS 施設配置マップ", url: PAGES + "iwata17/gis_facilities.html"}
+    ]},
+  { key:"fukuroi", name:"袋井市", vname:"仮想街ふくろい", kind:"std", folder:"fukuroi17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "fukuroi17/gis_life.html"},
+      {label:"GIS 公園誘致圏マップ", url: PAGES + "fukuroi17/gis_parks.html"}
+    ]},
+  { key:"kakegawa", name:"掛川市", vname:"仮想街かけがわ", kind:"std", folder:"kakegawa17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "kakegawa17/gis_life.html"},
+      {label:"GIS 公園誘致圏マップ", url: PAGES + "kakegawa17/gis_parks.html"},
+      {label:"GIS 洪水浸水マップ", url: PAGES + "kakegawa17/gis_flood.html"}
+    ]},
+  { key:"kikugawa", name:"菊川市", vname:"仮想街きくがわ", kind:"std", folder:"kikugawa17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "kikugawa17/gis_life.html"},
+      {label:"GIS 公園誘致圏マップ", url: PAGES + "kikugawa17/gis-parks.html"},
+      {label:"GIS 洪水浸水マップ", url: PAGES + "kikugawa17/gis-flood.html"}
+    ]},
+  { key:"kosai", name:"湖西市", vname:"仮想街こさい", kind:"std", folder:"kosai17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "kosai17/gis_life.html"},
+      {label:"GIS 公園誘致圏マップ", url: PAGES + "kosai17/gis-parks.html"},
+      {label:"GIS 洪水浸水マップ", url: PAGES + "kosai17/gis-flood.html"}
+    ]},
+  { key:"omaezaki", name:"御前崎市", vname:"仮想街おまえざき", kind:"std", folder:"omaezaki17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "omaezaki17/gis_life.html"}
+    ]},
+  { key:"mori", name:"森町", vname:"仮想街もり", kind:"std", folder:"mori17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "mori17/gis_life.html"}
+    ]},
+  { key:"fujieda", name:"藤枝市", vname:"仮想街ふじえだ", kind:"out", folder:"fujieda17",
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "fujieda17/gis_life.html"},
+      {label:"GIS 公園誘致圏マップ", url: PAGES + "fujieda17/gis-parks.html"},
+      {label:"GIS 洪水浸水マップ", url: PAGES + "fujieda17/gis-flood.html"}
+    ]},
+  { key:"shimada", name:"島田市", vname:"仮想街しまだ", kind:"out", folder:"shimada17",
+    themeOnly:[9],
+    maps:[
+      {label:"GIS 生活マップ", url: PAGES + "shimada17/gis_life.html"}
+    ]}
+];
+CITIES.forEach(function(c){
+  if(!c.themeBase) c.themeBase = PAGES + c.folder + "/";
+  if(!c.akiyaPage) c.akiyaPage = PAGES + c.folder + "/akiya/";
+  c.topPage = c.folder ? (PAGES + c.folder + "/") : (PAGES + "iwata17/");
+});
+
+var curCity = null, curCat = null;
+var cache = {};
+var curRows = [], curCols = [], sortKey = null, sortAsc = true, filterText = "";
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(ch){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
+function num(n){ return (n==null||n==="") ? "—" : Number(n).toLocaleString("ja-JP"); }
+function pct(v){ return (v==null||v==="") ? "—" : v; }
+function fetchText(url){
+  return fetch(url).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    return r.text();
+  });
+}
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/, "");
+  var rows = [], row = [], field = "", inQ = false, i, ch;
+  for(i=0;i<text.length;i++){
+    ch = text[i];
+    if(inQ){
+      if(ch === '"'){ if(text[i+1] === '"'){ field += '"'; i++; } else inQ = false; }
+      else field += ch;
+    }else if(ch === '"'){ inQ = true; }
+    else if(ch === ","){ row.push(field); field = ""; }
+    else if(ch === "\n"){ row.push(field); field = ""; rows.push(row); row = []; }
+    else if(ch !== "\r"){ field += ch; }
+  }
+  if(field !== "" || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(function(r){ return r.length > 1 || (r.length===1 && r[0] !== ""); });
+}
+
+/* ---------- 現在地のステップ表示（表示層のみ） ---------- */
+function setStep(n){
+  [1,2,3].forEach(function(i){
+    var li = document.getElementById("st" + i);
+    if(!li) return;
+    li.classList.toggle("current", i === n);
+    li.classList.toggle("done", i < n);
+    if(i === n) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  });
+}
+
+/* 市カードの補足（地区数・人口）: 既存の取得処理がキャッシュした実データから流し込む。
+   取得に失敗した市は仮想街名だけの表示のままにする。 */
+function fillCityMeta(c, data){
+  var b = cityBox.querySelector('[data-key="' + c.key + '"] .citymeta');
+  if(b && data && data.summary){
+    b.textContent = c.vname + " ／ 地区数 " + num(data.summary.districts)
+      + " ・ 人口 " + num(data.summary.population);
+  }
+}
+
+/* ---------- 1段目: 市 ---------- */
+var cityBox = document.getElementById("cityChoices");
+CITIES.forEach(function(c){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "choice";
+  b.setAttribute("data-key", c.key);
+  var nm = document.createElement("span");
+  nm.className = "cityname"; nm.textContent = c.name;
+  var mt = document.createElement("span");
+  mt.className = "citymeta"; mt.textContent = c.vname;
+  b.appendChild(nm); b.appendChild(mt);
+  b.addEventListener("click", function(){ selectCity(c); });
+  cityBox.appendChild(b);
+});
+
+/* 補足表示のためだけに、既存の取得処理を先読みしてキャッシュとカードを温める（URLは従来どおり）。 */
+CITIES.forEach(function(c){
+  if(c.kind === "out") return;
+  var p = (c.kind === "iwata") ? loadIwata(c) : loadStd(c);
+  p.then(function(data){
+    if(!cache[c.key]) cache[c.key] = data;
+    fillCityMeta(c, cache[c.key]);
+  }).catch(function(){ /* 補足が出ないだけ。空き家ビューの取得は従来どおり */ });
+});
+
+function selectCity(c){
+  curCity = c; curCat = null;
+  setStep(2);
+  cityBox.querySelectorAll(".choice").forEach(function(b){
+    b.classList.toggle("selected", b.getAttribute("data-key") === c.key);
+  });
+  document.getElementById("step3").innerHTML = "";
+  var step2 = document.getElementById("step2");
+  step2.hidden = false;
+  step2.style.animation = "none"; void step2.offsetWidth; step2.style.animation = "";
+  document.getElementById("catTitle").textContent = c.name + "（" + c.vname + "）の分類を選んでください";
+  var note = document.getElementById("akiyaDisabledNote");
+  if(c.kind === "out"){
+    note.hidden = false;
+    note.textContent = "空き家・地域ストックは横展開の対象外のため、" + c.name + "では選べません。17テーマと地図は開けます。";
+  } else {
+    note.hidden = true; note.textContent = "";
+  }
+  renderCatButtons();
+  step2.scrollIntoView({block:"start"});
+}
+
+function renderCatButtons(){
+  var box = document.getElementById("catChoices");
+  box.innerHTML = "";
+  var cats = [
+    {id:"akiya", label:"空き家・地域ストック", disabled: curCity.kind === "out"},
+    {id:"themes", label:"17テーマ", disabled:false},
+    {id:"maps", label:"地図", disabled:false}
+  ];
+  cats.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "choice" + (curCat === cat.id ? " selected" : "");
+    b.textContent = cat.label; b.disabled = cat.disabled;
+    b.addEventListener("click", function(){ selectCat(cat.id); });
+    box.appendChild(b);
+  });
+}
+
+document.getElementById("backToCity").addEventListener("click", function(){
+  setStep(1);
+  document.getElementById("step2").hidden = true;
+  document.getElementById("step3").innerHTML = "";
+  curCity = null; curCat = null;
+  cityBox.querySelectorAll(".choice").forEach(function(b){ b.classList.remove("selected"); });
+  document.getElementById("step1").scrollIntoView({block:"start"});
+});
+
+/* ---------- 2段目 → 3段目 ---------- */
+function selectCat(id){
+  curCat = id;
+  setStep(3);
+  renderCatButtons();
+  var out = document.getElementById("step3");
+  if(id === "themes") renderThemes(out);
+  else if(id === "maps") renderMaps(out);
+  else if(id === "akiya") renderAkiya(out);
+  out.scrollIntoView({block:"start"});
+}
+
+function renderThemes(out){
+  var c = curCity;
+  var nums = c.themeOnly || [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
+  var html = '<div class="card"><p class="step-label">3段目</p><h2>'
+    + esc(c.vname) + " 17テーマ</h2>"
+    + '<p class="note">テーマを選ぶと、既存の公開ページへ移動します。</p><ul class="linklist">';
+  nums.forEach(function(n){
+    var nn = ("0" + n).slice(-2);
+    html += '<li><a href="' + c.themeBase + "theme" + nn + '.html">'
+      + '<span class="no">' + nn + "</span>テーマ" + nn + " " + esc(THEME_TITLES[n-1]) + "</a></li>";
+  });
+  html += '</ul><p class="src"><a href="' + c.topPage + '">' + esc(c.vname)
+    + "のトップページ</a>（テーマ一覧の元の置き場）</p></div>";
+  out.innerHTML = html;
+}
+
+function renderMaps(out){
+  var c = curCity;
+  var html = '<div class="card"><p class="step-label">3段目</p><h2>'
+    + esc(c.vname) + " 地図</h2>"
+    + '<p class="note">地図を選ぶと、既存の公開ページへ移動します。</p><ul class="linklist">';
+  c.maps.forEach(function(m){
+    html += '<li><a href="' + m.url + '">' + esc(m.label) + "</a></li>";
+  });
+  html += "</ul></div>";
+  out.innerHTML = html;
+}
+
+/* ---------- 空き家・地域ストック ---------- */
+function loadStd(c){
+  var base = RAW + c.folder + "/akiya/data/";
+  return Promise.all([
+    fetchText(base + "public_summary.json").then(function(t){ return JSON.parse(t); }),
+    fetchText(base + "towns.csv")
+  ]).then(function(res){
+    var s = res[0], csv = parseCSV(res[1]);
+    var head = csv[0], idx = {};
+    head.forEach(function(h,i){ idx[h.trim()] = i; });
+    var rows = csv.slice(1).map(function(r){
+      return {
+        town: r[idx.town],
+        total: r[idx.total], households: r[idx.households],
+        aging_rate: r[idx.aging_rate], pop_change_rate: r[idx.pop_change_rate],
+        hh_change_rate: r[idx.hh_change_rate], low: (r[idx.low_conf] === "low")
+      };
+    });
+    return {
+      summary: {
+        name: s.virtual_name, districts: s.districts,
+        population: s.population_total, households: s.households_total,
+        low: s.low_confidence_districts, mesh: s.mesh_count,
+        refdate: s.reference_date_town, generated: s.generated
+      },
+      cols: [
+        {key:"town", label:"地区名"},
+        {key:"total", label:"人口", fmt:num},
+        {key:"households", label:"世帯数", fmt:num},
+        {key:"aging_rate", label:"高齢化率%", fmt:pct},
+        {key:"pop_change_rate", label:"人口変化率%", fmt:pct},
+        {key:"hh_change_rate", label:"世帯変化率%", fmt:pct}
+      ],
+      rows: rows, note: ""
+    };
+  });
+}
+
+function loadIwata(c){
+  return Promise.all([
+    fetchText(RAW + "akiya/index.html"),
+    fetchText(RAW + "akiya/gis_data.geojson").then(function(t){ return JSON.parse(t); })
+  ]).then(function(res){
+    var doc = new DOMParser().parseFromString(res[0], "text/html");
+    var tbl = doc.querySelector("table.town-sort");
+    if(!tbl) throw new Error("磐田の指標表が見つかりません");
+    var rows = [], pop = 0, hh = 0, low = 0;
+    tbl.querySelectorAll("tbody tr").forEach(function(tr){
+      var td = tr.querySelectorAll("td");
+      var p = Number(String(td[1].textContent).replace(/,/g,""));
+      var h = Number(String(td[2].textContent).replace(/,/g,""));
+      var isLow = td[3].textContent.indexOf("低信頼") >= 0;
+      pop += p; hh += h; if(isLow) low++;
+      rows.push({ town: td[0].textContent.trim(), total: p, households: h,
+                  note: isLow ? "参考値（低信頼度）" : "", low: isLow });
+    });
+    return {
+      summary: {
+        name: "仮想街いわた", districts: rows.length, population: pop,
+        households: hh, low: low, mesh: res[1].features.length,
+        refdate: "公開ページの町丁別指標表から集計", generated: ""
+      },
+      cols: [
+        {key:"town", label:"地区名"},
+        {key:"total", label:"人口", fmt:num},
+        {key:"households", label:"世帯数", fmt:num},
+        {key:"note", label:"備考"}
+      ],
+      rows: rows,
+      note: "磐田は public_summary.json / towns.csv が無いため、公開ページ（akiya/index.html）の町丁別指標表と gis_data.geojson から取得しています。率の列は公開表に無いため表示しません。"
+    };
+  });
+}
+
+function renderAkiya(out){
+  var c = curCity;
+  out.innerHTML = '<div class="card"><p class="note">読み込み中…</p></div>';
+  if(cache[c.key]){ drawAkiya(out, cache[c.key]); return; }
+  var p = (c.kind === "iwata") ? loadIwata(c) : loadStd(c);
+  p.then(function(data){
+    cache[c.key] = data;
+    fillCityMeta(c, data);
+    if(curCity === c && curCat === "akiya") drawAkiya(out, data);
+  }).catch(function(e){
+    if(curCity !== c || curCat !== "akiya") return;
+    out.innerHTML = '<div class="card"><div class="err">'
+      + esc(c.vname) + " のデータを取得できませんでした（" + esc(e.message) + "）。"
+      + '既存ページは <a href="' + c.akiyaPage + '">こちら</a> から開けます。</div></div>';
+  });
+}
+
+function stat(k,v){ return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + v + "</div></div>"; }
+
+function drawAkiya(out, data){
+  var s = data.summary, c = curCity;
+  var html = '<div class="card"><p class="step-label">3段目</p><h2>'
+    + esc(s.name) + " 空き家・地域ストック</h2>"
+    + '<div class="stats">'
+    + stat("地区数", num(s.districts))
+    + stat("総人口", num(s.population))
+    + stat("世帯数", num(s.households))
+    + stat("低信頼の地区", num(s.low))
+    + stat("GIS升数", num(s.mesh))
+    + "</div>"
+    + '<div class="meta">基準・出典メモ: ' + esc(s.refdate || "—")
+    + (s.generated ? " ／ 生成日: " + esc(s.generated) : "")
+    + "</div>"
+    + '<p style="margin-top:16px"><a class="btn-link" href="' + c.akiyaPage + '">'
+    + esc(s.name) + "の空き家・地域ストックのページを開く</a></p></div>";
+  if(data.note) html += '<div class="card"><p class="note">' + esc(data.note) + "</p></div>";
+  html += '<div class="card"><div class="searchrow">'
+    + '<label for="townSearch">地区名で検索</label>'
+    + '<input type="search" id="townSearch" placeholder="地区名の一部を入力"></div>'
+    + '<div class="tblwrap"><table class="data"><thead><tr id="thead"></tr></thead>'
+    + '<tbody id="tbody"></tbody></table></div>'
+    + '<p class="note" style="margin-top:8px">見出しを押すと並び替えます。色付きの行は低信頼の地区です。地区名を選ぶと、この市の空き家・地域ストックのページへ移動します。</p></div>';
+  out.innerHTML = html;
+  curCols = data.cols; curRows = data.rows.slice();
+  sortKey = null; sortAsc = true; filterText = "";
+  var input = document.getElementById("townSearch");
+  input.addEventListener("input", function(){
+    filterText = input.value.trim();
+    drawBody();
+  });
+  drawHead(); drawBody();
+}
+
+function drawHead(){
+  var tr = document.getElementById("thead");
+  if(!tr) return;
+  tr.innerHTML = curCols.map(function(col){
+    var sorted = (sortKey === col.key);
+    var arr = sorted ? ' <span class="arr">' + (sortAsc ? "▲" : "▼") + "</span>" : "";
+    return '<th data-key="' + col.key + '"' + (sorted ? ' class="sorted"' : "") + ">"
+      + esc(col.label) + arr + "</th>";
+  }).join("") + "<th>低信頼</th>";
+  tr.querySelectorAll("th[data-key]").forEach(function(th){
+    if(sortKey === th.getAttribute("data-key")){
+      th.setAttribute("aria-sort", sortAsc ? "ascending" : "descending");
+    } else {
+      th.removeAttribute("aria-sort");
+    }
+  });
+  tr.querySelectorAll("th[data-key]").forEach(function(th){
+    th.addEventListener("click", function(){
+      var k = th.getAttribute("data-key");
+      if(sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = true; }
+      curRows.sort(function(a,b){
+        var x = a[k], y = b[k];
+        var xn = Number(x), yn = Number(y);
+        var bothNum = x !== "" && y !== "" && x != null && y != null && !isNaN(xn) && !isNaN(yn);
+        var r = bothNum ? (xn - yn) : String(x==null?"":x).localeCompare(String(y==null?"":y), "ja");
+        if(x === "" || x == null) r = 1; if(y === "" || y == null) r = -1;
+        return sortAsc ? r : -r;
+      });
+      drawHead(); drawBody();
+    });
+  });
+}
+
+function drawBody(){
+  var tb = document.getElementById("tbody");
+  if(!tb) return;
+  var rows = curRows.filter(function(r){
+    return !filterText || String(r.town).indexOf(filterText) >= 0;
+  });
+  tb.innerHTML = rows.map(function(r){
+    var tds = curCols.map(function(col, i){
+      if(i === 0){
+        return '<td><a href="' + curCity.akiyaPage + '">' + esc(r[col.key]) + "</a></td>";
+      }
+      var v = col.fmt ? col.fmt(r[col.key]) : esc(r[col.key]);
+      return "<td>" + v + "</td>";
+    }).join("");
+    return '<tr' + (r.low ? ' class="low"' : "") + ">" + tds
+         + "<td>" + (r.low ? '<span class="lowtag">低信頼</span>' : "") + "</td></tr>";
+  }).join("");
+}
+</script>
 </body>
 </html>
