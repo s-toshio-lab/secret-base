@@ -270,10 +270,12 @@ function setStep(n){
 
 /* 市カードの補足（地区数・人口）: 既存の取得処理がキャッシュした実データから流し込む。
    取得に失敗した市は仮想街名だけの表示のままにする。 */
+function hname(c){ return c.vname.replace(/^仮想街/, ""); }
+
 function fillCityMeta(c, data){
   var b = cityBox.querySelector('[data-key="' + c.key + '"] .citymeta');
   if(b && data && data.summary){
-    b.textContent = c.vname + " ／ 地区数 " + num(data.summary.districts)
+    b.textContent = "地区数 " + num(data.summary.districts)
       + " ・ 人口 " + num(data.summary.population);
   }
 }
@@ -285,9 +287,9 @@ CITIES.forEach(function(c){
   b.type = "button"; b.className = "choice";
   b.setAttribute("data-key", c.key);
   var nm = document.createElement("span");
-  nm.className = "cityname"; nm.textContent = c.name;
+  nm.className = "cityname"; nm.textContent = hname(c);
   var mt = document.createElement("span");
-  mt.className = "citymeta"; mt.textContent = c.vname;
+  mt.className = "citymeta"; mt.textContent = "\u00a0";
   b.appendChild(nm); b.appendChild(mt);
   b.addEventListener("click", function(){ selectCity(c); });
   cityBox.appendChild(b);
@@ -313,11 +315,11 @@ function selectCity(c){
   var step2 = document.getElementById("step2");
   step2.hidden = false;
   step2.style.animation = "none"; void step2.offsetWidth; step2.style.animation = "";
-  document.getElementById("catTitle").textContent = c.name + "（" + c.vname + "）の分類を選んでください";
+  document.getElementById("catTitle").textContent = hname(c) + "の分類を選んでください";
   var note = document.getElementById("akiyaDisabledNote");
   if(c.kind === "out"){
     note.hidden = false;
-    note.textContent = "空き家・地域ストックは横展開の対象外のため、" + c.name + "では選べません。17テーマと地図は開けます。";
+    note.textContent = "空き家・地域ストックは横展開の対象外のため、" + hname(c) + "では選べません。17テーマと地図は開けます。";
   } else {
     note.hidden = true; note.textContent = "";
   }
@@ -367,14 +369,14 @@ function renderThemes(out){
   var c = curCity;
   var nums = c.themeOnly || [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
   var html = '<div class="card"><p class="step-label">3段目</p><h2>'
-    + esc(c.vname) + " 17テーマ</h2>"
+    + esc(hname(c)) + " 17テーマ</h2>"
     + '<p class="note">テーマを選ぶと、既存の公開ページへ移動します。</p><ul class="linklist">';
   nums.forEach(function(n){
     var nn = ("0" + n).slice(-2);
     html += '<li><a href="' + c.themeBase + "theme" + nn + '.html">'
       + '<span class="no">' + nn + "</span>テーマ" + nn + " " + esc(THEME_TITLES[n-1]) + "</a></li>";
   });
-  html += '</ul><p class="src"><a href="' + c.topPage + '">' + esc(c.vname)
+  html += '</ul><p class="src"><a href="' + c.topPage + '">' + esc(hname(c))
     + "のトップページ</a>（テーマ一覧の元の置き場）</p></div>";
   out.innerHTML = html;
 }
@@ -382,7 +384,7 @@ function renderThemes(out){
 function renderMaps(out){
   var c = curCity;
   var html = '<div class="card"><p class="step-label">3段目</p><h2>'
-    + esc(c.vname) + " 地図</h2>"
+    + esc(hname(c)) + " 地図</h2>"
     + '<p class="note">地図を選ぶと、既存の公開ページへ移動します。</p><ul class="linklist">';
   c.maps.forEach(function(m){
     html += '<li><a href="' + m.url + '">' + esc(m.label) + "</a></li>";
@@ -477,7 +479,7 @@ function renderAkiya(out){
   }).catch(function(e){
     if(curCity !== c || curCat !== "akiya") return;
     out.innerHTML = '<div class="card"><div class="err">'
-      + esc(c.vname) + " のデータを取得できませんでした（" + esc(e.message) + "）。"
+      + esc(hname(c)) + " のデータを取得できませんでした（" + esc(e.message) + "）。"
       + '既存ページは <a href="' + c.akiyaPage + '">こちら</a> から開けます。</div></div>';
   });
 }
@@ -487,7 +489,7 @@ function stat(k,v){ return '<div class="stat"><div class="k">' + esc(k) + '</div
 function drawAkiya(out, data){
   var s = data.summary, c = curCity;
   var html = '<div class="card"><p class="step-label">3段目</p><h2>'
-    + esc(s.name) + " 空き家・地域ストック</h2>"
+    + esc(s.name.replace(/^仮想街/, "")) + " 空き家・地域ストック</h2>"
     + '<div class="stats">'
     + stat("地区数", num(s.districts))
     + stat("総人口", num(s.population))
@@ -499,7 +501,7 @@ function drawAkiya(out, data){
     + (s.generated ? " ／ 生成日: " + esc(s.generated) : "")
     + "</div>"
     + '<p style="margin-top:16px"><a class="btn-link" href="' + c.akiyaPage + '">'
-    + esc(s.name) + "の空き家・地域ストックのページを開く</a></p></div>";
+    + esc(s.name.replace(/^仮想街/, "")) + "の空き家・地域ストックのページを開く</a></p></div>";
   if(data.note) html += '<div class="card"><p class="note">' + esc(data.note) + "</p></div>";
   html += '<div class="card"><div class="searchrow">'
     + '<label for="townSearch">地区名で検索</label>'
