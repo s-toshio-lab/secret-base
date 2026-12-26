@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テーマ15 緑地・暑熱環境｜浜松市17テーマ</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><h1>浜松市17テーマ</h1><p>静岡県浜松市（3行政区）の公開データ集</p></header>
+<nav class="bread"><a href="index.html">トップ</a> ＞ テーマ15 緑地・暑熱環境</nav><main>
+<div class="card"><h2>テーマ15 緑地・暑熱環境 <span class="badge">公開中</span></h2><p>L03-b森林面積・公園1,000m圏・浜松市統計書の気温。暑熱環境GIS・熱中症統計は未取得。</p></div><div class="card"><h2>森林面積と市域に占める割合</h2><canvas id="c0" class="chart"></canvas><div class="table-wrap"><table id="t0" class="data"></table></div><p>市全体 1,060.71 km²（68.07%）。</p><p class="src">出典：国土数値情報 土地利用細分メッシュ L03-b（2021年度・100m）／コード表 LandUseCd-09.html</p></div><div class="card"><h2>公園1,000m圏（既存値）</h2><div class="grid"><div class="card"><h3>面積ベース</h3><p>17.58%</p></div><div class="card"><h3>人口ベース</h3><p>84.71%</p></div></div><p class="note">既存の公園カバー率を変更せず掲載。公園空白は面積82.42%／人口15.29%。</p><p class="src">出典：国土数値情報 P13都市公園／2020年国勢調査メッシュ</p></div><div class="card"><h2>気温（暑熱の基礎資料）</h2><div class="table-wrap"><table class="data"><thead><tr><th>月</th><th>平均 ℃</th><th>最高 ℃</th><th>最低 ℃</th></tr></thead><tbody><tr><td>7月</td><td>29.2</td><td>39.2</td><td>21.5</td></tr><tr><td>8月</td><td>29.1</td><td>38.4</td><td>22.9</td></tr></tbody></table></div><p class="note">熱中症統計・暑熱環境GIS（表面温度等）は未取得。数値の推測は行っていません。</p><p class="src">出典：浜松市統計書「６ 気象状況」（資料：気象庁／令和6年）</p></div>
+</main><footer>浜松市17テーマ公開データ（ローカル版）｜出典：国土数値情報・総務省国勢調査・浜松市総合計画・静岡県オープンデータ</footer>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/leaflet.js"></script>
+<script src="assets/site.js"></script>
+<script type="application/json" id="j0">{"labels": ["中央区", "浜名区", "天竜区", "浜松市全体"], "values": [7.17, 46.31, 93.39, 68.07], "unit": "%", "title": "森林率", "label": "行政区"}</script><script>HAMAMATSU.renderSeries("c0","t0",JSON.parse(document.getElementById("j0").textContent));</script></body></html>

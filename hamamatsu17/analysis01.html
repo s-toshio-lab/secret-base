@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分析01 人口変化 × 地域サービス圏｜浜松市17テーマ</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><h1>浜松市17テーマ</h1><p>静岡県浜松市（3行政区）の公開データ集</p></header>
+<nav class="bread"><a href="index.html">トップ</a> ＞ 分析01 人口変化 × 地域サービス圏</nav><main>
+<div class="card"><h2>圏域カバー率：面積 vs 人口</h2><canvas id="c0" class="chart"></canvas><div class="table-wrap"><table id="t0" class="data"></table></div><p class="src">参照テーマ：08 交通アクセス／10 公園・緑地／02 人口構造</p></div><div class="card"><h2>3区別の内訳</h2><div class="table-wrap"><table class="data"><thead><tr><th>行政区</th><th>バス1km 面積%</th><th>バス1km 人口%</th><th>公園1km 面積%</th><th>公園1km 人口%</th></tr></thead><tbody><tr><td>中央区</td><td>92.94</td><td>99.61</td><td>72.80</td><td>90.89</td></tr><tr><td>浜名区</td><td>62.58</td><td>96.49</td><td>18.64</td><td>64.02</td></tr><tr><td>天竜区</td><td>33.40</td><td>94.43</td><td>1.46</td><td>54.0</td></tr></tbody></table></div><p class="note">言えること：人口は市街地に集中し、面積ベースの空白と人口ベースの空白は大きく異なる。言えないこと：圏外に住む人の実際の移動手段・利用実態は、この集計だけでは判定できない。</p><p class="src">出典：国土数値情報 N03・P11・P13／2020年国勢調査メッシュ（面積按分）</p></div>
+</main><footer>浜松市17テーマ公開データ（ローカル版）｜出典：国土数値情報・総務省国勢調査・浜松市総合計画・静岡県オープンデータ</footer>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/leaflet.js"></script>
+<script src="assets/site.js"></script>
+<script type="application/json" id="j0">{"labels": ["中央区", "浜名区", "天竜区", "浜松市全体", "浜松市全体"], "series": [{"label": "バス1km 面積%", "data": [92.94, 62.58, 33.40, 50.15, 50.15], "color": "#8bb8f2"}, {"label": "バス1km 人口%", "data": [99.61, 96.49, 94.43, 98.87, 98.87], "color": "#1f6feb"}, {"label": "公園1km 面積%", "data": [72.80, 18.64, 1.46, 17.58, 17.58], "color": "#9ccf9f"}, {"label": "公園1km 人口%", "data": [90.89, 64.02, 54.0, 84.71, 84.71], "color": "#2e8b57"}]}</script><script>HAMAMATSU.renderGrouped("c0","t0",JSON.parse(document.getElementById("j0").textContent));</script><script type="application/json" id="j0">{"labels": ["中央区", "浜名区", "天竜区", "浜松市全体"], "series": [{"label": "バス1km 面積%", "data": [92.94, 62.58, 33.40, 50.15], "color": "#8bb8f2"}, {"label": "バス1km 人口%", "data": [99.61, 96.49, 94.43, 98.87], "color": "#1f6feb"}, {"label": "公園1km 面積%", "data": [72.80, 18.64, 1.46, 17.58], "color": "#9ccf9f"}, {"label": "公園1km 人口%", "data": [90.89, 64.02, 54.0, 84.71], "color": "#2e8b57"}]}</script><script>HAMAMATSU.renderGrouped("c0","t0",JSON.parse(document.getElementById("j0").textContent));</script>
+</body></html>

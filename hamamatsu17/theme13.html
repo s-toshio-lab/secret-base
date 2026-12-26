@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テーマ13 土地利用・住宅｜浜松市17テーマ</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><h1>浜松市17テーマ</h1><p>静岡県浜松市（3行政区）の公開データ集</p></header>
+<nav class="bread"><a href="index.html">トップ</a> ＞ テーマ13 土地利用・住宅</nav><main>
+<div class="card"><h2>テーマ13 土地利用・住宅 <span class="badge">公開中</span></h2><p>国土数値情報L03-b土地利用細分メッシュ（2021年度・100m）の3区別構成。</p></div><div class="card"><h2>森林率と建物用地率（L03-b 2021年度）</h2><canvas id="c0" class="chart"></canvas><div class="table-wrap"><table id="t0" class="data"></table></div><p class="src">出典：国土数値情報 土地利用細分メッシュ L03-b（令和3年）／コード表 LandUseCd-09.html</p></div>
+</main><footer>浜松市17テーマ公開データ（ローカル版）｜出典：国土数値情報・総務省国勢調査・浜松市総合計画・静岡県オープンデータ</footer>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/leaflet.js"></script>
+<script src="assets/site.js"></script>
+<script type="application/json" id="j0">{"labels": ["中央区", "浜名区", "天竜区", "浜松市全体"], "series": [{"label": "森林", "data": [7.17, 46.31, 93.39, 68.07], "color": "#3f7d4e"}, {"label": "建物用地", "data": [42.83, 12.93, 1.08, 10.92], "color": "#d98a4a"}]}</script><script>HAMAMATSU.renderGrouped("c0","t0",JSON.parse(document.getElementById("j0").textContent));</script></body></html>

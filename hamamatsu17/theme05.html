@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テーマ05 文化・観光｜浜松市17テーマ</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><h1>浜松市17テーマ</h1><p>静岡県浜松市（3行政区）の公開データ集</p></header>
+<nav class="bread"><a href="index.html">トップ</a> ＞ テーマ05 文化・観光</nav><main>
+<div class="card"><h2>市立図書館（令和6年度）</h2><div class="grid"><div class="card"><h3>蔵書数</h3><p>2,638,514 冊・点</p></div><div class="card"><h3>貸出利用冊数</h3><p>4,212,910 冊・点</p></div><div class="card"><h3>貸出利用者数</h3><p>1,030,266 人</p></div></div><p class="note">蔵書数は令和7年3月31日現在。貸出利用冊数には貸出延長を含む。</p><p class="src">出典：浜松市中央図書館／市統計書R7「17 文化・観光」</p></div>
+<div class="card"><h2>市立美術館の観覧者数</h2><canvas id="c0" class="chart"></canvas><div class="table-wrap"><table id="t0" class="data"></table></div><p class="note">令和6年度：常設62,733人／企画・特別展30,563人。観覧者数は延べ人数。観光客数・宿泊者数は取得済み素材に記載なし（未取得）。</p><p class="src">出典：浜松市美術館／市統計書R7「17 文化・観光」</p></div>
+<div class="card"><h2>出典</h2><p>静岡県オープンデータ／浜松市統計書R7／国土数値情報／総務省国勢調査の公開データ。詳細はトップページの出典・収集状況表を参照。</p></div>
+</main><footer>浜松市17テーマ公開データ（ローカル版）｜出典：国土数値情報・総務省国勢調査・浜松市総合計画・静岡県オープンデータ</footer>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/leaflet.js"></script>
+<script src="assets/site.js"></script>
+<script type="application/json" id="j0">{"labels": ["令和2年度", "令和3年度", "令和4年度", "令和5年度", "令和6年度"], "values": [24194, 34104, 47214, 59036, 62733], "unit": "人", "title": "市立美術館 常設展観覧者数", "label": "年度"}</script><script>HAMAMATSU.renderSeries("c0","t0",JSON.parse(document.getElementById("j0").textContent));</script>
+</body></html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テーマ08 交通アクセス｜浜松市17テーマ</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><h1>浜松市17テーマ</h1><p>静岡県浜松市（3行政区）の公開データ集</p></header>
+<nav class="bread"><a href="index.html">トップ</a> ＞ テーマ08 交通アクセス</nav><main>
+<div class="card"><h2>テーマ08 交通アクセス <span class="badge">公開中</span></h2><p>国土数値情報P11バス停留所の1,000m圏カバー率（面積・人口）。</p></div><div class="card"><h2>バス1,000m圏カバー率：面積 vs 人口</h2><canvas id="c0" class="chart"></canvas><div class="table-wrap"><table id="t0" class="data"></table></div><p class="src">出典：国土数値情報 P11バス停留所／2020年国勢調査メッシュ</p></div>
+</main><footer>浜松市17テーマ公開データ（ローカル版）｜出典：国土数値情報・総務省国勢調査・浜松市総合計画・静岡県オープンデータ</footer>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/leaflet.js"></script>
+<script src="assets/site.js"></script>
+<script type="application/json" id="j0">{"labels": ["中央区", "浜名区", "天竜区", "浜松市全体"], "series": [{"label": "バス1,000m圏 面積%", "data": [92.9376266838937, 62.58328664722072, 33.40283236890901, 50.14980488062595], "color": "#8bb8f2"}, {"label": "バス1,000m圏 人口%", "data": [99.61, 96.49, 94.43, 98.87], "color": "#1f6feb"}]}</script><script>HAMAMATSU.renderGrouped("c0","t0",JSON.parse(document.getElementById("j0").textContent));</script></body></html>
