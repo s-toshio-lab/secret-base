@@ -100,11 +100,22 @@ flowchart TD
 
 ## スクリプト
 
-scripts/ に3件置いています。どれも外部読み込みなしで動きます。
+scripts/ に置いています。公開できるものは出しています。素材そのものと、特定の街の生データに結び付いたものは同梱していません。再現条件（出典・対象年度・変換ルール・算出過程）は各テーマのレポートに記録しています。
 
+公開前の確認:
 - measure_themes.py — テーマごとの文字数と数字の数を測り、薄いテーマを見つける
 - check_publish.py — 公開前の走査。個人情報、キー、トークン、保存先パスの残りを見つける
 - build_search_index.py — 全ページの題名と見出しから検索索引を作る
+
+分析・検証（入力ファイル名と列名は各スクリプト冒頭に記載。引数でデータフォルダを指定）:
+- mesh_geojson.py — メッシュコードから塗り分け用GeoJSONを作る
+- moran_mesh.py — 空間的自己相関（Moran's I）
+- getis_mesh.py — ホットスポット分析（Getis-Ord Gi*）
+- cluster_towns.py — 町別クラスタ分析（k-means）
+- corr_towns.py — 町別指標の相関分析
+- risk_towns.py — 町別リスク試算（パーセンタイル方式、欠損は明記）
+- station_dist.py — 最寄り駅距離と地価の関係
+- verify_final.py — 完成ページの機械検査
 
 使い方:
 
