@@ -2,12 +2,13 @@
 (function(){
 "use strict";
 const H={};
+H.fmt=function(v){const n=Number(String(v).replace(/,/g,""));return (v!==""&&isFinite(n))?n.toLocaleString("ja-JP",{maximumFractionDigits:2}):v;};
 H.renderTable=function(id,obj){
   const tb=document.getElementById(id); if(!tb) return;
   let h="<thead><tr>";
   obj.headers.forEach(x=>{h+="<th>"+x+"</th>";});
   h+="</tr></thead><tbody>";
-  obj.rows.forEach(row=>{h+="<tr>";row.forEach(v=>{h+="<td>"+v+"</td>";});h+="</tr>";});
+  obj.rows.forEach(row=>{h+="<tr>";row.forEach(v=>{h+="<td>"+H.fmt(v)+"</td>";});h+="</tr>";});
   tb.innerHTML=h+"</tbody>";
 };
 H.renderSeries=function(canvasId,tableId,obj,title){
@@ -22,7 +23,7 @@ H.renderSeries=function(canvasId,tableId,obj,title){
     const tb=document.getElementById(tableId);
     if(tb){
       let h="<thead><tr><th>"+(obj.label||"項目")+"</th><th>"+(obj.unit||"値")+"</th></tr></thead><tbody>";
-      obj.labels.forEach((l,i)=>{h+="<tr><td>"+l+"</td><td>"+Number(rows[i]).toLocaleString()+"</td></tr>";});
+      obj.labels.forEach((l,i)=>{h+="<tr><td>"+l+"</td><td>"+H.fmt(rows[i])+"</td></tr>";});
       tb.innerHTML=h+"</tbody>";
     }
   }
@@ -41,7 +42,7 @@ H.renderGrouped=function(canvasId,tableId,obj){
       let h="<thead><tr><th>行政区</th>";
       obj.series.forEach(s=>{h+="<th>"+s.label+"</th>";});
       h+="</tr></thead><tbody>";
-      obj.labels.forEach((l,i)=>{h+="<tr><td>"+l+"</td>";obj.series.forEach(s=>{h+="<td>"+s.data[i]+"</td>";});h+="</tr>";});
+      obj.labels.forEach((l,i)=>{h+="<tr><td>"+l+"</td>";obj.series.forEach(s=>{h+="<td>"+H.fmt(s.data[i])+"</td>";});h+="</tr>";});
       tb.innerHTML=h+"</tbody>";
     }
   }
