@@ -5,6 +5,11 @@
 
 ## 流れ
 
+![作る流れ](flow.svg)
+
+<details>
+<summary>図の元の書き方（パソコンのブラウザでは図になります）</summary>
+
 ```mermaid
 flowchart TD
     A["素材を集める"] --> B["整える（クレンジング）"]
@@ -28,6 +33,8 @@ flowchart TD
     A5 --> A
     A6 --> A
 ```
+
+</details>
 
 ## 初めての人へ — 作る流れの追い方
 
