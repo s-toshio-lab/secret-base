@@ -2,7 +2,7 @@
 
 # secret-base
 
-![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最終更新-2026--12--03-blue?style=for-the-badge) ![構成](https://img.shields.io/badge/静的HTML-単一ファイル-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則なし-lightgrey?style=for-the-badge) ![広告](https://img.shields.io/badge/広告・解析-なし-red?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最終更新-2026--12--27-blue?style=for-the-badge) ![構成](https://img.shields.io/badge/静的HTML-単一ファイル-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則なし-lightgrey?style=for-the-badge) ![広告](https://img.shields.io/badge/広告・解析-なし-red?style=for-the-badge)
 
 **1990年代の個人ホームページ文化 × 公開オープンデータ分析**
 
@@ -15,6 +15,12 @@
 1990年代の個人ホームページ文化を再現した管理人ページと、静岡県西部などの公開オープンデータ分析で構成する個人の実験プロジェクトです。
 
 > 本サイトの数値・分析は公開オープンデータに基づく個人の試算です。自治体の公式見解ではありません。
+
+## 初めての方へ
+
+- 街のデータを見る: [仮想街の入口](https://s-toshio-lab.github.io/secret-base/towns.html)から市を選んでください（つくば・秩父・沼津・浜松の17テーマもここから行けます）
+- 言葉で探す: [全ページ検索](https://s-toshio-lab.github.io/secret-base/search.html)
+- 作り方を知る: [テーマ17の作り方](theme17-method/)（流れとスクリプト）
 
 ## ページ一覧
 
@@ -99,7 +105,7 @@ flowchart LR
 - AI：データ整理、集計補助、HTML作成、リンクの整合性チェック
 - 人間：数値の最終照合、公開前の個人情報チェック、全変更のマージ判断（AIは勝手に公開しない）
 
-最終更新：2026年12月3日
+最終更新：2026年12月27日
 
 ---
 
