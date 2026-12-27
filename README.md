@@ -6,7 +6,7 @@
 
 **1990年代の個人ホームページ文化 × 公開オープンデータ分析**
 
-[公開サイト](https://s-toshio-lab.github.io/secret-base/) · [ダッシュボード](https://s-toshio-lab.github.io/secret-base/dashboard.html) · [データ置き場](https://s-toshio-lab.github.io/secret-base/data.html)
+[公開サイト](https://s-toshio-lab.github.io/secret-base/) · [仮想街の入口](https://s-toshio-lab.github.io/secret-base/towns.html) · [全ページ検索](https://s-toshio-lab.github.io/secret-base/search.html) · [テーマ17の作り方](theme17-method/) · [データ置き場](https://s-toshio-lab.github.io/secret-base/data.html)
 
 [English](README.en.md) · [繁體中文](README.zh-Hant.md)
 
@@ -26,7 +26,10 @@
 | index.html | 管理人ページ（トップ） |
 | dashboard.html | 磐田市オープンデータ ダッシュボード |
 | data.html | 地域データ置き場（紹介用入口） |
-| towns.html / themes.html | 町別・テーマ別 分析 |
+| towns.html | 仮想街の入口（市を選んで進む） |
+| tsukuba17/・chichibu17/・numazu17/・hamamatsu17/ | つくば・秩父・沼津・浜松の17テーマ |
+| search.html | 全ページ検索 |
+| theme17-method/ | テーマ17の作り方（流れとスクリプト） |
 | links.html | サイト内リンク集 |
 | method.html / sources.html | 分析手法・出典 |
 
