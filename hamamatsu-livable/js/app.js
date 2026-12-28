@@ -198,7 +198,7 @@
   [attrSel, wardSel, chkPrio, chkSecret, chkDiff].forEach(function (c) {
     c.addEventListener('change', drawMap);
   });
-  fetch('./data/mesh_interactive.json').then(function (r) {
+  fetch('./data/mesh_interactive.json?v=20261228-2').then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function (j) {
