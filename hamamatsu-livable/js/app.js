@@ -34,7 +34,7 @@
 (function () {
   var root = document.getElementById('interactive-view');
   var gallery = document.getElementById('gallery');
-  if (!root || !gallery) return;
+  if (!root) return;
 
   var btnInt = document.getElementById('tab-interactive');
   var btnArc = document.getElementById('tab-archive');
@@ -189,12 +189,12 @@
   }
   function setMode(mode) {
     root.hidden = mode !== 'interactive';
-    gallery.hidden = mode !== 'archive';
-    btnInt.setAttribute('aria-pressed', String(mode === 'interactive'));
-    btnArc.setAttribute('aria-pressed', String(mode === 'archive'));
+    if (gallery) gallery.hidden = mode !== 'archive';
+    if (btnInt) btnInt.setAttribute('aria-pressed', String(mode === 'interactive'));
+    if (btnArc) btnArc.setAttribute('aria-pressed', String(mode === 'archive'));
   }
-  btnInt.addEventListener('click', function () { setMode('interactive'); });
-  btnArc.addEventListener('click', function () { setMode('archive'); });
+  if (btnInt) btnInt.addEventListener('click', function () { setMode('interactive'); });
+  if (btnArc) btnArc.addEventListener('click', function () { setMode('archive'); });
   [attrSel, wardSel, chkPrio, chkSecret, chkDiff].forEach(function (c) {
     c.addEventListener('change', drawMap);
   });
