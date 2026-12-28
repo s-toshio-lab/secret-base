@@ -176,9 +176,9 @@
       if (f[11] && !showSecret) return;
       if (f[12] && !showDiff) return;
       var v = attr ? f[attr.idx] : null;
-      var fill = (f[1] === 'X' || v === null) ? 'url(#nodata-hatch)'
+      var fill = (f[1] === 'X' || v === null) ? '#c7ccd4'
                : (attr ? colorFor(v / attr.max) : '#2c4c6e');
-      var p = el('path', { d: flipPath(f[13]), fill: fill, stroke: '#ffffff', 'stroke-width': 12 });
+      var p = el('path', { d: flipPath(f[13]), fill: fill, stroke: '#ffffff', 'stroke-width': 4 });
       p.addEventListener('mousemove', function (e) { showTip(e, f); });
       p.addEventListener('mouseleave', function () { tip.hidden = true; });
       p.addEventListener('click', function (e) { showDetail(f); showTip(e, f); });
