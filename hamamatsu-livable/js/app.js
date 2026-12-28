@@ -247,7 +247,7 @@
       var isNoData = (f[1] === 'X' || v === null);
       var fill = isNoData ? '#8a929c' : (attr ? colorFor(v / attr.max) : '#2c4c6e');
       var p = el('path', { d: projectedPaths[i], fill: fill,
-                           'fill-opacity': isNoData ? 0.55 : 0.62,
+                           'fill-opacity': isNoData ? 0.35 : 0.38,
                            stroke: '#ffffff', 'stroke-opacity': 0.65, 'stroke-width': 0.7 });
       p.addEventListener('mousemove', function (e) { showTip(e, f); });
       p.addEventListener('mouseleave', function () { tip.hidden = true; });
