@@ -178,6 +178,8 @@ figcaption strong { font-size: 0.92rem; }
 .map-wrap { position: relative; background: #ffffff; border: 1px solid var(--line); border-radius: 5px; padding: 6px; }
 #mesh-map { width: 100%; height: auto; display: block; }
 #mesh-map path { cursor: pointer; }
+.osm-attribution { position: absolute; right: 10px; bottom: 10px; z-index: 10; background: rgba(255,255,255,0.88); padding: 2px 6px; border-radius: 3px; font-size: 0.72rem; line-height: 1.4; }
+.osm-attribution a { color: #24507d; }
 .tooltip {
   position: absolute; pointer-events: none; z-index: 20;
   background: rgba(28, 37, 48, 0.95); color: #ffffff;

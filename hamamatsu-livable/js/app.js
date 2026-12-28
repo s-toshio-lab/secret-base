@@ -76,8 +76,63 @@
   function fmt(v) {
     return v === null || v === undefined ? 'No Data' : Number(v).toLocaleString('ja-JP', { maximumFractionDigits: 2 });
   }
-  function flipPath(s) {
-    return s.replace(/(-?\d+),(-?\d+)/g, function (m, x, y) { return x + ',' + (-Number(y)); });
+
+  /* EPSG:6676 (JGD2011 plane rectangular zone VIII) -> lat/lon -> Web Mercator pixels.
+     Stored path coordinates are easting,northing in metres. */
+  var TILE_Z = 11;
+  var projectedPaths = null;
+  var mapExtent = null;
+  function planeToLatLon(E, N) {
+    var a = 6378137.0, f = 1 / 298.257222101, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+    var k0 = 0.9999, lat0 = 36 * Math.PI / 180, lon0 = 138.5 * Math.PI / 180;
+    function meridional(phi) {
+      return a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * Math.pow(e2, 3) / 256) * phi
+        - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * Math.pow(e2, 3) / 1024) * Math.sin(2 * phi)
+        + (15 * e2 * e2 / 256 + 45 * Math.pow(e2, 3) / 1024) * Math.sin(4 * phi)
+        - (35 * Math.pow(e2, 3) / 3072) * Math.sin(6 * phi));
+    }
+    var M = meridional(lat0) + N / k0;
+    var mu = M / (a * (1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * Math.pow(e2, 3) / 256));
+    var e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
+    var fp = mu + (3 * e1 / 2 - 27 * Math.pow(e1, 3) / 32) * Math.sin(2 * mu)
+      + (21 * e1 * e1 / 16 - 55 * Math.pow(e1, 4) / 32) * Math.sin(4 * mu)
+      + (151 * Math.pow(e1, 3) / 96) * Math.sin(6 * mu)
+      + (1097 * Math.pow(e1, 4) / 512) * Math.sin(8 * mu);
+    var s = Math.sin(fp), c = Math.cos(fp), t = Math.tan(fp);
+    var C = ep2 * c * c, T = t * t;
+    var Np = a / Math.sqrt(1 - e2 * s * s);
+    var R = a * (1 - e2) / Math.pow(1 - e2 * s * s, 1.5);
+    var D = E / (Np * k0);
+    var lat = fp - (Np * t / R) * (D * D / 2
+      - (5 + 3 * T + 10 * C - 4 * C * C - 9 * ep2) * Math.pow(D, 4) / 24
+      + (61 + 90 * T + 298 * C + 45 * T * T - 252 * ep2 - 3 * C * C) * Math.pow(D, 6) / 720);
+    var lon = lon0 + (D - (1 + 2 * T + C) * Math.pow(D, 3) / 6
+      + (5 - 2 * C + 28 * T - 8 * C * C + 8 * ep2 + 24 * T * T) * Math.pow(D, 5) / 120) / c;
+    return [lat * 180 / Math.PI, lon * 180 / Math.PI];
+  }
+  function project(E, N) {
+    var ll = planeToLatLon(E, N);
+    var size = 256 * Math.pow(2, TILE_Z);
+    var x = (ll[1] + 180) / 360 * size;
+    var sinLat = Math.sin(ll[0] * Math.PI / 180);
+    var y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * size;
+    return [x, y];
+  }
+  function prepareProjection() {
+    if (projectedPaths) return;
+    projectedPaths = [];
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    data.features.forEach(function (f) {
+      var d = f[13].replace(/(-?\d+),(-?\d+)/g, function (m, ex, ny) {
+        var p = project(Number(ex), Number(ny));
+        if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+        if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+        return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+      });
+      projectedPaths.push(d);
+    });
+    var pad = 24;
+    mapExtent = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
   }
   function showTip(ev, f) {
     // Safe: all values come from the locally generated audited JSON (numeric / mesh ID / ward label).
@@ -150,35 +205,39 @@
   }
   function drawMap() {
     if (!data || !map) return;
+    prepareProjection();
     var attr = ATTRS[attrSel.value];
     var ward = wardSel.value;
     var showPrio = chkPrio.checked, showSecret = chkSecret.checked, showDiff = chkDiff.checked;
-    var xs = [], ys = [];
-    data.features.forEach(function (f) {
-      var pairs = f[13].match(/-?\d+,-?\d+/g) || [];
-      pairs.forEach(function (p) { var q = p.split(','); xs.push(Number(q[0])); ys.push(-Number(q[1])); });
-    });
-    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
-    var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-    map.setAttribute('viewBox', (x0 - 2000) + ' ' + (y0 - 2000) + ' ' + (x1 - x0 + 4000) + ' ' + (y1 - y0 + 4000));
+    map.setAttribute('viewBox', mapExtent.x0 + ' ' + mapExtent.y0 + ' ' +
+      (mapExtent.x1 - mapExtent.x0) + ' ' + (mapExtent.y1 - mapExtent.y0));
     while (map.firstChild) map.removeChild(map.firstChild);
-    var defs = el('defs');
-    var pat = el('pattern', { id: 'nodata-hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse',
-                              patternTransform: 'rotate(45)' });
-    pat.appendChild(el('rect', { width: 8, height: 8, fill: '#e4e7ea' }));
-    pat.appendChild(el('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#9aa3ad', 'stroke-width': 2 }));
-    defs.appendChild(pat);
-    map.appendChild(defs);
+    /* OpenStreetMap raster tiles as the SVG background. */
+    var tileLayer = el('g', { 'aria-hidden': 'true' });
+    var tx0 = Math.floor(mapExtent.x0 / 256), tx1 = Math.floor(mapExtent.x1 / 256);
+    var ty0 = Math.floor(mapExtent.y0 / 256), ty1 = Math.floor(mapExtent.y1 / 256);
+    for (var ty = ty0; ty <= ty1; ty++) {
+      for (var tx = tx0; tx <= tx1; tx++) {
+        tileLayer.appendChild(el('image', {
+          x: tx * 256, y: ty * 256, width: 256, height: 256,
+          preserveAspectRatio: 'none',
+          href: 'https://tile.openstreetmap.org/' + TILE_Z + '/' + tx + '/' + ty + '.png'
+        }));
+      }
+    }
+    map.appendChild(tileLayer);
     var g = el('g');
-    data.features.forEach(function (f) {
+    data.features.forEach(function (f, i) {
       if (ward !== 'all' && f[1] !== ward) return;
       if (f[10] && !showPrio) return;
       if (f[11] && !showSecret) return;
       if (f[12] && !showDiff) return;
       var v = attr ? f[attr.idx] : null;
-      var fill = (f[1] === 'X' || v === null) ? '#c7ccd4'
-               : (attr ? colorFor(v / attr.max) : '#2c4c6e');
-      var p = el('path', { d: flipPath(f[13]), fill: fill, stroke: '#ffffff', 'stroke-width': 4 });
+      var isNoData = (f[1] === 'X' || v === null);
+      var fill = isNoData ? '#8a929c' : (attr ? colorFor(v / attr.max) : '#2c4c6e');
+      var p = el('path', { d: projectedPaths[i], fill: fill,
+                           'fill-opacity': isNoData ? 0.55 : 0.62,
+                           stroke: '#ffffff', 'stroke-opacity': 0.65, 'stroke-width': 0.7 });
       p.addEventListener('mousemove', function (e) { showTip(e, f); });
       p.addEventListener('mouseleave', function () { tip.hidden = true; });
       p.addEventListener('click', function (e) { showDetail(f); showTip(e, f); });
