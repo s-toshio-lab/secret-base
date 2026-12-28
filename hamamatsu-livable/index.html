@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浜松市 500mメッシュ 生活アクセス実測マップ</title>
+<meta name="description" content="浜松市の500mメッシュ2,240区画における生活関連施設への距離・人口カバー率の実測記録。スコア化・評価なし。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <p class="eyebrow">浜松市オープンデータ実測記録</p>
+    <h1>浜松市 500mメッシュ 生活アクセス実測マップ</h1>
+    <p class="subtitle">中心部の暮らしやすさと、中山間地の距離の遠さが同じ市の中にあります。買い物・医療・バス停の3つすべてが遠い区画は272メッシュ、98,938人分です。</p>
+    <p class="meta">最終更新日：2026年12月28日</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card" id="overview">
+    <h2>概要</h2>
+    <p>浜松市を500m四方の小区画に分け、買い物・医療・バス停・公園までの距離を測りました。対象は<strong>2,240メッシュ（2020年国勢調査人口712,705人）</strong>、座標系はEPSG:6676、行政区は2024年1月再編後の3区境界です。</p>
+    <p>3分野すべてが閾値外（買い物500m超・医療1,000m超・バス停500m超）で、かつ人口が上位4分の1（393.5人以上）または65歳以上割合が上位4分の1（39.76%以上）に該当する重点確認メッシュは<strong>272メッシュ（98,938人）</strong>です。</p>
+    <p>既存の総合計画抽出方針<strong>54件</strong>（数値目標13件／定性記載のみ41件）との対比、<strong>境界差分23件＋二重該当3件＝26件</strong>の個別記録、e-Stat秘匿合算<strong>716メッシュ（No Data維持）</strong>およびうち抽出該当<strong>3件（2,753人）</strong>を併記しています。</p>
+
+    <div class="note-box">
+      <h3>このページの見方</h3>
+      <ul>
+        <li><strong>含まれるもの：</strong>実測距離、人口カバー率、3区（中央区・浜名区・天竜区）別クロス集計、境界差分・秘匿メッシュの記録</li>
+        <li><strong>含まれないもの：</strong>主観的なランキング、欠損・秘匿データのゼロ埋め、行政への評価・提言</li>
+        <li><strong>座標系・基準年：</strong>EPSG:6676（平面直角座標系第8系）、2020年国勢調査人口、2024年1月3区境界。出典はページ末尾に一覧</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>主要な数値</h2>
+    <div class="cards">
+      <div class="stat-card"><span class="stat-label">対象メッシュ</span><strong class="stat-value">2,240</strong><span class="stat-sub">500m四方・EPSG:6676</span></div>
+      <div class="stat-card"><span class="stat-label">2020年人口合計</span><strong class="stat-value">712,705</strong><span class="stat-sub">境界差分26,540人を含む</span></div>
+      <div class="stat-card"><span class="stat-label">重点抽出メッシュ</span><strong class="stat-value">272</strong><span class="stat-sub">98,938人／3分野同時閾値外</span></div>
+      <div class="stat-card"><span class="stat-label">秘匿合算メッシュ</span><strong class="stat-value">716</strong><span class="stat-sub">No Data（ゼロ埋めなし）</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="wards">
+    <h2>3区別の人口カバー率と距離の中央値</h2>
+    <p>人口に占める割合（%）です。分母は各区の人口（中央区426,424人／浜名区226,169人／天竜区33,572人）、市全体は712,705人。距離はメッシュ中心から施設中心までの直線距離です。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>区分</th><th>買い物500m</th><th>医療1,000m</th><th>バス停500m</th><th>公園500m</th></tr></thead>
+        <tbody>
+          <tr><td>市全体</td><td>77.70%</td><td>69.20%</td><td>54.93%</td><td>42.54%</td></tr>
+          <tr><td>中央区</td><td>92.74%</td><td>89.20%</td><td>71.64%</td><td>61.71%</td></tr>
+          <tr><td>浜名区</td><td>63.45%</td><td>46.63%</td><td>35.38%</td><td>15.97%</td></tr>
+          <tr><td>天竜区</td><td>38.39%</td><td>14.52%</td><td>17.81%</td><td>9.14%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>市全体の最寄り距離中央値：買い物433.0m、医療（いずれか）1,246.1m（病院4,201.9m／医科1,442.2m／歯科1,821.2m）、バス停751.1m、駅3,093.5m、公共施設598.6m、公園1,565.1m。</p>
+  </section>
+
+
+  <section class="card" id="interactive-view">
+    <h2>インタラクティブ地図（2,240メッシュ）</h2>
+    <p class="small">ホバー／タップで実測値を表示、クリックで詳細パネルに固定します。色は距離の連続表現（知覚均一パレット）で、評価色ではありません。</p>
+    <div class="controls">
+      <label>表示属性
+        <select id="attr-select">
+          <option value="shop">買い物（上限5,000m）</option>
+          <option value="med">医療機関（上限10,000m）</option>
+          <option value="bus">バス停（上限5,000m）</option>
+          <option value="station">駅（上限10,000m）</option>
+          <option value="public">公共施設（上限5,000m）</option>
+          <option value="park">都市公園（上限10,000m）</option>
+        </select>
+      </label>
+      <label>行政区
+        <select id="ward-select">
+          <option value="all">全体</option>
+          <option value="C">中央区</option>
+          <option value="H">浜名区</option>
+          <option value="T">天竜区</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="chk-prio" checked> 重点272メッシュ</label>
+      <label class="check"><input type="checkbox" id="chk-secret" checked> 秘匿716メッシュ（No Data）</label>
+      <label class="check"><input type="checkbox" id="chk-diff" checked> 境界差分76メッシュ</label>
+    </div>
+    <div class="map-wrap">
+      <svg id="mesh-map" viewBox="0 0 100 100" role="img" aria-label="浜松市500mメッシュの距離マップ"></svg>
+      <div id="mesh-tooltip" class="tooltip" hidden></div>
+    </div>
+    <p class="small">斜線ハッチ：No Data（e-Stat秘匿合算716件／境界差分76件／距離欠損）。ゼロ埋め・補完なし。</p>
+    <div id="mesh-detail" class="detail-panel"><h3>選択メッシュの詳細</h3><p class="small">地図上のメッシュをクリック（タップ）すると、監査済みの生値が表示されます。</p></div>
+    <h3>生活圏カバー人口比率（SVG・実測値）</h3>
+    <div id="coverage-chart" class="chart-wrap"></div>
+  </section>
+
+
+  <section class="card" id="plan">
+    <h2>総合計画54方針と実測値の事実対比</h2>
+    <p>既存の総合計画抽出方針54件（公共交通8件／公園11件／防災35件、数値目標記載13件／定性記載のみ41件）と、500mメッシュ実測値をテキストと数値で並べて記録しています。評価・批判・提言は記載していません。</p>
+    <ul>
+      <li><strong>公共交通：</strong>計画に「公共交通の結節点や道路・鉄道の沿線に居住エリアが集約」という定性記載。実測では3分野同時閾値外が272件（98,938人）、バス停500mカバーは市全体54.93%・天竜区17.81%。</li>
+      <li><strong>公園：</strong>計画に「都市公園の適正な維持管理・整備、緑化推進・緑地保全」の定性記載。実測では公園500mカバーが市全体42.54%・中央区61.71%・浜名区15.97%・天竜区9.14%。</li>
+      <li><strong>防災・中山間：</strong>計画に「中山間地域の地理的条件に配慮した取組、道路ネットワーク」の定性記載。実測では天竜区137件（9,891人）のうち65歳以上割合上位4分の1のみ該当が132件（5,586人）。</li>
+    </ul>
+    <p class="small">既存の面積ベース突合とは分母が異なるため数値は直接比較していません。</p>
+    <p><a class="file-link" href="data/f2_plan_vs_measured_matrix.csv">対比マトリクスCSVを開く（f2_plan_vs_measured_matrix.csv）</a></p>
+  </section>
+
+  <section class="card" id="edge">
+    <h2>境界差分26件と秘匿合算3件</h2>
+    <p>重点272件のうち、区の境界またぎメッシュに属する<strong>23件（18,975人）</strong>と、人口・65歳以上割合の両方が上位4分の1に該当する<strong>二重該当3件（2,085人：各区1件）</strong>を合わせた26件を1件ずつ記録しています。各件の重心座標（EPSG:6676）、3分野の距離と閾値超過幅、秘匿有無をCSVに収録しました。</p>
+    <p>e-Stat秘匿合算<strong>716メッシュ</strong>は高齢化率を算出せずNo Dataとしています。うち人口上位4分の1かつ3分野閾値外の<strong>3件（2,753人）</strong>は、人口条件のみで重点272件に含まれています。</p>
+    <p><a class="file-link" href="data/f3_edge_cases_inventory.csv">個別一覧CSVを開く（f3_edge_cases_inventory.csv）</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <h2>出典・基準・再現性</h2>
+    <ul>
+      <li>出典：浜松市オープンデータ／静岡県オープンデータ／e-Stat 2020年国勢調査／国土数値情報・PLATEAU／OpenStreetMap（ODbL 1.0・帰属：OpenStreetMap contributors）</li>
+      <li>総合計画：浜松市総合計画基本計画（2025〜2034年度）抽出方針54件</li>
+      <li>行政区：2024年1月再編後の3区境界（中央区・浜名区・天竜区）。座標系：EPSG:6676（平面直角座標系第8系）。距離：直線距離（道路網距離・移動時間ではない）</li>
+      <li>データなし：e-Stat秘匿合算716区画・境界またぎ76区画（26,540人）・KSJ将来推計69区画。いずれもゼロ埋め・補完せずNo Dataとして保持</li>
+      <li>本ページは静的素材から構築されています。スコア化・順位付け・政策提言は含まれません。</li>
+    </ul>
+    <p class="small">最終更新日：2026年12月28日</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
