@@ -110,26 +110,37 @@
       + (5 - 2 * C + 28 * T - 8 * C * C + 8 * ep2 + 24 * T * T) * Math.pow(D, 5) / 120) / c;
     return [lat * 180 / Math.PI, lon * 180 / Math.PI];
   }
-  function project(E, N) {
-    var ll = planeToLatLon(E, N);
+  function projectLatLon(lat, lon) {
     var size = 256 * Math.pow(2, TILE_Z);
-    var x = (ll[1] + 180) / 360 * size;
-    var sinLat = Math.sin(ll[0] * Math.PI / 180);
+    var x = (lon + 180) / 360 * size;
+    var sinLat = Math.sin(lat * Math.PI / 180);
     var y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * size;
     return [x, y];
+  }
+  function meshLatLon(code) {
+    var s = String(code);
+    var lat = Number(s.slice(0, 2)) * 2 / 3 + Number(s[4]) * 5 / 60 + Number(s[6]) * 30 / 3600;
+    var lon = Number(s.slice(2, 4)) + 100 + Number(s[5]) * 7.5 / 60 + Number(s[7]) * 45 / 3600;
+    var q = Number(s[8]);
+    lat += Math.floor((q - 1) / 2) * 15 / 3600;
+    lon += ((q - 1) % 2) * 22.5 / 3600;
+    return [lat, lon];
   }
   function prepareProjection() {
     if (projectedPaths) return;
     projectedPaths = [];
     var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     data.features.forEach(function (f) {
-      var d = f[13].replace(/(-?\d+),(-?\d+)/g, function (m, ex, ny) {
-        var p = project(Number(ex), Number(ny));
+      var ll = meshLatLon(f[0]);
+      var corners = [[ll[0], ll[1]], [ll[0] + 15 / 3600, ll[1]],
+                     [ll[0] + 15 / 3600, ll[1] + 22.5 / 3600], [ll[0], ll[1] + 22.5 / 3600]];
+      var pts = corners.map(function (c) {
+        var p = projectLatLon(c[0], c[1]);
         if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
         if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
         return p[0].toFixed(1) + ',' + p[1].toFixed(1);
       });
-      projectedPaths.push(d);
+      projectedPaths.push('M' + pts.join(' L') + 'Z');
     });
     var pad = 24;
     mapExtent = { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
