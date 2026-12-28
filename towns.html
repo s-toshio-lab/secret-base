@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="仮想街の入口（9市）。仮想の街『いわた』『もり』『ふくろい』『かけがわ』『ふじえだ』『きくがわ』『こさい』『おまえざき』の17テーマ分析と、『しまだ』の生活マップへの入口。">
-<title>仮想街の入口（9市）｜選んで進むポータル</title>
+<meta name="description" content="街の入口（9市）。『いわた』『もり』『ふくろい』『かけがわ』『ふじえだ』『きくがわ』『こさい』『おまえざき』の17テーマ分析と、『しまだ』の生活マップへの入口。">
+<title>街の入口（9市）｜選んで進むポータル</title>
 <style>
 /* ポータルドラフト: デザインはデザイン型化で決定したDADS初期値
    （プライマリ #0017C1、リンク #00118F、本文 #333333、白地、角丸はカード16px・ボタン8px、
@@ -114,19 +114,19 @@ footer{border-top:1px solid var(--line);padding:32px 16px;text-align:center;
 </head>
 <body>
 <header class="top">
-  <h1>仮想街の入口（9市）</h1>
+  <h1>街の入口（9市）</h1>
   <p>市を選ぶ → 分類を選ぶ → 地区・テーマへ。静岡県9市町の公開データへの入口です。</p>
 </header>
 <main>
-<nav class="bread" aria-label="パンくず"><a href="index.html">管理人の部屋（トップ）</a> ＞ 仮想街の入口（9市）</nav>
+<nav class="bread" aria-label="パンくず"><a href="index.html">管理人の部屋（トップ）</a> ＞ 街の入口（9市）</nav>
 <p class="notice">市を選んでください。言葉で探すときは<a href="search.html">全ページ検索</a>へ。</p>
 <div class="notice">
 <p style="margin:0 0 4px">初めての方は、下の4市か、この下の9市町から選んでください。言葉で探すときは全ページ検索、作り方はテーマ17の作り方へどうぞ。</p>
 <p style="margin:0 0 4px">新しく加わった4市・各17テーマ・分析5・全ページ検索419ページ。個人の技術検証です。公式ではありません。最終更新：2026年12月27日</p>
 <p style="margin:0 0 4px"><b>新しく加わった4市への近道（17テーマ）</b></p>
 <p style="margin:0 0 4px">全9市は、下の「市を選んでください」から選べます。</p>
-<p style="margin:0">県外: <a href="tsukuba17/">仮想街つくば（公開中）</a> ／ <a href="chichibu17/">仮想街ちちぶ（公開中）</a><br>
-県東部: <a href="numazu17/">仮想街ぬまづ（公開中）</a> ／ 県西部: <a href="hamamatsu17/">仮想街はままつ（公開中）</a> ／ <a href="hamamatsu-livable/">浜松 生活アクセス地図（公開中）</a></p>
+<p style="margin:0">県外: <a href="tsukuba17/">つくば（公開中）</a> ／ <a href="chichibu17/">ちちぶ（公開中）</a><br>
+県東部: <a href="numazu17/">ぬまづ（公開中）</a> ／ 県西部: <a href="hamamatsu17/">はままつ（公開中）</a> ／ <a href="hamamatsu-livable/">浜松 生活アクセス地図（公開中）</a></p>
 <p style="margin:4px 0 0"><b>探す・作り方</b>: <a href="search.html">全ページ検索</a> ／ <a href="https://github.com/s-toshio-lab/secret-base/tree/main/theme17-method">テーマ17の作り方</a></p>
 </div>
 
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:32px 16px;text-align:center;
 </main>
 <footer>
   データ出典: GitHub リポジトリ s-toshio-lab/secret-base の公開ファイル（public_summary.json / towns.csv ほか）と、公開済みページへのリンク。<br>
-  表示名は「仮想街＋ひらがな」。
+  表示名は「ひらがな」。
 </footer>
 
 <script>
@@ -178,7 +178,7 @@ var THEME_TITLES = [
 /* リンクはすべて実在を確認したものだけを使う（確認日 2026-12-11）。
    地図のファイル名は市によって gis_flood.html 型と gis-flood.html 型がある。 */
 var CITIES = [
-  { key:"iwata", name:"磐田市", vname:"仮想街いわた", kind:"iwata", folder:null,
+  { key:"iwata", name:"磐田市", vname:"いわた", kind:"iwata", folder:null,
     akiyaPage: PAGES + "akiya/",
     themeBase: THEMES, themeOnly:null,
     maps:[
@@ -189,14 +189,14 @@ var CITIES = [
       {label:"GIS 空間統計マップ", url: THEMES + "hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: THEMES + "sili/"}
     ]},
-  { key:"fukuroi", name:"袋井市", vname:"仮想街ふくろい", kind:"std", folder:"fukuroi17",
+  { key:"fukuroi", name:"袋井市", vname:"ふくろい", kind:"std", folder:"fukuroi17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "fukuroi17/gis_life.html"},
       {label:"GIS 公園誘致圏マップ", url: PAGES + "fukuroi17/gis_parks.html"},
       {label:"GIS 空間統計マップ", url: PAGES + "fukuroi17/hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: PAGES + "fukuroi17/sili/"}
     ]},
-  { key:"kakegawa", name:"掛川市", vname:"仮想街かけがわ", kind:"std", folder:"kakegawa17",
+  { key:"kakegawa", name:"掛川市", vname:"かけがわ", kind:"std", folder:"kakegawa17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "kakegawa17/gis_life.html"},
       {label:"GIS 公園誘致圏マップ", url: PAGES + "kakegawa17/gis_parks.html"},
@@ -204,7 +204,7 @@ var CITIES = [
       {label:"GIS 空間統計マップ", url: PAGES + "kakegawa17/hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: PAGES + "kakegawa17/sili/"}
     ]},
-  { key:"kikugawa", name:"菊川市", vname:"仮想街きくがわ", kind:"std", folder:"kikugawa17",
+  { key:"kikugawa", name:"菊川市", vname:"きくがわ", kind:"std", folder:"kikugawa17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "kikugawa17/gis_life.html"},
       {label:"GIS 公園誘致圏マップ", url: PAGES + "kikugawa17/gis-parks.html"},
@@ -212,7 +212,7 @@ var CITIES = [
       {label:"GIS 空間統計マップ", url: PAGES + "kikugawa17/hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: PAGES + "kikugawa17/sili/"}
     ]},
-  { key:"kosai", name:"湖西市", vname:"仮想街こさい", kind:"std", folder:"kosai17",
+  { key:"kosai", name:"湖西市", vname:"こさい", kind:"std", folder:"kosai17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "kosai17/gis_life.html"},
       {label:"GIS 公園誘致圏マップ", url: PAGES + "kosai17/gis-parks.html"},
@@ -220,25 +220,25 @@ var CITIES = [
       {label:"GIS 空間統計マップ", url: PAGES + "kosai17/hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: PAGES + "kosai17/sili/"}
     ]},
-  { key:"omaezaki", name:"御前崎市", vname:"仮想街おまえざき", kind:"std", folder:"omaezaki17",
+  { key:"omaezaki", name:"御前崎市", vname:"おまえざき", kind:"std", folder:"omaezaki17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "omaezaki17/gis_life.html"},
       {label:"GIS 空間統計マップ", url: PAGES + "omaezaki17/hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: PAGES + "omaezaki17/sili/"}
     ]},
-  { key:"mori", name:"森町", vname:"仮想街もり", kind:"std", folder:"mori17",
+  { key:"mori", name:"森町", vname:"もり", kind:"std", folder:"mori17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "mori17/gis_life.html"},
       {label:"GIS 空間統計マップ", url: PAGES + "mori17/hotspot/"},
       {label:"SILI インフラ維持負荷指数", url: PAGES + "mori17/sili/"}
     ]},
-  { key:"fujieda", name:"藤枝市", vname:"仮想街ふじえだ", kind:"out", folder:"fujieda17",
+  { key:"fujieda", name:"藤枝市", vname:"ふじえだ", kind:"out", folder:"fujieda17",
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "fujieda17/gis_life.html"},
       {label:"GIS 公園誘致圏マップ", url: PAGES + "fujieda17/gis-parks.html"},
       {label:"GIS 洪水浸水マップ", url: PAGES + "fujieda17/gis-flood.html"}
     ]},
-  { key:"shimada", name:"島田市", vname:"仮想街しまだ", kind:"out", folder:"shimada17",
+  { key:"shimada", name:"島田市", vname:"しまだ", kind:"out", folder:"shimada17",
     themeOnly:[9],
     maps:[
       {label:"GIS 生活マップ", url: PAGES + "shimada17/gis_life.html"}
@@ -294,8 +294,8 @@ function setStep(n){
 }
 
 /* 市カードの補足（地区数・人口）: 既存の取得処理がキャッシュした実データから流し込む。
-   取得に失敗した市は仮想街名だけの表示のままにする。 */
-function hname(c){ return c.vname.replace(/^仮想街/, ""); }
+   取得に失敗した市は街の名前だけの表示のままにする。 */
+function hname(c){ return c.vname; }
 
 function fillCityMeta(c, data){
   var b = cityBox.querySelector('[data-key="' + c.key + '"] .citymeta');
@@ -476,7 +476,7 @@ function loadIwata(c){
     });
     return {
       summary: {
-        name: "仮想街いわた", districts: rows.length, population: pop,
+        name: "いわた", districts: rows.length, population: pop,
         households: hh, low: low, mesh: res[1].features.length,
         refdate: "公開ページの町丁別指標表から集計", generated: ""
       },
@@ -514,7 +514,7 @@ function stat(k,v){ return '<div class="stat"><div class="k">' + esc(k) + '</div
 function drawAkiya(out, data){
   var s = data.summary, c = curCity;
   var html = '<div class="card"><p class="step-label">3段目</p><h2>'
-    + esc(s.name.replace(/^仮想街/, "")) + " 空き家・地域ストック</h2>"
+    + esc(s.name) + " 空き家・地域ストック</h2>"
     + '<div class="stats">'
     + stat("地区数", num(s.districts))
     + stat("総人口", num(s.population))
@@ -526,7 +526,7 @@ function drawAkiya(out, data){
     + (s.generated ? " ／ 生成日: " + esc(s.generated) : "")
     + "</div>"
     + '<p style="margin-top:16px"><a class="btn-link" href="' + c.akiyaPage + '">'
-    + esc(s.name.replace(/^仮想街/, "")) + "の空き家・地域ストックのページを開く</a></p></div>";
+    + esc(s.name) + "の空き家・地域ストックのページを開く</a></p></div>";
   if(data.note) html += '<div class="card"><p class="note">' + esc(data.note) + "</p></div>";
   html += '<div class="card"><div class="searchrow">'
     + '<label for="townSearch">地区名で検索</label>'
