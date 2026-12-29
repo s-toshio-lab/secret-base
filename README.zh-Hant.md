@@ -49,7 +49,6 @@
 | kanji-ai*.html | 漢字AI系列 |
 | showcase.html | Web Tech Showcase 2026（技術展示集） |
 | qc-tool.html | QC Analysis Tool v2（品質管理分析工具） |
-| teigen.html | 重振日本製造業——來自現場勞動者的建言 |
 | hdbe.html | 尊嚴邊界倫理模型（HDBE）——守護人類尊嚴的實踐倫理體系 |
 | seisaku.html | 本站的製作方式 |
 | spec-en.html / spec-zh-hant.html / SPEC.md | 規格概要（英文・繁體中文） |

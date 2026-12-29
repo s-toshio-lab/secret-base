@@ -74,7 +74,6 @@
 | kanji-ai*.html | 漢字AIシリーズ |
 | showcase.html | Web Tech Showcase 2026（技術デモ集） |
 | qc-tool.html | QC Analysis Tool v2 |
-| teigen.html | 製造業への提言 |
 | hdbe.html | 尊厳境界倫理モデル（HDBE） |
 | seisaku.html | 制作手法・このサイトについて |
 | spec-en.html / spec-zh-hant.html / SPEC.md | 仕様概要（英・繁體中文） |

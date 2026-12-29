@@ -49,7 +49,6 @@
 | kanji-ai*.html | Kanji AI series |
 | showcase.html | Web Tech Showcase 2026 (tech demos) |
 | qc-tool.html | QC Analysis Tool v2 |
-| teigen.html | A proposal to rebuild Japanese manufacturing — from a worker on the floor |
 | hdbe.html | HDBE — a practical ethical model protecting human dignity |
 | seisaku.html | How this site is made |
 | spec-en.html / spec-zh-hant.html / SPEC.md | Spec overview (English / Traditional Chinese) |
