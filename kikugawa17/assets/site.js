@@ -74,7 +74,7 @@ KIKUGAWA.parksMap = function(elId, boundary, parks){
   lg.onAdd = function(){
     const d=L.DomUtil.create("div");
     d.style.cssText="background:#fff;padding:8px 10px;border-radius:8px;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.2)";
-    d.innerHTML="<b>凡例</b><br><span style='color:#1f6feb'>―</span> 仮想街きくがわ境界<br><span style='color:#0a7a3d'>●</span> 都市公園（仮想街きくがわ）";
+    d.innerHTML="<b>凡例</b><br><span style='color:#1f6feb'>―</span> きくがわのまち境界<br><span style='color:#0a7a3d'>●</span> 都市公園（きくがわのまち）";
     return d;
   };
   lg.addTo(r.map);

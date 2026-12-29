@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>仮想街いわた 町丁別高齢化マップ (2020国勢調査)</title>
+<title>いわたのまち 町丁別高齢化マップ (2020国勢調査)</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 body{margin:0;font-family:sans-serif}
@@ -30,7 +30,7 @@ l65.addTo(map);
 L.control.layers({"65歳以上率":l65,"高齢単身率":lsg},null,{collapsed:false}).addTo(map);
 const info=L.control({position:'topleft'});
 info.onAdd=function(){const d=L.DomUtil.create('div','info');
-d.innerHTML='<b>仮想街いわた 町丁別高齢化 (2020)</b><br>人口166,672・65歳47,581(28.5%)・75歳23,393・高齢単身5,783<br><small>タップで町丁の数字表示。層切替で高齢単身率に変更可。医院名なし。e-Stat小地域+KSJ医療機関</small><br><small>本サイトは、公開データを題材にした仮想の街『いわた』の分析演習です。</small>';
+d.innerHTML='<b>いわたのまち 町丁別高齢化 (2020)</b><br>人口166,672・65歳47,581(28.5%)・75歳23,393・高齢単身5,783<br><small>タップで町丁の数字表示。層切替で高齢単身率に変更可。医院名なし。e-Stat小地域+KSJ医療機関</small><br><small>本サイトは、公開データを題材にした仮想の街『いわた』の分析演習です。</small>';
 return d;}; info.addTo(map);
 const LEG65='<b>65歳以上率</b><br><i style="background:#800026"></i>40%+<br><i style="background:#BD0026"></i>32%+<br><i style="background:#E31A1C"></i>28%+<br><i style="background:#FC4E2A"></i>24%+<br><i style="background:#FD8D3C"></i>20%+<br><i style="background:#FEB24C"></i>20%未満<br><small>2020国勢調査小地域(秘匿4地域は0扱い) 医院名なし</small>';
 const LEGSG='<b>高齢単身率</b><br><i style="background:#084594"></i>14%+<br><i style="background:#2171C5"></i>11%+<br><i style="background:#4292C6"></i>9%+<br><i style="background:#6BAED6"></i>7%+<br><i style="background:#BDD7E7"></i>7%未満<br><small>2020国勢調査小地域(秘匿4地域は0扱い) 医院名なし</small>';
