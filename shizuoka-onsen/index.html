@@ -141,13 +141,13 @@
 <body class="bg-paper text-ink antialiased overflow-hidden">
 
   <!-- Main Responsive Layout: Mobile (stacked map top / list bottom), Desktop (sidebar left / map right) -->
-  <div class="flex flex-col-reverse md:flex-row h-screen w-screen overflow-hidden">
+  <div class="flex flex-col-reverse md:flex-row h-[100dvh] w-full overflow-hidden">
 
     <!-- Left Sidebar (Desktop: 380px, Mobile: bottom ~55% scrollable panel) -->
-    <aside class="w-full md:w-[390px] lg:w-[410px] h-[55vh] md:h-full bg-paper border-t md:border-t-0 md:border-r border-line flex flex-col shrink-0 z-20 shadow-lg md:shadow-none">
+    <aside class="w-full md:w-[390px] lg:w-[410px] h-[62dvh] md:h-full min-h-0 bg-paper border-t md:border-t-0 md:border-r border-line flex flex-col shrink-0 z-20 shadow-lg md:shadow-none pb-[env(safe-area-inset-bottom)] md:pb-0">
 
       <!-- Sidebar Header -->
-      <header class="px-5 pt-4 pb-3 bg-surface border-b border-line shrink-0">
+      <header class="px-4 pt-3 pb-2.5 md:px-5 md:pt-4 md:pb-3 bg-surface border-b border-line shrink-0">
         <div class="flex items-start justify-between gap-2">
           <div>
             <div id="dataStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-medium mb-1.5">
@@ -164,7 +164,7 @@
           <button
             id="openSchemaBtn"
             type="button"
-            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line bg-paper hover:bg-white text-[11px] font-medium text-ink transition shadow-sm"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 md:py-1.5 rounded-lg border border-line bg-paper hover:bg-white text-[11px] font-medium text-ink transition shadow-sm"
             title="エージェント連携用JSONスキーマを表示"
           >
             <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,7 +175,7 @@
         </div>
 
         <!-- Search Input -->
-        <div class="relative mt-3">
+        <div class="relative mt-2.5 md:mt-3">
           <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
           </svg>
@@ -183,12 +183,12 @@
             id="searchInput"
             type="text"
             placeholder="温泉名・市町村・泉質で検索..."
-            class="w-full pl-9 pr-8 py-2 text-xs bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink/40 transition placeholder:text-muted/70"
+            class="w-full pl-9 pr-10 py-2.5 md:py-2 text-sm md:text-xs bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink/40 transition placeholder:text-muted/70"
           />
           <button
             id="clearSearchBtn"
             type="button"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink p-0.5"
+            class="hidden absolute right-1.5 md:right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink p-2 md:p-0.5"
             aria-label="検索をクリア"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -198,28 +198,28 @@
         </div>
 
         <!-- Area Filter Tabs -->
-        <div class="flex items-center gap-1 mt-3 p-1 bg-paper rounded-xl border border-line" id="areaTabs">
-          <button type="button" data-area="すべて" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm">すべて</button>
-          <button type="button" data-area="西部" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink">西部</button>
-          <button type="button" data-area="中部" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink">中部</button>
-          <button type="button" data-area="伊豆" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink">伊豆</button>
+        <div class="flex items-center gap-1 mt-2.5 md:mt-3 p-1 bg-paper rounded-xl border border-line" id="areaTabs">
+          <button type="button" data-area="すべて" class="area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm">すべて</button>
+          <button type="button" data-area="西部" class="area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition text-muted hover:text-ink">西部</button>
+          <button type="button" data-area="中部" class="area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition text-muted hover:text-ink">中部</button>
+          <button type="button" data-area="伊豆" class="area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition text-muted hover:text-ink">伊豆</button>
         </div>
 
         <!-- Mood / Quality Filter Chips -->
-        <div class="mt-2.5">
-          <div class="flex items-center justify-between mb-1.5">
+        <div class="mt-2 md:mt-2.5">
+          <div class="flex items-center justify-between mb-1 md:mb-1.5">
             <span class="text-[10px] font-medium text-muted tracking-wide">気分・こだわりで絞る</span>
-            <button id="tagModeToggle" type="button" class="text-[10px] font-medium text-ink bg-paper hover:bg-white border border-line rounded-full px-2 py-0.5 transition" title="クリックで一致条件を切り替え">すべて一致</button>
+            <button id="tagModeToggle" type="button" class="text-[11px] md:text-[10px] font-medium text-ink bg-paper hover:bg-white border border-line rounded-full px-2.5 py-1.5 md:px-2 md:py-0.5 transition" title="クリックで一致条件を切り替え">すべて一致</button>
             <button id="resetFiltersBtn" type="button" class="text-[10px] text-muted hover:text-ink underline underline-offset-2 hidden">絞り込み解除</button>
           </div>
-          <div class="flex flex-wrap gap-1.5" id="moodChips">
+          <div class="flex flex-nowrap md:flex-wrap gap-1.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0 -mx-1 px-1 md:mx-0 md:px-0" id="moodChips">
             <!-- Populated by JS -->
           </div>
         </div>
       </header>
 
       <!-- Result Count Bar -->
-      <div class="px-5 py-2 bg-paper border-b border-line flex items-center justify-between text-[11px] text-muted shrink-0">
+      <div class="px-4 md:px-5 py-2 bg-paper border-b border-line flex items-center justify-between text-[11px] text-muted shrink-0">
         <span>該当スポット：<strong id="resultCount" class="text-ink font-semibold">0</strong> 件</span>
         <span class="inline-flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-sulfur"></span>泉質別ピン表示
@@ -227,13 +227,13 @@
       </div>
 
       <!-- Scrollable List of Hot Springs -->
-      <div id="onsenList" class="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
+      <div id="onsenList" class="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-2.5">
         <!-- Populated by JS -->
       </div>
     </aside>
 
     <!-- Right Map Area (Desktop: flex-1 full height, Mobile: top ~45%) -->
-    <main class="relative w-full md:flex-1 h-[45vh] md:h-full bg-[#EAE8E3]">
+    <main class="relative w-full md:flex-1 h-[38dvh] md:h-full shrink-0 md:shrink bg-[#EAE8E3]">
       <div id="map" class="w-full h-full z-0"></div>
 
       <!-- Floating Map Legend (Spring Quality Categories) -->
@@ -267,7 +267,7 @@
       <button
         id="fitBoundsBtn"
         type="button"
-        class="absolute top-3 right-3 z-[400] bg-surface/95 hover:bg-white backdrop-blur-sm border border-line rounded-xl px-3 py-1.5 text-xs font-medium text-ink shadow-md flex items-center gap-1.5 transition"
+        class="absolute top-3 right-3 z-[400] bg-surface/95 hover:bg-white backdrop-blur-sm border border-line rounded-xl px-3 py-2.5 md:py-1.5 text-xs font-medium text-ink shadow-md flex items-center gap-1.5 transition"
       >
         <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
@@ -279,7 +279,7 @@
 
   <!-- Detail Modal / Drawer -->
   <div id="detailModal" class="hidden fixed inset-0 z-[1000] flex items-end md:items-center justify-center p-0 md:p-4 bg-ink/40 backdrop-blur-[2px] modal-backdrop">
-    <div class="modal-panel bg-surface w-full md:max-w-lg max-h-[88vh] rounded-t-2xl md:rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
+    <div class="modal-panel bg-surface w-full md:max-w-lg max-h-[88dvh] rounded-t-2xl md:rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
       <!-- Modal Top Accent Bar -->
       <div id="detailAccentBar" class="h-1.5 w-full bg-sulfur shrink-0"></div>
 
@@ -368,7 +368,7 @@
 
   <!-- JSON Schema Modal for Agent Pipeline -->
   <div id="schemaModal" class="hidden fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-[2px] modal-backdrop">
-    <div class="modal-panel bg-surface w-full max-w-2xl max-h-[85vh] rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
+    <div class="modal-panel bg-surface w-full max-w-2xl max-h-[85dvh] rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-3 shrink-0">
         <div>
           <h2 class="font-serif text-base md:text-lg font-bold text-ink">エージェント連携用 JSONスキーマ</h2>
@@ -1364,8 +1364,8 @@
         btn.type = 'button';
         btn.textContent = tag;
         btn.className = isActive
-          ? 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-ink text-white border border-ink transition shadow-sm'
-          : 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface text-muted border border-line hover:border-ink/40 hover:text-ink transition';
+          ? 'shrink-0 whitespace-nowrap px-3 py-2 md:px-2.5 md:py-1 rounded-full text-xs md:text-[11px] font-medium bg-ink text-white border border-ink transition shadow-sm'
+          : 'shrink-0 whitespace-nowrap px-3 py-2 md:px-2.5 md:py-1 rounded-full text-xs md:text-[11px] font-medium bg-surface text-muted border border-line hover:border-ink/40 hover:text-ink transition';
         btn.addEventListener('click', () => {
           if (state.selectedTags.has(tag)) {
             state.selectedTags.delete(tag);
@@ -1633,8 +1633,8 @@
       state.area = btn.dataset.area;
       areaTabsEl.querySelectorAll('.area-tab').forEach(b => {
         b.className = b === btn
-          ? 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm'
-          : 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink';
+          ? 'area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm'
+          : 'area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition text-muted hover:text-ink';
       });
       updateView(true);
     });
@@ -1659,8 +1659,8 @@
       searchInputEl.value = '';
       areaTabsEl.querySelectorAll('.area-tab').forEach(b => {
         b.className = b.dataset.area === 'すべて'
-          ? 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm'
-          : 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink';
+          ? 'area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm'
+          : 'area-tab flex-1 py-2.5 md:py-1.5 text-sm md:text-xs font-medium rounded-lg transition text-muted hover:text-ink';
       });
       renderMoodChips();
       updateView(true);
