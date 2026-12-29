@@ -2,7 +2,7 @@
 
 # secret-base
 
-![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最終更新-2026--12--27-blue?style=for-the-badge) ![構成](https://img.shields.io/badge/静的HTML-単一ファイル-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則なし-lightgrey?style=for-the-badge) ![広告](https://img.shields.io/badge/広告・解析-なし-red?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-公開中-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最終更新-2026--12--29-blue?style=for-the-badge) ![構成](https://img.shields.io/badge/静的HTML-単一ファイル-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則なし-lightgrey?style=for-the-badge) ![広告](https://img.shields.io/badge/広告・解析-なし-red?style=for-the-badge)
 
 **1990年代の個人ホームページ文化 × 公開オープンデータ分析**
 
@@ -16,7 +16,7 @@
 
 > 本サイトの数値・分析は公開オープンデータに基づく個人の試算です。自治体の公式見解ではありません。
 
-新しく加わった4市・各17テーマ・分析5・全ページ検索419ページ。個人の技術検証です。公式ではありません。最終更新：2026年12月27日
+12市の17テーマ・しまだの生活マップ・分析5・全ページ検索419ページ。各ページの肩書きは「〇〇のまち」表記に統一。個人の技術検証です。公式ではありません。最終更新：2026年12月29日
 
 ## 初めての方へ
 
@@ -116,7 +116,7 @@ flowchart LR
 - AI：データ整理、集計補助、HTML作成、リンクの整合性チェック
 - 人間：数値の最終照合、公開前の個人情報チェック、全変更のマージ判断（AIは勝手に公開しない）
 
-最終更新：2026年12月27日
+最終更新：2026年12月29日
 
 ---
 
