@@ -131,6 +131,19 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Mobile map/list toggle (desktop keeps sidebar + map) */
+    @media (max-width: 767px) {
+      body[data-mobile-view="list"] #mapPanel { display: none; }
+      body[data-mobile-view="map"] #listPanel { display: none; }
+      #mobileViewToggle button { color: #6B706C; }
+      body[data-mobile-view="map"] #mobileViewToggle button[data-view="map"],
+      body[data-mobile-view="list"] #mobileViewToggle button[data-view="list"] {
+        background: #2C302E;
+        color: #FFFFFF;
+        box-shadow: 0 1px 3px rgba(44, 48, 46, 0.25);
+      }
+    }
+
     /* Selected card highlight */
     .onsen-card.selected {
       border-color: #2C302E;
@@ -138,13 +151,13 @@
     }
   </style>
 </head>
-<body class="bg-paper text-ink antialiased overflow-hidden">
+<body class="bg-paper text-ink antialiased overflow-hidden" data-mobile-view="list">
 
-  <!-- Main Responsive Layout: Mobile (stacked map top / list bottom), Desktop (sidebar left / map right) -->
+  <!-- Main Responsive Layout: Mobile (map/list toggle), Desktop (sidebar left / map right) -->
   <div class="flex flex-col-reverse md:flex-row h-[100dvh] w-full overflow-hidden">
 
-    <!-- Left Sidebar (Desktop: 380px, Mobile: bottom ~55% scrollable panel) -->
-    <aside class="w-full md:w-[390px] lg:w-[410px] h-[62dvh] md:h-full min-h-0 bg-paper border-t md:border-t-0 md:border-r border-line flex flex-col shrink-0 z-20 shadow-lg md:shadow-none pb-[env(safe-area-inset-bottom)] md:pb-0">
+    <!-- Left Sidebar (Desktop: 390px, Mobile: full-screen list view) -->
+    <aside id="listPanel" class="w-full md:w-[390px] lg:w-[410px] h-[100dvh] md:h-full min-h-0 bg-paper border-t md:border-t-0 md:border-r border-line flex flex-col shrink-0 z-20 shadow-lg md:shadow-none pb-[env(safe-area-inset-bottom)] md:pb-0">
 
       <!-- Sidebar Header -->
       <header class="px-4 pt-3 pb-2.5 md:px-5 md:pt-4 md:pb-3 bg-surface border-b border-line shrink-0">
@@ -227,17 +240,17 @@
       </div>
 
       <!-- Scrollable List of Hot Springs -->
-      <div id="onsenList" class="flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-2.5">
+      <div id="onsenList" class="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-24 md:pb-3 space-y-2.5">
         <!-- Populated by JS -->
       </div>
     </aside>
 
-    <!-- Right Map Area (Desktop: flex-1 full height, Mobile: top ~45%) -->
-    <main class="relative w-full md:flex-1 h-[38dvh] md:h-full shrink-0 md:shrink bg-[#EAE8E3]">
+    <!-- Right Map Area (Desktop: flex-1 full height, Mobile: full-screen map view) -->
+    <main id="mapPanel" class="relative w-full md:flex-1 h-[100dvh] md:h-full shrink-0 md:shrink bg-[#EAE8E3]">
       <div id="map" class="w-full h-full z-0"></div>
 
       <!-- Floating Map Legend (Spring Quality Categories) -->
-      <div class="absolute bottom-4 right-4 z-[400] bg-surface/95 backdrop-blur-sm border border-line rounded-xl px-3.5 py-2.5 shadow-md hidden sm:block">
+      <div class="absolute bottom-20 md:bottom-4 right-4 z-[400] bg-surface/95 backdrop-blur-sm border border-line rounded-xl px-3.5 py-2.5 shadow-md hidden sm:block">
         <p class="text-[10px] font-semibold text-muted tracking-wider mb-1.5">泉質カテゴリ（ピン色）</p>
         <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] text-ink">
           <div class="flex items-center gap-1.5">
@@ -276,6 +289,12 @@
       </button>
     </main>
   </div>
+
+  <!-- Mobile only: switch between map and list -->
+  <nav id="mobileViewToggle" class="md:hidden fixed left-1/2 -translate-x-1/2 z-[600] flex items-center gap-1 p-1 rounded-full border border-line bg-surface/95 backdrop-blur-sm shadow-lg" style="bottom: calc(env(safe-area-inset-bottom) + 12px);" aria-label="表示切り替え">
+    <button type="button" data-view="map" aria-pressed="false" class="px-6 py-2.5 rounded-full text-sm font-medium transition">地図</button>
+    <button type="button" data-view="list" aria-pressed="true" class="px-6 py-2.5 rounded-full text-sm font-medium transition">一覧</button>
+  </nav>
 
   <!-- Detail Modal / Drawer -->
   <div id="detailModal" class="hidden fixed inset-0 z-[1000] flex items-end md:items-center justify-center p-0 md:p-4 bg-ink/40 backdrop-blur-[2px] modal-backdrop">
@@ -1317,6 +1336,30 @@
     const tagModeToggle = document.getElementById('tagModeToggle');
     const areaTabsEl = document.getElementById('areaTabs');
     const fitBoundsBtn = document.getElementById('fitBoundsBtn');
+    const mobileViewToggleEl = document.getElementById('mobileViewToggle');
+    let mobileMapShownOnce = false;
+
+    function setMobileView(view) {
+      document.body.dataset.mobileView = view;
+      mobileViewToggleEl.querySelectorAll('button[data-view]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.view === view));
+      });
+      if (view === 'map') {
+        // Leaflet needs a size recalculation after being hidden
+        requestAnimationFrame(() => {
+          map.invalidateSize();
+          if (!mobileMapShownOnce) {
+            mobileMapShownOnce = true;
+            fitAllShizuoka();
+          }
+        });
+      }
+    }
+
+    mobileViewToggleEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-view]');
+      if (btn) setMobileView(btn.dataset.view);
+    });
 
     // Header / status refs
     const dataStatusBadge = document.getElementById('dataStatusBadge');
@@ -1683,8 +1726,12 @@
       const item = ONSEN_DATA.find(o => o.id === state.activeDetailId);
       closeDetailModal();
       if (!item) return;
+      setMobileView('map');
       selectOnsen(item.id, { pan: false, openModal: false });
-      map.setView([item.lat, item.lng], 13, { animate: false });
+      requestAnimationFrame(() => {
+        map.invalidateSize();
+        map.setView([item.lat, item.lng], 13, { animate: false });
+      });
     });
 
     fitBoundsBtn.addEventListener('click', fitAllShizuoka);
