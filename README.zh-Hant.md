@@ -2,7 +2,7 @@
 
 # secret-base
 
-![Pages](https://img.shields.io/badge/Pages-已上線-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最後更新-2026--12--03-blue?style=for-the-badge) ![架構](https://img.shields.io/badge/靜態HTML-單一檔案-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則不用-lightgrey?style=for-the-badge) ![廣告](https://img.shields.io/badge/廣告・追蹤-無-red?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-已上線-brightgreen?style=for-the-badge) ![更新](https://img.shields.io/badge/最後更新-2026--12--29-blue?style=for-the-badge) ![架構](https://img.shields.io/badge/靜態HTML-單一檔案-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-原則不用-lightgrey?style=for-the-badge) ![廣告](https://img.shields.io/badge/廣告・追蹤-無-red?style=for-the-badge)
 
 **1990年代日本個人主頁文化 × 公開開放資料分析**
 
@@ -91,4 +91,4 @@ flowchart LR
 - AI：資料整理、彙整輔助、HTML 製作、連結檢查
 - 人類：數據最終核對、發布前個資檢查、所有合併判斷（AI 不會擅自發布）
 
-最後更新：2026年12月3日
+最後更新：2026年12月29日

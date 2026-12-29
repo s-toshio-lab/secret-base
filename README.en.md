@@ -2,7 +2,7 @@
 
 # secret-base
 
-![Pages](https://img.shields.io/badge/Pages-Live-brightgreen?style=for-the-badge) ![Updated](https://img.shields.io/badge/Updated-2026--12--03-blue?style=for-the-badge) ![Stack](https://img.shields.io/badge/Static_HTML-Single_file-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-Minimal-lightgrey?style=for-the-badge) ![Ads](https://img.shields.io/badge/Ads_Tracking-None-red?style=for-the-badge)
+![Pages](https://img.shields.io/badge/Pages-Live-brightgreen?style=for-the-badge) ![Updated](https://img.shields.io/badge/Updated-2026--12--29-blue?style=for-the-badge) ![Stack](https://img.shields.io/badge/Static_HTML-Single_file-orange?style=for-the-badge) ![JS](https://img.shields.io/badge/JavaScript-Minimal-lightgrey?style=for-the-badge) ![Ads](https://img.shields.io/badge/Ads_Tracking-None-red?style=for-the-badge)
 
 **1990s Japanese personal-homepage culture × public open-data analysis**
 
@@ -91,4 +91,4 @@ flowchart LR
 - AI: data cleaning, aggregation support, HTML generation, link checks
 - Human: final figure verification, pre-publish privacy checks, all merge decisions (the AI never publishes on its own)
 
-Last updated: December 3, 2026
+Last updated: December 29, 2026
