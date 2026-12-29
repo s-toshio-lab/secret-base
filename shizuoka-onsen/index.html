@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>静岡・選んだ9湯マップ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans JP & Noto Serif JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS & JS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F7F4',
+            surface: '#FFFFFF',
+            ink: '#2C302E',
+            muted: '#6B706C',
+            line: '#E6E3DC',
+            sulfur: '#4A6B6E',
+            alkaline: '#6B8E78',
+            iron: '#B85D43',
+            chloride: '#4E5D78',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Noto Serif JP"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar for refined editorial look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F7F4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D3CFC5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8B3A7;
+    }
+
+    /* Leaflet custom container tuning */
+    .leaflet-container {
+      font-family: "Noto Sans JP", sans-serif;
+      background: #EAE8E3;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(44, 48, 46, 0.14);
+      border: 1px solid #E6E3DC;
+      padding: 0;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px;
+    }
+
+    /* Custom HTML marker pin */
+    .onsen-pin {
+      width: 30px;
+      height: 30px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .onsen-pin-inner {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      transform: rotate(45deg);
+    }
+
+    /* Unverified regional entry: dashed circle instead of a facility pin */
+    .onsen-pin-unverified {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px dashed #6B706C;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6B706C;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .onsen-marker-wrapper:hover .onsen-pin,
+    .onsen-marker-wrapper.active .onsen-pin {
+      transform: rotate(-45deg) scale(1.22);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      animation: fadeIn 0.18s ease-out;
+    }
+    .modal-panel {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Selected card highlight */
+    .onsen-card.selected {
+      border-color: #2C302E;
+      box-shadow: 0 8px 20px -6px rgba(44, 48, 46, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased overflow-hidden">
+
+  <!-- Main Responsive Layout: Mobile (stacked map top / list bottom), Desktop (sidebar left / map right) -->
+  <div class="flex flex-col-reverse md:flex-row h-screen w-screen overflow-hidden">
+
+    <!-- Left Sidebar (Desktop: 380px, Mobile: bottom ~55% scrollable panel) -->
+    <aside class="w-full md:w-[390px] lg:w-[410px] h-[55vh] md:h-full bg-paper border-t md:border-t-0 md:border-r border-line flex flex-col shrink-0 z-20 shadow-lg md:shadow-none">
+
+      <!-- Sidebar Header -->
+      <header class="px-5 pt-4 pb-3 bg-surface border-b border-line shrink-0">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div id="dataStatusBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-[10px] font-medium mb-1.5">
+              <span id="dataStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span id="dataStatusText">データ読み込み中...</span>
+            </div>
+            <h1 class="font-serif text-lg md:text-xl font-bold tracking-tight text-ink leading-snug">
+              静岡・選んだ9湯マップ
+            </h1>
+            <p class="text-xs text-muted mt-0.5 leading-relaxed">
+              県全体の一覧ではありません。有名じゃないけど、湯使い・泉質が別格な選んだ9湯です（西部2・中部3・伊豆4）。
+            </p>
+          </div>
+          <button
+            id="openSchemaBtn"
+            type="button"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-line bg-paper hover:bg-white text-[11px] font-medium text-ink transition shadow-sm"
+            title="エージェント連携用JSONスキーマを表示"
+          >
+            <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            JSONスキーマ
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative mt-3">
+          <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="温泉名・市町村・泉質で検索..."
+            class="w-full pl-9 pr-8 py-2 text-xs bg-paper border border-line rounded-xl focus:outline-none focus:ring-2 focus:ring-ink/15 focus:border-ink/40 transition placeholder:text-muted/70"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink p-0.5"
+            aria-label="検索をクリア"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Area Filter Tabs -->
+        <div class="flex items-center gap-1 mt-3 p-1 bg-paper rounded-xl border border-line" id="areaTabs">
+          <button type="button" data-area="すべて" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm">すべて</button>
+          <button type="button" data-area="西部" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink">西部</button>
+          <button type="button" data-area="中部" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink">中部</button>
+          <button type="button" data-area="伊豆" class="area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink">伊豆</button>
+        </div>
+
+        <!-- Mood / Quality Filter Chips -->
+        <div class="mt-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[10px] font-medium text-muted tracking-wide">気分・こだわりで絞る</span>
+            <button id="tagModeToggle" type="button" class="text-[10px] font-medium text-ink bg-paper hover:bg-white border border-line rounded-full px-2 py-0.5 transition" title="クリックで一致条件を切り替え">すべて一致</button>
+            <button id="resetFiltersBtn" type="button" class="text-[10px] text-muted hover:text-ink underline underline-offset-2 hidden">絞り込み解除</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="moodChips">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </header>
+
+      <!-- Result Count Bar -->
+      <div class="px-5 py-2 bg-paper border-b border-line flex items-center justify-between text-[11px] text-muted shrink-0">
+        <span>該当スポット：<strong id="resultCount" class="text-ink font-semibold">0</strong> 件</span>
+        <span class="inline-flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-sulfur"></span>泉質別ピン表示
+        </span>
+      </div>
+
+      <!-- Scrollable List of Hot Springs -->
+      <div id="onsenList" class="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+    <!-- Right Map Area (Desktop: flex-1 full height, Mobile: top ~45%) -->
+    <main class="relative w-full md:flex-1 h-[45vh] md:h-full bg-[#EAE8E3]">
+      <div id="map" class="w-full h-full z-0"></div>
+
+      <!-- Floating Map Legend (Spring Quality Categories) -->
+      <div class="absolute bottom-4 right-4 z-[400] bg-surface/95 backdrop-blur-sm border border-line rounded-xl px-3.5 py-2.5 shadow-md hidden sm:block">
+        <p class="text-[10px] font-semibold text-muted tracking-wider mb-1.5">泉質カテゴリ（ピン色）</p>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px] text-ink">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-sulfur ring-2 ring-white shadow-sm"></span>
+            <span>硫黄・冷鉱泉系</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-alkaline ring-2 ring-white shadow-sm"></span>
+            <span>強アルカリ系</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-iron ring-2 ring-white shadow-sm"></span>
+            <span>鉄分にごり湯系</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-chloride ring-2 ring-white shadow-sm"></span>
+            <span>塩化物泉・高温系</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color:#9A7B4F;"></span>
+            <span>硫酸塩泉系</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Reset Map View Button -->
+      <button
+        id="fitBoundsBtn"
+        type="button"
+        class="absolute top-3 right-3 z-[400] bg-surface/95 hover:bg-white backdrop-blur-sm border border-line rounded-xl px-3 py-1.5 text-xs font-medium text-ink shadow-md flex items-center gap-1.5 transition"
+      >
+        <svg class="w-3.5 h-3.5 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+        </svg>
+        選んだ9湯すべて
+      </button>
+    </main>
+  </div>
+
+  <!-- Detail Modal / Drawer -->
+  <div id="detailModal" class="hidden fixed inset-0 z-[1000] flex items-end md:items-center justify-center p-0 md:p-4 bg-ink/40 backdrop-blur-[2px] modal-backdrop">
+    <div class="modal-panel bg-surface w-full md:max-w-lg max-h-[88vh] rounded-t-2xl md:rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
+      <!-- Modal Top Accent Bar -->
+      <div id="detailAccentBar" class="h-1.5 w-full bg-sulfur shrink-0"></div>
+
+      <!-- Modal Header -->
+      <div class="px-5 pt-4 pb-3 border-b border-line flex items-start justify-between gap-3 shrink-0">
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="detailAreaBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-paper border border-line text-ink"></span>
+            <span id="detailCategoryBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white"></span>
+          </div>
+          <h2 id="detailName" class="font-serif text-lg md:text-xl font-bold text-ink leading-snug"></h2>
+          <p id="detailCity" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <button id="closeDetailBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-paper transition shrink-0" aria-label="閉じる">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="px-5 py-4 overflow-y-auto space-y-4">
+        <!-- Mood Tags -->
+        <div id="detailTags" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Local Rule Alert (if any) -->
+        <div id="detailNoteBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+          </svg>
+          <div>
+            <p class="text-[11px] font-semibold text-amber-900">ローカルルール・利用時の注意点</p>
+            <p id="detailNoteText" class="text-xs text-amber-800 mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Why it's extraordinary -->
+        <div class="bg-paper rounded-xl p-4 border border-line">
+          <h3 class="text-xs font-bold text-ink flex items-center gap-1.5 mb-1.5">
+            <svg class="w-4 h-4 text-sulfur" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            すげーポイント
+          </h3>
+          <p id="detailDesc" class="text-sm text-ink/90 leading-relaxed"></p>
+        </div>
+
+        <!-- Practical Check Grid -->
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl border border-line bg-surface">
+            <span class="block text-[10px] text-muted mb-0.5">泉質・温度目安</span>
+            <strong id="detailSpringSpec" class="font-medium text-ink"></strong>
+          </div>
+          <div class="p-3 rounded-xl border border-line bg-surface">
+            <span class="block text-[10px] text-muted mb-0.5">日帰り入浴</span>
+            <strong id="detailDayUse" class="font-medium text-ink"></strong>
+          </div>
+          <div class="p-3 rounded-xl border border-line bg-surface col-span-2">
+            <span class="block text-[10px] text-muted mb-0.5">湯使いの傾向</span>
+            <strong id="detailFlow" class="font-medium text-ink"></strong>
+          </div>
+        </div>
+
+        <!-- Verification Notes / Source Discrepancies -->
+        <details id="detailDiscrepanciesBox" class="hidden rounded-xl border border-line bg-paper px-3.5 py-2.5">
+          <summary class="text-[11px] font-semibold text-ink cursor-pointer select-none">検証メモ・公式間の食い違い</summary>
+          <ul id="detailDiscrepanciesList" class="mt-2 space-y-1.5 pl-4 list-disc text-[11px] text-muted leading-relaxed"></ul>
+        </details>
+
+        <!-- Confirmation Notice & Official Sources -->
+        <div class="pt-2 border-t border-line space-y-2 text-[11px] text-muted">
+          <div id="detailVerification" class="flex items-center gap-1.5"></div>
+          <div id="detailSources" class="flex flex-wrap gap-x-3 gap-y-1"></div>
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <button id="focusMapBtn" type="button" class="px-2.5 py-1 rounded-lg border border-line bg-paper hover:bg-white text-ink font-medium inline-flex items-center gap-1 transition" title="地図上でこの温泉のピンに移動">
+              地図でフォーカス
+            </button>
+            <a id="detailMapLink" href="#" target="_blank" rel="noopener noreferrer" class="text-ink hover:underline font-medium">
+              Googleマップ ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON Schema Modal for Agent Pipeline -->
+  <div id="schemaModal" class="hidden fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-[2px] modal-backdrop">
+    <div class="modal-panel bg-surface w-full max-w-2xl max-h-[85vh] rounded-2xl shadow-2xl border border-line flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h2 class="font-serif text-base md:text-lg font-bold text-ink">エージェント連携用 JSONスキーマ</h2>
+          <p class="text-xs text-muted mt-0.5">定期巡回・構造化パイプライン（GitHub Pages静的配信用）</p>
+        </div>
+        <button id="closeSchemaBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-paper transition" aria-label="閉じる">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 bg-[#1E2220] text-[#E6E8E6]">
+        <pre id="schemaCode" class="text-xs leading-relaxed font-mono whitespace-pre-wrap break-words"></pre>
+      </div>
+
+      <div class="px-5 py-3 bg-paper border-t border-line flex items-center justify-between gap-3 shrink-0">
+        <span id="copyStatus" class="text-xs text-alkaline font-medium opacity-0 transition-opacity">コピーしました！</span>
+        <div class="flex items-center gap-2">
+          <button id="copySchemaBtn" type="button" class="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink/90 text-white text-xs font-medium inline-flex items-center gap-1.5 transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            JSONスキーマをコピー
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Category Metadata & Filter Definitions
+    // =========================================================================
+    const CATEGORY_COLORS = {
+      '硫黄・冷鉱泉系': '#4A6B6E',
+      '強アルカリ系': '#6B8E78',
+      '鉄分にごり湯系': '#B85D43',
+      '塩化物泉・高温系': '#4E5D78',
+      '硫酸塩泉系': '#9A7B4F'
+    };
+
+    const MOOD_TAGS = [
+      'ぬる湯で長湯',
+      'トロトロ美肌',
+      '硫黄・にごり湯',
+      '源泉掛け流し',
+      '秘湯・静寂',
+      '海沿い・開放感'
+    ];
+
+    const VERIFICATION_META = {
+      verified: {
+        label: '公式出典照合済',
+        badge: 'bg-emerald-50 border-emerald-200/80 text-emerald-800',
+        dot: 'bg-alkaline',
+        statusText: 'text-alkaline'
+      },
+      needs_recheck: {
+        label: '再確認必要',
+        badge: 'bg-amber-50 border-amber-200/80 text-amber-800',
+        dot: 'bg-amber-500',
+        statusText: 'text-amber-700'
+      },
+      unverified: {
+        label: '要事前確認',
+        badge: 'bg-amber-50 border-amber-200/80 text-amber-800',
+        dot: 'bg-amber-500',
+        statusText: 'text-amber-700'
+      }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function asArray(value) {
+      return Array.isArray(value) ? value : [];
+    }
+
+    function deriveCategory(springName, category) {
+      if (CATEGORY_COLORS[category]) return category;
+      const name = String(springName || '');
+      if (name.includes('アルカリ') || /pH\s*1[01]/i.test(name)) return '強アルカリ系';
+      if (name.includes('鉄') || name.includes('にごり')) return '鉄分にごり湯系';
+      if (name.includes('塩化物') || name.includes('高温')) return '塩化物泉・高温系';
+      return '硫黄・冷鉱泉系';
+    }
+
+    function buildSpringSpec(sq, fallback) {
+      if (!sq || typeof sq !== 'object') return String(fallback || '泉質情報 未確認');
+      const parts = [];
+      if (sq.name) parts.push(String(sq.name));
+      if (typeof sq.ph === 'number') parts.push(`pH ${sq.ph}`);
+      if (typeof sq.source_temp_c === 'number') parts.push(`源泉 ${sq.source_temp_c}℃`);
+      const flags = [];
+      if (sq.is_free_flowing === true) flags.push('掛け流し');
+      if (sq.has_chlorination === true) flags.push('消毒あり');
+      if (sq.has_dilution === true) flags.push('加水あり');
+      if (sq.has_heating === true) flags.push('加温あり');
+      if (flags.length) parts.push(flags.join('・'));
+      return parts.length ? parts.join(' / ') : String(fallback || '泉質情報 未確認');
+    }
+
+    function buildDayUse(du, fallback) {
+      if (!du || typeof du !== 'object') return String(fallback || '要事前確認');
+      const parts = [];
+      if (du.available === true) parts.push('日帰り可');
+      else if (du.available === false) parts.push('日帰り不可');
+      else parts.push('日帰り要事前確認');
+      if (du.hours_note && du.hours_note !== '要事前確認') parts.push(String(du.hours_note));
+      if (typeof du.fee_jpy === 'number') parts.push(`¥${du.fee_jpy}`);
+      return parts.join(' / ');
+    }
+
+    function normalizeOnsenRecord(raw, index) {
+      if (!raw || typeof raw !== 'object') {
+        console.warn(`[onsen] レコード ${index} をスキップ: オブジェクトではありません`);
+        return null;
+      }
+      const id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : null;
+      const name = typeof raw.name === 'string' && raw.name.trim() ? raw.name.trim() : null;
+      const city = typeof raw.city === 'string' && raw.city.trim() ? raw.city.trim() : null;
+      const coords = raw.coordinates && typeof raw.coordinates === 'object' ? raw.coordinates : raw;
+      const lat = Number(coords.lat);
+      const lng = Number(coords.lng);
+      if (!id || !name || !city || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+        console.warn(`[onsen] レコード ${index} をスキップ: 必須項目(id/name/city/coordinates)が不正`, raw);
+        return null;
+      }
+      const sq = raw.spring_quality && typeof raw.spring_quality === 'object' ? raw.spring_quality : null;
+      const du = raw.day_use && typeof raw.day_use === 'object' ? raw.day_use : null;
+      const ver = raw.verification && typeof raw.verification === 'object' ? raw.verification : {};
+      const status = VERIFICATION_META[ver.status] ? ver.status : 'unverified';
+      const tags = asArray(raw.mood_tags ?? raw.tags).filter(t => typeof t === 'string' && t.trim());
+      const localRules = asArray(raw.local_rules).filter(r => typeof r === 'string' && r.trim());
+      const sources = asArray(ver.source_urls).filter(u => typeof u === 'string' && /^https?:\/\//i.test(u));
+      return {
+        id,
+        name,
+        city,
+        area: ['西部', '中部', '伊豆'].includes(raw.area) ? raw.area : '中部',
+        lat,
+        lng,
+        category: deriveCategory(sq ? sq.name : raw.springSpec, raw.category),
+        tags,
+        springSpec: buildSpringSpec(sq, raw.springSpec),
+        dayUse: buildDayUse(du, raw.dayUse),
+        flow: String(raw.flow || '湯使いの情報は未確認'),
+        note: raw.note ? String(raw.note) : localRules.join(' / '),
+        localRules,
+        desc: String(raw.desc || raw.highlight_summary || ''),
+        verification: {
+          status,
+          last_checked_at: typeof ver.last_checked_at === 'string' ? ver.last_checked_at : null,
+          source_urls: sources,
+          evidence_quotes: asArray(ver.evidence_quotes).filter(q => typeof q === 'string'),
+          discrepancies: asArray(ver.discrepancies).filter(d => typeof d === 'string')
+        }
+      };
+    }
+
+    // 正本データ（選んだ9湯）。データはここだけに置く
+    const EMBEDDED_ONSEN_DATA = [
+      {
+        "id": "kurami-onsen",
+        "name": "倉真温泉 落合荘・翠月",
+        "official_name": "倉真温泉 落合荘・翠月（公式表記：倉真温泉 隠れ宿 落合荘／旅館 翠月、掛川市公式表記：倉真温泉 落合荘／倉真温泉 翆月）",
+        "city": "掛川市",
+        "area": "西部",
+        "coordinates": {
+          "lat": 34.832016,
+          "lng": 138.049149
+        },
+        "category": "硫黄・冷鉱泉系",
+        "mood_tags": [
+          "トロトロ美肌",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": "単純硫黄冷鉱泉（アルカリ性・低張性・冷鉱泉）",
+          "ph": null,
+          "source_temp_c": 17.7,
+          "is_free_flowing": false,
+          "has_chlorination": null,
+          "has_dilution": false,
+          "has_heating": true
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "公式に日帰り時間の明記なし（要電話確認）",
+          "fee_jpy": 1100
+        },
+        "local_rules": [],
+        "flow": "循環型・源泉100％・加温（両宿公式）",
+        "desc": "掛川市が泉質「単純硫黄泉」と記載する倉真温泉の宿。落合荘公式は源泉名「倉真温泉2号」・源泉温度17.7℃・源泉100％・循環型・加温、日帰り入浴1,100円を明示。",
+        "highlight_summary": "掛川市が泉質「単純硫黄泉」と記載する倉真温泉の姉妹宿。落合荘公式は源泉名「倉真温泉2号」・源泉温度17.7℃・源泉100％・循環型・加温、日帰り入浴大人1名1,100円を明示。翠月公式は同源泉名で17.3℃・循環型。pHと塩素消毒の有無は両公式サイトに記載なし。座標は落合荘（静岡県掛川市倉真5795）の国土地理院住所検索値で、現行ピンから約3.35km北東。",
+        "verification": {
+          "status": "needs_recheck",
+          "last_checked_at": "2026-12-29T19:44:40+09:00",
+          "source_urls": [
+            "https://ochiaiso.com/spa.html",
+            "https://ochiaiso.com/charge.html",
+            "https://suigetu.net/spa.html",
+            "https://suigetu.net/charge.html",
+            "https://suigetu.net/",
+            "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/9258.html",
+            "https://www.city.kakegawa.shizuoka.jp/kanko/spot-list/ochiaiso.html",
+            "https://www.city.kakegawa.shizuoka.jp/kanko/spot-list/sugetu.html",
+            "https://onsen.surugabank.co.jp/shizuokaken-seibu/10514.html",
+            "https://onsen.surugabank.co.jp/shizuokaken-seibu/10534.html",
+            "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%8E%9B%E5%B7%9D%E5%B8%82%E5%80%89%E7%9C%9F5795"
+          ],
+          "evidence_quotes": [
+            "【https://ochiaiso.com/spa.html】「源泉名 倉真温泉2号」「源泉温度 17.7℃」「成分質 源泉100％、無色無臭、循環型（一定温度を保つため加温していますが、湯はなめらかです）」「泉質 アルカリ性・低張性・冷鉱泉」「※入浴時間：15:00～22:00／6:00～9:00」",
+            "【https://ochiaiso.com/charge.html】「日帰り入浴 大人1名1,100円」",
+            "【https://ochiaiso.com/spa.html】「倉真温泉　隠れ宿　落合荘 〒436-0341　静岡県掛川市倉真5795」",
+            "【https://suigetu.net/spa.html】「源泉名 倉真温泉2号」「源泉温度 17.3℃」「成分質 源泉100％　　無色無臭　　循環型（一定温度を保つため）」「泉質 単純硫黄冷鉱泉（アルカリ性・低張性・冷鉱泉）」",
+            "【https://suigetu.net/spa.html】「旅館　翠月 〒436-0341 静岡県掛川市倉真5325」",
+            "【https://suigetu.net/charge.html】「※上記料金に、別途入湯税がかかります（宿泊：100円／日帰り：無料）」",
+            "【https://suigetu.net/】「倉真温泉の開湯は、400年以上も昔。その豊かな効能から今も愛され続ける名湯で、源泉掛け流しでご堪能ください。」",
+            "【https://www.city.kakegawa.shizuoka.jp/gyosei/docs/9258.html】「2026年1月1日更新」「泉質 単純硫黄泉」「温泉施設 真砂館（電話 0537-28-0111） 落合荘（電話 0537-28-0331） 翠月（電話 0537-29-1021） 温泉・宿泊等のお問い合わせは各施設までお願いいたします。」",
+            "【https://www.city.kakegawa.shizuoka.jp/kanko/spot-list/sugetu.html】「自慢の倉真温泉は24時間利用可能♪」「所在住所 静岡県掛川市倉真５３２５」",
+            "【https://onsen.surugabank.co.jp/shizuokaken-seibu/10514.html（第三者取材・2017年12月）】「源泉は17.3℃の冷鉱泉。入浴に適した温度にするために加温していますが、ぬるめのお湯を楽しめました。pH9.6という高いアルカリ性のお湯はヌルつきがあり、肌にまとわりつくような「美肌の湯」。」「利用時間　10:00〜17:00頃まで」「料金　1人1,000円」「pH値 9.6」",
+            "【https://onsen.surugabank.co.jp/shizuokaken-seibu/10534.html（第三者取材・2017年12月）】「お風呂は男女別の内風呂があり、源泉は姉妹館の 落合荘 のものを利用しています。」「利用時間11:00〜15:00」「料金　1,000円」「pH値 9.6」"
+          ],
+          "discrepancies": [
+            "源泉温度の食い違い：落合荘公式17.7℃、翠月公式17.3℃（両者とも源泉名「倉真温泉2号」）。スルガ銀行取材では両宿とも17.3℃。単一数値17.7℃は落合荘公式値であり翠月には当てはまらない。",
+            "かけ流し／循環の食い違い：両宿のspa.htmlは「循環型」と明記する一方、翠月トップページは「源泉掛け流しでご堪能ください」と記載。is_free_flowingは泉質・成分欄の「循環型」を採用し、トップページ表記を食い違いとして記録。",
+            "日帰り料金の食い違い：落合荘公式1,100円（現在）に対し、2017年12月取材は1,000円。翠月公式には日帰り料金・時間の記載がなく、2017年12月取材では11:00〜15:00・1,000円。",
+            "pH：両公式サイトに記載なし。第三者取材（スルガ銀行・2017年）はpH9.6、別源泉（真砂館「倉真3号」）の分析書転記はpH9.5、温泉地全体の代表値としてpH9.8とする資料もあり、公式値は未確認（null）。",
+            "消毒（塩素殺菌）の有無：公式サイトに記載なし（null）。加水は両公式「源泉100％」よりなし。加温は落合荘公式「加温しています」よりあり。",
+            "所在地座標の乖離：現行ピン(34.8194, 138.0158)は落合荘の住所Location(34.832016, 138.049149)から約3.35km、翠月(34.834892, 138.043304)から約3.04km南西に乖離。落合荘と翠月の間は約0.62km。",
+            "公式名表記：翠月の公式サイトは「翠月」、掛川市公式は「翆月（すいげつ）」と文字が異なる。"
+          ]
+        }
+      },
+      {
+        "id": "tenryu-area",
+        "name": "船明〜春野・水窪方面の鉱泉宿（天竜の山間鉱泉エリア）",
+        "official_name": "船明〜春野・水窪方面の鉱泉宿（天竜の山間鉱泉エリア）※特定施設名ではなく地域記述",
+        "city": "浜松市天竜区",
+        "area": "西部",
+        "coordinates": {
+          "lat": 34.96,
+          "lng": 137.87
+        },
+        "category": "硫黄・冷鉱泉系",
+        "mood_tags": [
+          "トロトロ美肌",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": null,
+          "ph": null,
+          "source_temp_c": null,
+          "is_free_flowing": null,
+          "has_chlorination": null,
+          "has_dilution": null,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": null,
+          "hours_note": "未確認（地域記述のため単一施設の情報は成立しない）",
+          "fee_jpy": null
+        },
+        "local_rules": [],
+        "flow": "",
+        "desc": "特定施設名ではなく地域記述で、単一の実在施設として公式確定できません。浜松市公式「温泉利用許可一覧」の天竜区掲載は山王峡温泉しらかば荘1件のみ。地図ピンは便宜的な中心です。",
+        "highlight_summary": "特定施設名ではなく船明〜春野・水窪方面の地域記述であり、単一の実在施設として公式確定できない。浜松市公式「温泉利用許可一覧」（2026-11-11更新）で天竜区の温泉利用許可施設は「山王峡温泉　しらかば荘」（水窪町地頭方2299番地の9、座標35.192257/137.926312）1件のみで、他は市営福祉入浴施設（やすらぎの湯・すみれの湯）であり鉱泉宿ではない。しらかば荘は第三者サイトに閉館情報と許可存続情報が混在し営業状況未確認。現行ピン(34.9600,137.8700)はしらかば荘から約26.33km乖離しており、地域表現のまま確定不能と判定。",
+        "verification": {
+          "status": "unverified",
+          "last_checked_at": "2026-12-29T19:44:40+09:00",
+          "source_urls": [
+            "https://static.hamamatsu.odpf.net/opendata/v01/onsenriyoukyoka/onsenriyoukyoka.csv",
+            "https://www.city.hamamatsu.shizuoka.jp/seiei/seikatsueisei/onnsennriyou.html",
+            "https://www.city.hamamatsu.shizuoka.jp/tn-kenko/culture_art/haruno_fukusi_senta/yasuraginoyu.html",
+            "https://www.city.hamamatsu.shizuoka.jp/tn-syafuku/culture_art/haruno_fukusi_senta/sumirenoyu.html",
+            "https://www.haruno-sumire.jp/",
+            "https://onsen.nifty.com/hamamatsu-onsen/onsen008566/",
+            "https://onsen2ikou.com/shizuoka-sanoukyo/",
+            "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E6%B5%9C%E6%9D%BE%E5%B8%82%E5%A4%A9%E7%AB%9C%E5%8C%BA%E6%B0%B4%E7%AA%AA%E7%94%BA%E5%9C%B0%E9%A0%AD%E6%96%B92299%E7%95%AA%E5%9C%B0%E3%81%AE9"
+          ],
+          "evidence_quotes": [
+            "【https://static.hamamatsu.odpf.net/opendata/v01/onsenriyoukyoka/onsenriyoukyoka.csv】「業態,施設_名称,施設_所在地,施設_方書,施設_電話番号,申請者_氏名,申請者_所在地,申請者_方書,許可年月日,許可番号,施設_所在地_緯度,施設_所在地_経度,申請者_所在地_緯度,申請者_所在地_経度,NO,区」",
+            "【https://static.hamamatsu.odpf.net/opendata/v01/onsenriyoukyoka/onsenriyoukyoka.csv】「温泉利用許可,山王峡温泉　しらかば荘,静岡県浜松市天竜区水窪町地頭方2299番地の9,,(053)987-0938,,,,,1990-11-30,天保総第19-1号,35.192257,137.926312,,,2,天竜区」",
+            "【https://www.city.hamamatsu.shizuoka.jp/tn-kenko/culture_art/haruno_fukusi_senta/yasuraginoyu.html（更新日：2026年12月21日）】「龍山入浴施設やすらぎの湯」「所在地 浜松市天竜区龍山町戸倉711-2 龍山保健センター内」「利用料 大人1回　市内200円　市外830円」",
+            "【https://www.city.hamamatsu.shizuoka.jp/tn-syafuku/culture_art/haruno_fukusi_senta/sumirenoyu.html】「春野福祉センター すみれの湯」「利用時間 午前11時から午後5時まで」「浜松市春野福祉センター 〒437-0604 浜松市天竜区春野町宮川1330 電話番号：053-989-1129・ファクス番号：053-989-1269」",
+            "【https://onsen.nifty.com/hamamatsu-onsen/onsen008566/（第三者）】「山王峡温泉 しらかば荘（閉館しました）」",
+            "【https://onsen2ikou.com/shizuoka-sanoukyo/（第三者・2025年7月追記／2005年5月4日入湯時）】「2025年7月追記 いくつかのウエブサイトによると閉館したとの情報があります」「浜松市の公式サイト によると2025年4月21日現在も温泉の利用許可があります 電話番号も登録されています」「泉質 含硫黄-ナトリウム-炭酸水素塩冷鉱泉（低張性弱アルカリ性冷鉱泉）」「泉温 17.1 ℃」「pH 8.0」「自然湧出の鉱泉は無色透明無味無臭で、加水・循環・塩素殺菌していると書かれていました」"
+          ],
+          "discrepancies": [
+            "地域記述のため単一の正式施設名・泉質・日帰り情報が存在しない。現行データの「冷鉱泉系」は施設固有の公式泉質ではない（nullとした）。",
+            "現行ピン(34.9600, 137.8700)は地域の便宜的な中心付近だが、浜松市公式の温泉利用許可一覧に載る天竜区唯一の鉱泉宿「山王峡温泉　しらかば荘」の公式座標(35.192257, 137.926312)から約26.33km離れており、実施設と大きく乖離。春野のすみれの湯から約3.88km、龍山のやすらぎの湯から約2.94km乖離。",
+            "しらかば荘の営業状況：浜松市オープンデータ（2026-11-11更新）には温泉利用許可が存続するが、許可は営業を保証しない。ニフティ温泉は「閉館しました」、シン・温泉に行こう（2025年7月追記）は閉館情報と許可存続の両方を記載しており、実営業は未確認。",
+            "しらかば荘の座標：浜松市公式CSV(35.192257, 137.926312)と国土地理院住所検索で地頭方町名中心を得た値(35.197067, 137.977448)は約4.68km異なる。CSV座標は「浜松市道水窪白倉川線」上で郵便番号431-4102（しらかば荘と一致）のため公的CSV値を採用。",
+            "春野福祉センターすみれの湯・龍山入浴施設やすらぎの湯は浜松市の公衆浴場・福祉入浴施設であり、「鉱泉宿（宿泊を伴う温泉宿）」ではない。またすみれの湯公式サイトはジェットバス・サウナ完備とし、天然鉱泉であることの公式記載はない。",
+            "布滝温泉は浜松市「温泉利用許可一覧」（40件）に掲載がなく、公式確認不可。"
+          ]
+        }
+      },
+      {
+        "id": "hirayama-ryusenso",
+        "name": "平山温泉 龍泉荘「御殿乳母の湯」",
+        "official_name": "平山温泉 龍泉荘「御殿乳母の湯」（公式SNS表記：龍泉荘 御殿乳母の湯／Facebook「平山温泉」自己紹介「御殿乳母の湯 龍泉荘」、静岡県公衆浴場業許可：龍泉荘）",
+        "city": "静岡市葵区",
+        "area": "中部",
+        "coordinates": {
+          "lat": 35.053841,
+          "lng": 138.425629
+        },
+        "category": "硫黄・冷鉱泉系",
+        "mood_tags": [
+          "ぬる湯で長湯",
+          "硫黄・にごり湯",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": "単純硫黄冷鉱泉（施設掲示分析書の転記）",
+          "ph": null,
+          "source_temp_c": null,
+          "is_free_flowing": true,
+          "has_chlorination": null,
+          "has_dilution": null,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "営業時間・料金は公式SNSに記載なし（要事前確認）",
+          "fee_jpy": null
+        },
+        "local_rules": [
+          "シャワーなし",
+          "石鹸・シャンプー類の利用はできません"
+        ],
+        "flow": "源泉かけ流し（公式Instagram）／シャワーなし",
+        "desc": "静岡市葵区平山136-2の日帰り入浴施設。公式Instagramが「#源泉かけ流し」、シャワーなし、石鹸・シャンプー類の利用不可を明記。営業は2026年12月時点で継続確認。",
+        "highlight_summary": "静岡市葵区平山136-2の日帰り入浴施設。公式Instagramが「#源泉かけ流し」およびシャワーなし・石鹸・シャンプー類利用不可を明記。静岡県の公衆浴場業許可全施設（R8.3.31現在）に「龍泉荘」が掲載され、公式Facebookは2026年12月20日時点で投稿継続。泉質名は施設掲示分析書の転記・取材に基づき「単純硫黄冷鉱泉」とするが、pH・源泉温度・加温／加水／消毒は公式一次情報になく未確認。現行ピンから約2.10km北西。",
+        "verification": {
+          "status": "needs_recheck",
+          "last_checked_at": "2026-12-29T19:44:40+09:00",
+          "source_urls": [
+            "https://www.instagram.com/hirayamaonsen/",
+            "https://www.facebook.com/hirayamaonsen/",
+            "https://opendata.pref.shizuoka.jp/dataset/12257/resource/105879/%E5%85%AC%E8%A1%86%E6%B5%B4%E5%A0%B4%E6%A5%AD%E8%A8%B1%E5%8F%AF%E5%85%A8%E6%96%BD%E8%A8%AD%EF%BC%88R8.3.31%E7%8F%BE%E5%9C%A8%EF%BC%89.csv",
+            "https://onsen.surugabank.co.jp/shizuokaken-chubu/12747.html",
+            "https://onsen2ikou.com/shizuoka-hirayama/",
+            "https://onsen.nifty.com/shizuoka-onsen/onsen002681/",
+            "https://msearch.gsi.go.jp/address-search/AddressSearch?q=%E9%9D%99%E5%B2%A1%E7%9C%8C%E9%9D%99%E5%B2%A1%E5%B8%82%E8%91%B5%E5%8C%BA%E5%B9%B3%E5%B1%B11136-2",
+            "https://mapfan.com/spots/SCC33,J,DC0",
+            "https://toukei.pref.shizuoka.jp/toukeikikakuhan/page/nenkan/documents/r01_26_02.pdf"
+          ],
+          "evidence_quotes": [
+            "【https://www.instagram.com/hirayamaonsen/ 公式プロフィール】「#源泉かけ流し#ペーパークイリング教室\n竜爪山の麓にある\nひなびた雰囲気の入浴施設です。\n昭和な建物でどこか懐かしい雰囲気の中、\nのんびりまったりとお過ごしください(^^)\n※シャワーはなく、シンプルに湯に浸かる場所です\n※石鹸・シャンプー類の利用はできません\nご理解頂いた上でご来館をお願いします。」",
+            "【https://www.facebook.com/hirayamaonsen/ 公式ページ】「御殿乳母の湯 龍泉荘」「静岡市 (Japan・静岡県)葵区平山136-2」「054-266-2461」「【令和９年１月の定休日のご案内です 】」（2026年12月20日投稿）",
+            "【https://opendata.pref.shizuoka.jp/dataset/12257/resource/105879/公衆浴場業許可全施設（R8.3.31現在）.csv】「H22.11. 2,静岡県静岡市葵区平山１３６番地の２　,054-266-2461,龍泉荘,,細澤　隆一,,私営　ヘルスセンター」",
+            "【https://onsen.surugabank.co.jp/shizuokaken-chubu/12747.html（第三者取材・2018年11月／2024年8月追記）】「浴室の壁に貼られた温泉案内によれば、泉質は単純硫黄泉です｡ｐＨ値が書かれていなかったので愛用のｐＨメーターで計測してみたところ、数値は「7.09」。中性のお湯であることがわかりました。」「また、冷鉱泉のため加温していますが、源泉かけ流しであり自家源泉が浴室から川沿いに十数メートル歩いたところにあることも好きな理由の1つです。」「台風で源泉が埋まってしまったため掘り直したとのことで、新しい源泉のpH値を測ったところ8.04の弱アルカリ性でした。」「営業時間は平日10:00〜18:30、土日祝日は9:00〜18:30で、定休日は毎週火曜日と水曜日（祝日の場合は営業）です。料金は大人1人1時間500円。広間でゆっくり過ごせる4時間料金は1人1,000円です。」",
+            "【https://onsen2ikou.com/shizuoka-hirayama/（第三者・2007年1月27日入湯時／2026年10月営業情報更新）】「鉱泉なので加温されていますが、非加水非循環濾過でした」「石鹸やシャンプーは使用禁止で、浴室にはカランもありませんでした」「泉質 単純硫黄泉」「泉温 18.0 ℃、14.5 ℃」「pH –」「湧出量 11.3 L/min、11.0 L/min」「営業時間 平日：10:00～18:30　　　土日祝：9:00～18:30」「定休日 火曜日、水曜日」「入浴料 500 円（1時間）」",
+            "【https://onsen.nifty.com/shizuoka-onsen/onsen002681/（第三者）】「住所 静岡県静岡市葵区平山136-2」「石鹸シャンプー使用禁止」",
+            "【https://toukei.pref.shizuoka.jp/toukeikikakuhan/page/nenkan/documents/r01_26_02.pdf（静岡県統計年鑑・平成31年2月1日現在・温泉地概況調）】「平 山 ・ 北 沼 上」「平均 温度 16.00」"
+          ],
+          "discrepancies": [
+            "pH：公式の温泉分析書・壁掲示にpH記載なし（スルガ銀行取材）。同取材の実測は旧源泉7.09（2018年）、2022年台風後の掘り直し新源泉8.04（2024年）。第三者サイトはpH8／8.0とするが、源泉更新により値が変わっており公式値は未確認（null）。現行データの「中性」は旧源泉の実測に相当する。",
+            "源泉温度：公式SNS・静岡県公衆浴場許可データに記載なし。第三者で17℃（ニフティレポート等）・16℃（japan-onsen）・18.0℃／14.5℃（2007年分析書転記）。静岡県統計の「平山・北沼上」温泉地平均は16.00℃（地域単位）。いずれも施設公式の確定値ではないためnull。",
+            "泉質名：公式SNSに明記なし。「単純硫黄泉」は施設壁掲示の取材転記および温泉分析書転記に基づく。現行データの「単純硫黄冷鉱泉」はこの一群に沿うが、公式SNSレベルでは未確定。",
+            "加温・加水・消毒：公式SNSに記載なし。第三者取材では「冷鉱泉のため加温」「非加水非循環濾過」「加水・循環・塩素殺菌なし」とするが、いずれも公式一次情報ではないためnull。",
+            "現行データの浴槽温度「40℃→39℃→38℃」は公式SNSに記載がなく、スルガ銀行取材では「熱め、適温、ぬるめ」の3区画とのみ記述（具体的温度値の公式確認不可）。",
+            "所在地座標の乖離：現行ピン(35.0355, 138.4310)は、静岡県公衆浴場業許可・公式Facebookが示す住所「静岡市葵区平山136-2」の国土地理院住所検索値(35.053841, 138.425629)／MapFan(35.0536182, 138.4254628)から約2.10km南に乖離。",
+            "営業時間・定休日・料金：公式SNSにテキスト記載がなく、スルガ銀行・シン・温泉に行こう・ニフティが一致する値を補助情報として提示。Yuumiesの営業時間（平日9:00-17:00等）・オンセンモビ（9:00～16:30、毎月29・30日休）はこれと食い違う。"
+          ]
+        }
+      },
+      {
+        "id": "umegashima-yumotoya",
+        "name": "梅ヶ島温泉 湯元屋",
+        "official_name": "梅ヶ島温泉 湯元屋（日帰り温泉「虹乃湯」／静岡おでんと日帰り温泉 梅ヶ島温泉 湯元屋）",
+        "city": "静岡市葵区",
+        "area": "中部",
+        "coordinates": {
+          "lat": 35.30591508,
+          "lng": 138.3379965
+        },
+        "category": "硫黄・冷鉱泉系",
+        "mood_tags": [
+          "硫黄・にごり湯",
+          "源泉掛け流し",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": "アルカリ性単純硫黄泉",
+          "ph": null,
+          "source_temp_c": 38.5,
+          "is_free_flowing": true,
+          "has_chlorination": null,
+          "has_dilution": null,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "11:00〜18:00（公式内で営業時間の表記ゆれあり）",
+          "fee_jpy": 1000
+        },
+        "local_rules": [],
+        "flow": "循環させない源泉掛け流し（公式）",
+        "desc": "公式サイトで泉質「アルカリ性単純硫黄泉」、源泉温度38〜39℃、循環させない源泉掛け流し、日帰り入浴11:00〜18:00・1,000円（税込）を確認。",
+        "highlight_summary": "公式サイトで泉質「アルカリ性単純硫黄泉」、源泉温度「38～39℃」（中央値38.5℃を記録）、循環させない源泉掛け流し、日帰り入浴11:00～18:00・1,000円(税込)、住所「静岡県静岡市葵区梅ヶ島5258-13」を確認。pH・加水・加温・消毒の公式記載はなく、掲示分析書を転載する第三者サイトではpH9.4／9.76、内湯加温あり・露天循環濾過あり等と食い違うため未確認。座標は静岡市観光ナビの埋め込みGoogleマップ値を採用（既存35.3025,138.3485と乖離）。",
+        "verification": {
+          "status": "needs_recheck",
+          "last_checked_at": "2026-12-29T19:38:28+09:00",
+          "source_urls": [
+            "https://umegashima-yumotoya.com/onsen.php",
+            "https://umegashima-yumotoya.com/",
+            "https://umegashima-yumotoya.com/access.php",
+            "https://www.visit-shizuoka.com/spot/detail_73.html",
+            "https://www.env.go.jp/nature/onsen/area/ume.pdf"
+          ],
+          "evidence_quotes": [
+            "循環させない本物の源泉掛け流しのお湯にこだわっております。 (https://umegashima-yumotoya.com/onsen.php)",
+            "泉質はアルカリ性単純硫黄泉で、肌への刺激も少なく、 (https://umegashima-yumotoya.com/onsen.php)",
+            "38～39℃ (https://umegashima-yumotoya.com/onsen.php)",
+            "11:00～18:00 (https://umegashima-yumotoya.com/onsen.php)",
+            "1,000円(税込) (https://umegashima-yumotoya.com/onsen.php)",
+            "※タオル類の貸出・販売ございます。 (https://umegashima-yumotoya.com/onsen.php)",
+            "営業時間：9:00～18:00 / 木曜日定休 (https://umegashima-yumotoya.com/onsen.php)",
+            "営業時間：9:00～17:00 (https://umegashima-yumotoya.com/access.php)",
+            "不定休 (https://umegashima-yumotoya.com/access.php)",
+            "源泉掛け流しの日帰り温泉も、予約なしでご利用いただけます。 (https://www.visit-shizuoka.com/spot/detail_73.html)",
+            "〒421-2301　静岡県静岡市葵区梅ヶ島5258-13 (https://www.visit-shizuoka.com/spot/detail_73.html)",
+            "泉質は単純硫黄温泉であり、12 の源泉を集約し、 (https://www.env.go.jp/nature/onsen/area/ume.pdf)"
+          ],
+          "discrepancies": [
+            "公式サイト内で営業時間・定休日が不一致：onsen.php/フッター「営業時間：9:00～18:00 / 木曜日定休」、トップ・access.php「営業時間：9:00～17:00／不定休」。",
+            "pH・加水・加温・消毒は公式サイトに記載なし。第三者サイトの掲示分析書転載ではpH9.4（現地）/9.76（試験室）、泉温38.6℃、2019年8月19日分析、また内湯「加温あり・加水/循環なし」、露天「加温・循環濾過あり」との記述があり、公式「循環させない本物の源泉掛け流し」と食い違う。",
+            "入浴料・利用時間も旧ブログ・第三者サイトで700円／10:00～16:00等の旧値が散見される（公式 onsen.php は1,000円／11:00～18:00）。",
+            "既存データ座標35.3025,138.3485は、静岡市観光ナビ座標35.30591508,138.3379965（およびOSM同名POI 35.3059906,138.3379061）と約1km乖離。",
+            "既存データ「源泉洞窟自噴・加水なし」のうち「加水なし」は公式一次情報で未確認。環境省計画書では梅ケ島温泉12源泉のうち梅ケ島1号「金の湯」が掘削自噴38.2℃(H27.11計測)、他は自然湧出とされる。"
+          ]
+        }
+      },
+      {
+        "id": "konya-onsen",
+        "name": "コンヤ温泉（梅ヶ島コンヤ温泉郷）",
+        "official_name": "梅ヶ島コンヤ温泉（梅ヶ島コンヤ温泉郷／漢字表記「金谷」、読み「こんや」）",
+        "city": "静岡市葵区",
+        "area": "中部",
+        "coordinates": {
+          "lat": 35.2680454,
+          "lng": 138.3253559
+        },
+        "category": "強アルカリ系",
+        "mood_tags": [
+          "トロトロ美肌",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": "アルカリ性単純硫黄泉（強アルカリ性・低張性）",
+          "ph": 10.2,
+          "source_temp_c": 31.7,
+          "is_free_flowing": null,
+          "has_chlorination": null,
+          "has_dilution": null,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "大野木荘「おためし湯」1時間・電話予約のみ",
+          "fee_jpy": 1650
+        },
+        "local_rules": [
+          "大野木荘「おためし湯」は電話予約のみ・1時間制"
+        ],
+        "flow": "",
+        "desc": "梅ヶ島コンヤ温泉郷は静岡市葵区梅ヶ島の温泉地。公式観光組合で泉質「アルカリ性単純硫黄泉」、pH10.2、源泉温度31.7℃を確認。日帰りは大野木荘「おためし湯」1時間・電話予約のみ。",
+        "highlight_summary": "「コンヤ温泉」は単一施設ではなく静岡市葵区梅ヶ島の温泉地（梅ヶ島コンヤ温泉郷）で実在。漢字「金谷」の読みは「こんや」で、梅ヶ島温泉（湯元屋等）とは別の温泉地。源泉は「コンヤ（大ノ木）梅ヶ島コンヤ2号（第温150701号）」を大野木荘・こんや銘酒館・民宿志村の3施設（環境省計画書）およびUMEGASHIMA DRIVE-IN & SAUNA VILLAが利用。公式観光組合で泉質「アルカリ性単純硫黄泉」、pH10.2、源泉温度31.7℃を確認。日帰りは大野木荘「おためし湯」1,650円/1時間（電話予約のみ）。座標は日帰り受付施設・大野木荘の公式Googleマップ埋め込み値（既存35.2580,138.3450と約2km乖離）。",
+        "verification": {
+          "status": "needs_recheck",
+          "last_checked_at": "2026-12-29T19:38:28+09:00",
+          "source_urls": [
+            "https://konyaonsen.com/",
+            "https://konyaonsen.com/%e6%a2%85%e3%83%b6%e5%b3%b6%e3%82%b3%e3%83%b3%e3%83%a4%e6%b8%a9%e6%b3%89%e3%81%a8%e3%81%af/",
+            "https://www.city.shizuoka.lg.jp/okushizuoka/spot/s000062.html",
+            "https://www.visit-shizuoka.com/spot/detail_294.html",
+            "https://o-nogi.jp/onsen/",
+            "https://umegashima-drivein.jp/guide/",
+            "https://www.env.go.jp/nature/onsen/area/ume.pdf"
+          ],
+          "evidence_quotes": [
+            "コンヤ温泉は日本有数の強アルカリ単純硫黄泉です。PH10.2のアルカリ温泉はまるで化粧水に浸かっているかのようなヌルヌルした肌さわりです。 (https://konyaonsen.com/)",
+            "with a PH of 10.3, the alkaline hot spring has a slippery feel, like being soaked in lotion. (https://konyaonsen.com/)",
+            "■泉質:源泉名 = コンヤ（大ノ木）梅ヶ島コンヤ2号（第温150701号） (https://konyaonsen.com/%e6%a2%85%e3%83%b6%e5%b3%b6%e3%82%b3%e3%83%b3%e3%83%a4%e6%b8%a9%e6%b3%89%e3%81%a8%e3%81%af/)",
+            "源泉温度31.7℃ 水素イオン濃度１０．２（2026年10月計測値） (https://konyaonsen.com/%e6%a2%85%e3%83%b6%e5%b3%b6%e3%82%b3%e3%83%b3%e3%83%a4%e6%b8%a9%e6%b3%89%e3%81%a8%e3%81%af/)",
+            "泉質別適応症　アトピー性皮膚炎・尋常性乾癬・慢性湿疹・表皮化膿症(温泉分析書　第温150701号より) (https://konyaonsen.com/%e6%a2%85%e3%83%b6%e5%b3%b6%e3%82%b3%e3%83%b3%e3%83%a4%e6%b8%a9%e6%b3%89%e3%81%a8%e3%81%af/)",
+            "梅ヶ島コンヤ温泉は、温泉宿３軒・テニスコート・梅園・さくら園・CAFE・食堂などで構成されています。 (https://konyaonsen.com/)",
+            "静岡県下有数のアルカリ性単純硫黄温泉で、宿泊はもちろん、日帰り入浴もできる旅館や民宿もあります。 (https://www.city.shizuoka.lg.jp/okushizuoka/spot/s000062.html)",
+            "静岡市葵区梅ケ島 (https://www.city.shizuoka.lg.jp/okushizuoka/spot/s000062.html)",
+            "コンヤ温泉の宿泊施設は3件あり、強アルカリ単純硫黄泉の源泉は浸かると「ヌルヌル」した感触で人気の温泉です。 (https://www.visit-shizuoka.com/spot/detail_294.html)",
+            "おためし湯（立ち寄り） (https://o-nogi.jp/onsen/)",
+            "御一人様　税込 1,650円（1時間1か所） (https://o-nogi.jp/onsen/)",
+            "大野木梅ケ島コンヤ2号 (https://o-nogi.jp/onsen/)",
+            "31.4℃ (https://o-nogi.jp/onsen/)",
+            "はい、お部屋のお湯は梅ケ島のコンヤ温泉です。国内有数のPH10.3の強アルカリ性単純硫黄温泉です。 (https://umegashima-drivein.jp/guide/)",
+            "④梅ケ島コンヤ温泉 (https://www.env.go.jp/nature/onsen/area/ume.pdf)",
+            "泉質は単純硫黄泉であり、旅館等に利用されている。 (https://www.env.go.jp/nature/onsen/area/ume.pdf)"
+          ],
+          "discrepancies": [
+            "公式観光組合トップページ内でpHが日英で不一致：日本語「PH10.2」、英語「PH10.3」。コンヤ温泉とはページは「10.2（2026年10月計測値）」、大野木荘も10.2、UMEGASHIMA DRIVE-IN & SAUNA VILLAは10.3。",
+            "源泉温度が公式間で不一致：観光組合31.7℃／湧出量174.5 L/min（Wikipedia引用）、大野木荘31.4℃、環境省「梅ケ島温泉郷 国民保養温泉地計画書」30.8℃／165.0 L/min（H27.11計測・動力揚湯）。",
+            "掛け流しか循環か、加水・加温・消毒の有無は一次情報に明示なし（null）。環境省計画書には「コンヤ温泉 1 引湯管、貯湯槽 3施設」とあり、浴槽水消毒は循環式浴槽の一般的規制が記載されるのみで各施設の実態は未確認。",
+            "温泉分析書「第温150701号」は公式が適応症の出典として引用するが、全文PDFは公開されていない。",
+            "既存データ座標35.2580,138.3450は、大野木荘公式Googleマップ埋め込み座標35.2680454,138.3253559（OSM同名宿35.2679213,138.3280494）およびWikipedia温泉地座標35.2654937,138.3211062と約1.8〜2.2km乖離。",
+            "「金谷温泉」という独立施設は一次情報で確認できず、コンヤ（金谷、こんや）の漢字表記とみられる（例：梅ヶ島温泉「金谷温泉」とする既存データの関連付けは要訂正）。"
+          ]
+        }
+      },
+      {
+        "id": "osawa-yamanoie",
+        "name": "大澤温泉 野天風呂「山の家」",
+        "official_name": "大澤温泉 野天風呂 山の家（運営：西伊豆観光株式会社）",
+        "city": "賀茂郡松崎町",
+        "area": "伊豆",
+        "coordinates": {
+          "lat": 34.758217,
+          "lng": 138.836078
+        },
+        "category": "硫酸塩泉系",
+        "mood_tags": [
+          "源泉掛け流し",
+          "海沿い・開放感",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": "カルシウム・ナトリウム－硫酸塩泉（低張性・弱アルカリ性・高温泉）",
+          "ph": 8.4,
+          "source_temp_c": null,
+          "is_free_flowing": true,
+          "has_chlorination": null,
+          "has_dilution": false,
+          "has_heating": false
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "9:00〜21:00（最終受付20:30、第2水曜14:00〜）",
+          "fee_jpy": 600
+        },
+        "local_rules": [
+          "現在は男女別（女湯・男湯・貸切風呂）",
+          "石鹸・シャンプー等は設置なし（持参または受付購入）",
+          "第2水曜は14:00〜（変更場合あり）"
+        ],
+        "flow": "自噴・源泉掛け流し（加温・加水なし、毎分230L湧出）",
+        "desc": "公式サイトで「カルシウム・ナトリウム－硫酸塩泉」、pH8.4、自噴・源泉掛け流し、加温・加水なし、毎分230L湧出、日帰り9:00〜21:00・大人600円を確認。現在は男女別（混浴ではない）。",
+        "highlight_summary": "公式サイトで正式名「大澤温泉 野天風呂 山の家」、泉質「カルシウム・ナトリウム－硫酸塩泉（低張性・弱アルカリ性・高温泉）」、pH8.4、自噴・源泉掛け流し、加温・加水なし、毎分230リットル湧出、日帰り9:00〜21:00・大人600円/小人300円、男女別（女湯・男湯・貸切風呂）を確認。「混浴（水着・湯あみ着可）」とする既存データは現在の公式情報と食い違う。源泉温度と消毒の有無は公式記載なし（null）。座標は松崎町観光協会掲載値を採用（既存34.7640,138.8065と約2.7km乖離）。",
+        "verification": {
+          "status": "verified",
+          "last_checked_at": "2026-12-29T19:38:28+09:00",
+          "source_urls": [
+            "https://notenburo.jp/",
+            "https://notenburo.jp/about/",
+            "https://notenburo.jp/family-bath/",
+            "https://notenburo.jp/access/",
+            "https://izumatsuzakinet.com/stores_facilities/notenburo"
+          ],
+          "evidence_quotes": [
+            "私たちの自慢は、自噴している温泉を、空気に触れさせず、加温や加水をせず、そのままの湯をお客様に楽しんでいただけることです。 (https://notenburo.jp/)",
+            "山の家の湯は、自噴・源泉掛け流しです。地下から湧出する温泉を、贅沢に掛け流しで使っています。 (https://notenburo.jp/about/)",
+            "山肌の岩盤を削り出した湯舟の底からは、時おり「ゴボッ」と大きな音を立てながら、毎分230リットルもの温泉が噴き出しています。 (https://notenburo.jp/about/)",
+            "カルシウム・ナトリウム－硫酸塩泉 (低張性・弱アルカリ性・高温泉) (https://notenburo.jp/about/)",
+            "pH値が8.4の弱アルカリ性の湯のため、とてもやさしい湯ざわりで、湯上りは肌が滑らかになります。 (https://notenburo.jp/about/)",
+            "野天風呂山の家の温泉は、すべて掛け流しです。 (https://notenburo.jp/family-bath/)",
+            "ご利用は50分間です。お気軽に受付へお申し出ください。 (https://notenburo.jp/family-bath/)",
+            "女湯・男湯と同じく、こちらにも石鹸やシャンプーなどは設置していません。 (https://notenburo.jp/family-bath/)",
+            "ドライヤーが必要な方は、ご自身でご準備ください。 (https://notenburo.jp/family-bath/)",
+            "お風呂は、女湯と男湯と貸切風呂があります。 (https://notenburo.jp/)",
+            "9:00 〜 21:00（最終受付け：20:30） (https://notenburo.jp/)",
+            "* 第2水曜日は14時から営業いたします。但し変更等もありますので事前にご確認ください。 (https://notenburo.jp/)",
+            "大人 : 600円 ( 中学生以上 ) (https://notenburo.jp/)",
+            "小人 : 300円 ( 小学生以下 ) (https://notenburo.jp/)",
+            "〒4103604 静岡県賀茂郡松崎町大澤川之本445番地の4 (https://notenburo.jp/)",
+            "定休日 毎月第二水曜日 (https://notenburo.jp/access/)",
+            "お風呂は、自噴・源泉掛け流しで女湯と男湯と貸切風呂があります。 (https://izumatsuzakinet.com/stores_facilities/notenburo)",
+            "タオル・石鹸・シャンプーなどはご持参ください。 (https://izumatsuzakinet.com/stores_facilities/notenburo)",
+            "ドライヤーの貸し出し有り。 (https://izumatsuzakinet.com/stores_facilities/notenburo)",
+            "\"coordinates\": [34.758217, 138.836078], (https://izumatsuzakinet.com/stores_facilities/notenburo)"
+          ],
+          "discrepancies": [
+            "既存データ「アルカリ性単純温泉（目安要確認）」は誤りで、公式は「カルシウム・ナトリウム－硫酸塩泉（低張性・弱アルカリ性・高温泉）」、pH8.4。",
+            "既存データ「混浴（水着・湯あみ着可）」は現在の公式情報（女湯・男湯・貸切風呂、男女別）と食い違う。過去に混浴だったとする記述はあるが、変更時期は未確認。",
+            "既存データ座標34.7640,138.8065は、松崎町観光協会掲載座標34.758217,138.836078（公式Googleマップ埋め込み中心34.7583165,138.8358017）と約2.7km乖離。",
+            "定休日の表記が公的情報間で不一致：公式access.php「定休日 毎月第二水曜日」、公式フッター「第2水曜日は14時から営業」、松崎町観光協会「定休日 年中無休・14時からの営業あり（水曜日）」。さらに危険木伐採に伴う臨時休業（2026年12月・2027年2月）あり。",
+            "ドライヤーについて公式貸切風呂ページ「ご自身でご準備ください」と松崎町観光協会「ドライヤーの貸し出し有り」が不一致。",
+            "源泉温度・消毒の有無は公式サイトに記載なし。第三者サイトが引用する平成21年8月24日付温泉分析書では泉温46.7℃・消毒なし等とされるが一次情報ではなく、公式確認は未了（null）。"
+          ]
+        }
+      },
+      {
+        "id": "izuyokogawa",
+        "name": "伊豆横川温泉 昭吉の湯",
+        "official_name": "横川温泉 昭吉の湯",
+        "city": "下田市",
+        "area": "伊豆",
+        "coordinates": {
+          "lat": 34.7092,
+          "lng": 138.8896
+        },
+        "category": "強アルカリ系",
+        "mood_tags": [
+          "源泉掛け流し",
+          "秘湯・静寂"
+        ],
+        "spring_quality": {
+          "name": "アルカリ性単純温泉",
+          "ph": 9.5,
+          "source_temp_c": 58.1,
+          "is_free_flowing": true,
+          "has_chlorination": null,
+          "has_dilution": null,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "完全予約制貸切との報道（現行料金・時間は要事前確認）",
+          "fee_jpy": null
+        },
+        "local_rules": [
+          "悪路のため車高の低い車はご遠慮ください（旧公式）",
+          "現在は完全予約制・電話のみ受付との報道（要確認）"
+        ],
+        "flow": "源泉掛け流し（旧公式／現行は予約制貸切との報道）",
+        "desc": "下田市横川の山間高台にある源泉掛け流しの施設。旧公式サイト掲載のpH9.5・泉温58.1℃。同温泉郷の千代田屋旅館とは別施設で、現在は完全予約制貸切のみとの報道がある。",
+        "highlight_summary": "下田市横川の山間高台にある源泉掛け流しの日帰り・宿泊施設。旧公式サイト掲載のpH9.5・泉温58.1℃・メタケイ酸94.2mg/kgのアルカリ性単純温泉で、現在は完全予約制貸切のみとの報道がある。同じ横川温泉郷の「千代田屋旅館」（下田市横川781、64.7℃、加水・加温・循環なしの24時間かけ流し、宿泊主体）は別施設であり、本件は昭吉の湯（横川1066-24）を代表としている。",
+        "verification": {
+          "status": "needs_recheck",
+          "last_checked_at": "2026-12-29T19:38:43+09:00",
+          "source_urls": [
+            "https://web.archive.org/web/20200218071744/http://showkitinoyu.akibare.ne.jp:80/",
+            "https://web.archive.org/web/20191206055206/http://showkitinoyu.akibare.ne.jp:80/about",
+            "https://www.shimoda-city.info/stay/1035",
+            "https://shimoda-city.note.jp/n/nbb6ba2b2c60f",
+            "https://www.tv-asahi.co.jp/hitou/backnumber/0081/",
+            "https://www.tokyo-sports.co.jp/articles/-/264171"
+          ],
+          "evidence_quotes": [
+            "自家天然温泉源泉掛け流し、昭吉温泉でつるつるまったりのんびりしてください。",
+            "■ 泉温：58.1℃ ■ pH ：9.5",
+            "ナトリウムイオン:68.3　マグネシウムイオン:0.05　カルシウムイオン:2.0　塩化物イオン:8.4　臭化物イオン:0.06 ヨウ化物イオン:0.05　硫酸イオン:32.1　炭酸水素イオン:72.2　炭酸イオン:32.5　メタケイ酸:94.2",
+            "小人300円　　　　小人400円 乳幼児100円　　　乳幼児200円 貸切風呂ご利用の場合(1時間) 大人700円　　　　大人1000円",
+            "住所 静岡県下田市横川１０６６－２４",
+            "営業時間 平日：10：00～20：00、土日：10：00～22：00 最終受付：19：00まで",
+            "車高の低い車・FR車(前輪が軽い車など)や運転に自信のない方は、徒歩又は、送迎をお勧めしております。また、スタッドレスの車は滑りやすいようです。エアコンを切り、途中は止まらず、ローで上りきるといいようです。",
+            "うちの湯は正真正銘の源泉かけ流しで、加水も加温も循環も一切していません。源泉の温度が64.7度あるのですが、それがパイプを通って湯船に来るまでに、ちょうどいい湯加減に落ち着いてくれる。",
+            "24時間入浴可能な温泉が疲れた体を癒してくれる。",
+            "昭吉の湯は、完全予約制で、電話のみ受け付けています。",
+            "入浴料（小学生以上）1,000円"
+          ],
+          "discrepancies": [
+            "「千代田屋旅館・昭吉の湯」は別施設。横川781の千代田屋旅館（64.7℃・加水/加温/循環なしの24時間かけ流し、宿泊主体）と横川1066-24の昭吉の湯（pH9.5・58.1℃、日帰り・宿泊）は源泉・所在地・営業形態が異なる。現在データの「循環・消毒・加水・加温なし」に相当する一次記述は千代田屋旅館の下田市公式noteのみで、昭吉の湯の旧公式サイトにはない。",
+            "昭吉の湯の源泉温度は旧公式58.1℃に対し、平成7年9月29日付分析書の二次転記では48.0℃、別DBでは59.6℃、pHは9.5〜9.6と食い違う。一次分析書原本は未確認。",
+            "昭吉の湯の加水・加温・循環・消毒の有無は旧公式に明記がなく、has_dilution / has_heating / has_chlorination は null とした（「加水なし・加温なし・循環なし・添加物なし」は二次DBのみ）。",
+            "現在データ座標34.7215,138.9185は、旧公式サイト埋め込みGoogleマップ中心(34.709234,138.889570)および他サイト掲載座標(34.708984,138.890045)と約2.5km食い違う。千代田屋旅館はOSM上34.718688,138.905921。",
+            "昭吉の湯の旧公式ドメイン（showkitinoyu.akibare.ne.jp / shokichinoyu.com）は現存せず、2020年アーカイブが最終。現在の完全予約制・料金は報道ベースで要事前確認。",
+            "温泉水持ち帰り単価は旧公式2019年「200ℓ100円・1ℓ30円」と2023年報道「1ℓ50円」で異なる。"
+          ]
+        }
+      },
+      {
+        "id": "okawa-isonoyu",
+        "name": "大川温泉 磯の湯",
+        "official_name": "大川露天風呂磯の湯",
+        "city": "賀茂郡東伊豆町",
+        "area": "伊豆",
+        "coordinates": {
+          "lat": 34.8406,
+          "lng": 139.0768
+        },
+        "category": "塩化物泉・高温系",
+        "mood_tags": [
+          "硫黄・にごり湯",
+          "海沿い・開放感",
+          "源泉掛け流し"
+        ],
+        "spring_quality": {
+          "name": "ナトリウム・カルシウム-塩化物・硫酸塩温泉（低張性・中性・高温泉）",
+          "ph": 7.13,
+          "source_temp_c": 73.3,
+          "is_free_flowing": true,
+          "has_chlorination": null,
+          "has_dilution": null,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": true,
+          "hours_note": "11:00〜18:00、火曜日及び荒天時休業",
+          "fee_jpy": 500
+        },
+        "local_rules": [
+          "火曜日及び荒天時休業（東伊豆町公式）"
+        ],
+        "flow": "",
+        "desc": "東伊豆町大川の波打ち際にある日帰り専用の共同露天風呂。源泉「銀水（大川21号）」は73.3℃のナトリウム・カルシウム-塩化物・硫酸塩温泉で、鉄分を含み空気に触れると褐色に濁る。",
+        "highlight_summary": "東伊豆町大川の波打ち際にある日帰り専用の共同露天風呂。源泉「銀水（大川21号）」は73.3℃のナトリウム・カルシウム-塩化物・硫酸塩温泉で、鉄分を含み空気に触れると褐色に濁る。町公式で11～18時・500円・火曜および荒天休業を確認し、泉質・泉温は同一源泉を引く「いさり火」公式と一致した。",
+        "verification": {
+          "status": "verified",
+          "last_checked_at": "2026-12-29T19:38:43+09:00",
+          "source_urls": [
+            "https://www.town.higashiizu.lg.jp/soshiki/kanko_sangyoka/1/2/5/771.html",
+            "https://www.isaribi.co.jp/spa/index.html",
+            "https://onsen2ikou.com/shizuoka-okawa/",
+            "https://yuumies.jp/onsens/1caoGdW4EFug9JIXCZakde",
+            "https://www.onsen-seibun-db.com/onsen/O03196",
+            "https://www.openstreetmap.org/node/7802253728"
+          ],
+          "evidence_quotes": [
+            "波打ち際の開放感バツグンの露天風呂です。",
+            "男女別になっている浴室からは、視界いっぱいの海を一望することができます。",
+            "所在地 東伊豆町大川 営業時間 11時～18時 定休日 火曜日 及び 荒天時休業 利用料金 500円",
+            "いさり火は73.3度と温度に恵まれて沸かし直しの必要がなく、たっぷりのお湯を使っていただけます。",
+            "鉄分を多く含んでおり、やわらかい肌触りで温かさが持続し、湯あたりしにくいとご好評をいただいております。",
+            "泉質はナトリウム・カルシウム-塩化物・硫酸塩温泉(低張性、中性、高温泉)。",
+            "非加温加水非循環濾過の掛け流し利用で、添加剤や消毒なしです",
+            "H21年の温泉分析書：7.13",
+            "加水 あり 加温 なし 循環 なし 添加物 なし 大川21号 泉質 ナトリウム・カルシウム-塩化物・硫酸塩泉 湧出温度 73.3℃ pH 値 7.13",
+            "銀水湯 Na・Ca-Cl・SO4泉採水 1969年 泉温 60.00℃ pH 8.20 溶存物質計 2490.000 mg/kg 湧出量 151.00 位置 34.840938, 139.074574出典: 産総研 地質調査総合センター 地熱情報データベース(R:静岡県資料)"
+          ],
+          "discrepancies": [
+            "東伊豆町公式ページには泉質・pH・源泉温度・掛け流し／消毒の記載なし。泉質と73.3℃は同一源泉「銀水（大川21号）」を引く宿「いさり火」公式で照合したが、磯の湯自体の温泉分析書原本（施設掲示）は未取得。",
+            "pH 7.13・成分総計2.872g/kgは平成21年11月27日付温泉分析書の二次転記。平成17年4月14日付分析書では「ナトリウム・カルシウム-炭酸水素塩温泉（低張性弱アルカリ性高温泉）」・泉温71.1℃・pH8.2、産総研1969年採水（銀水湯）では60.0℃・pH8.2と異なる。",
+            "加水あり・循環なし・消毒なしは二次情報の複数一致だが、町公式・いさり火公式に磯の湯の直接記載がないため has_dilution / has_chlorination / has_heating は null とした。",
+            "8月の営業時間12:00〜19:00、小学生250円、赤ランプ点灯で営業は二次情報のみで、町公式（11時～18時・500円）とは不同。",
+            "現在データ座標34.8485,139.0695はOSM「大川観光協会 磯の湯(露天風呂)」34.840582,139.076785および産総研銀水湯湧出地34.840938,139.074574と約1km食い違う。",
+            "旧「大川温泉観光協会」サイト ookawa-onsen.com はドメイン有効期限切れで閲覧不可。"
+          ]
+        }
+      },
+      {
+        "id": "shirada-onsen",
+        "name": "白田温泉（代表施設：温泉民宿 宮田荘）",
+        "official_name": "梅のお宿 温泉民宿 宮田荘",
+        "city": "賀茂郡東伊豆町",
+        "area": "伊豆",
+        "coordinates": {
+          "lat": 34.8012,
+          "lng": 139.0604
+        },
+        "category": "塩化物泉・高温系",
+        "mood_tags": [
+          "源泉掛け流し",
+          "海沿い・開放感"
+        ],
+        "spring_quality": {
+          "name": "ナトリウム・カルシウム-塩化物・硫酸塩泉",
+          "ph": null,
+          "source_temp_c": null,
+          "is_free_flowing": true,
+          "has_chlorination": null,
+          "has_dilution": true,
+          "has_heating": null
+        },
+        "day_use": {
+          "available": null,
+          "hours_note": "宮田荘に日帰り案内なし（地域内で森の風が日帰り可）",
+          "fee_jpy": null
+        },
+        "local_rules": [
+          "宮田荘の入浴時間 15:00〜23:00 / 6:00〜9:00",
+          "地域内に町の共同浴場はなし"
+        ],
+        "flow": "100℃近い湯を適温まで加水してかけ流し（宮田荘公式）",
+        "desc": "白田温泉は東伊豆町白田川沿いに複数の宿・源泉が点在する地域名で、町の共同浴場はない。代表施設「宮田荘」の源泉「白田23号」は毎分120L・100℃近い湯を加水してかけ流し。",
+        "highlight_summary": "白田温泉は東伊豆町白田川沿いに複数の宿・源泉が点在する地域名で、町の共同浴場はない。本件の代表施設は「梅のお宿 温泉民宿 宮田荘」（東伊豆町白田188-1）と特定した: 源泉名「東伊豆町 白田温泉 白田23号」、ナトリウム・カルシウム-塩化物・硫酸塩泉、毎分120リットル・100℃近い湯を適温まで加水してかけ流し。地域全体の記述（日本温泉協会の「塩化物泉」、源泉8本で泉温27〜99.5℃・pH6.1〜8.2、大観荘「源泉が100度のため加水する場合があります」、森の風の日帰り10〜17時・800円）とは区別して扱うこと。",
+        "verification": {
+          "status": "needs_recheck",
+          "last_checked_at": "2026-12-29T19:38:43+09:00",
+          "source_urls": [
+            "https://miyatasou.com/room/tennenonsen.html",
+            "https://www.miyatasou.com/spa.html",
+            "https://miyatasou.com/shirataonnsenn.html",
+            "https://miyatasou.com/access.html",
+            "https://taikanso.jp/onsen/",
+            "https://morinokaze-forest.com/onsen.php",
+            "https://www.spa.or.jp/search_p/detail_p/?F_ID=220050",
+            "https://www.onsen-seibun-db.com/onsen/O03199",
+            "https://msearch.gsi.go.jp/address-search/AddressSearch?q=静岡県賀茂郡東伊豆町白田188-1"
+          ],
+          "evidence_quotes": [
+            "当荘は湯量豊富な天然温泉かけ流しの宿です。 数キロ先に温泉櫓があり、毎分120リットルの湯量豊富な温泉が湧き上がり、当荘まではパイプを通じ100℃近いお湯が浴槽滝口へときています。 適正な温度とする為に幾らかの加水をしておりますが、適温になり次第温泉のみを出し、かけ流し温泉として 使用しております。",
+            "源泉名 東伊豆町 白田温泉 白田23号 泉質 ナトリウム・カルシウム-塩化物・硫酸塩泉",
+            "泉質 ナトリウム・カルシウム・塩化物・硫黄塩温泉",
+            "PM23:00以降は清掃作業となりますので、入浴時間は必ずお守りください！",
+            "尚、地元住民は（しらだおんせん）とは言わず、（しらたおんせん）と言っています。",
+            "・源泉：白田温泉（源泉が100度のため、加水する場合があります）",
+            "・泉質：ナトリウム・カルシウム・塩化物・硫酸塩温泉",
+            "大観荘の4つの貸切風呂は 空いていれば無料で何度もご利用いただけます。",
+            "入浴料 800円（入湯税300円込）",
+            "夏休み・年末年始は、日帰り入浴をお休みします",
+            "白田温泉の泉質・成分 静岡県賀茂郡東伊豆町 産総研の公開値をもとに、源泉ごとの泉質・pH・泉温・溶存成分を採水年・出典付きで掲載しています。 数値の評価や効能の判断はしていません。 記録された泉質 Na-Cl・SO4泉 / Na・Ca-Cl・SO4泉 / Ca・Na-SO4・Cl泉 / 単純温泉"
+          ],
+          "discrepancies": [
+            "白田温泉は地域名であり単一施設ではない。町の共同浴場はなく、宿ごとに源泉・泉質・日帰り対応が異なる（宮田荘=白田23号、大観荘=白田温泉・100度、森の風=自家源泉・塩化物泉・日帰り可）。代表施設として宮田荘を選定し、地域全体の記述と分離した。",
+            "宮田荘公式サイト内で泉質表記が食い違う: /room/tennenonsen.html は「ナトリウム・カルシウム-塩化物・硫酸塩泉」、/spa.html は「ナトリウム・カルシウム・塩化物・硫黄塩温泉」。",
+            "宮田荘の源泉名は公式「白田23号」だが、施設掲示分析書を転記した二次情報では「白田13号」・泉温98.2℃・pH8.2としており食い違う（一次分析書未取得）。",
+            "宮田荘公式にはpH・正確な源泉温度・消毒の有無・加温の有無・日帰り入浴の記載なし（「100℃近い」「幾らかの加水」のみ）。したがって ph / source_temp_c / has_chlorination / has_heating / day_use.available / day_use.fee_jpy は null とした。",
+            "現在データ座標34.7890,139.0750は国土地理院の白田188番地(34.801174,139.060394)・片瀬白田駅(34.802186,139.061181)・産総研白田温泉源泉位置(34.8047,139.0576)と約1.9km食い違う。",
+            "森の風の日帰り情報は公式「10:00～17:00・800円（入湯税300円込）」に対し、スルガ銀行の2024年7月取材では「9：00～20：00・お風呂のみ600円」と食い違う（公式を優先）。",
+            "旧「白田温泉」公式サイト shirada.com は到達不能。"
+          ]
+        }
+      }
+    ];
+
+    const ONSEN_DATA = [];
+
+    function setOnsenData(rawList, sourceLabel) {
+      const normalized = asArray(rawList)
+        .map((raw, i) => normalizeOnsenRecord(raw, i))
+        .filter(Boolean);
+      if (normalized.length === 0) {
+        console.warn('[onsen] 有効なレコードが0件のため、現在のデータを維持します');
+        return false;
+      }
+      const seen = new Set();
+      const unique = normalized.filter(item => {
+        if (seen.has(item.id)) {
+          console.warn(`[onsen] 重複idをスキップ: ${item.id}`);
+          return false;
+        }
+        seen.add(item.id);
+        return true;
+      });
+      ONSEN_DATA.length = 0;
+      ONSEN_DATA.push(...unique);
+      updateDataStatusBadge(sourceLabel);
+      return true;
+    }
+
+    function updateDataStatusBadge(sourceLabel) {
+      const counts = { verified: 0, needs_recheck: 0, unverified: 0 };
+      ONSEN_DATA.forEach(item => { counts[item.verification.status]++; });
+      let meta;
+      let text;
+      if (counts.verified === ONSEN_DATA.length) {
+        meta = VERIFICATION_META.verified;
+        text = `全${ONSEN_DATA.length}件 公式出典照合済`;
+      } else if (counts.verified > 0) {
+        meta = VERIFICATION_META.needs_recheck;
+        text = `照合済 ${counts.verified} / 要確認 ${counts.needs_recheck + counts.unverified} 件`;
+      } else {
+        meta = VERIFICATION_META.unverified;
+        text = `全${ONSEN_DATA.length}件 要事前確認${sourceLabel ? '（内蔵データ）' : ''}`;
+      }
+      dataStatusBadge.className = `inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-medium mb-1.5 ${meta.badge}`;
+      dataStatusDot.className = `w-1.5 h-1.5 rounded-full ${meta.dot}`;
+      dataStatusText.textContent = text;
+      dataStatusBadge.title = `データ源: ${sourceLabel || '内蔵データ'}`;
+    }
+
+    const AGENT_JSON_SCHEMA = {
+      schema_version: '1.1.0',
+      description: '静岡・選んだ9湯マップ 自動巡回・構造化データスキーマ（データの正本は本ページ内蔵の配列）',
+      root_type: 'array',
+      required_fields: ['id', 'name', 'city', 'area', 'coordinates.lat', 'coordinates.lng'],
+      field_notes: {
+        area: '西部 | 中部 | 伊豆',
+        category: '硫黄・冷鉱泉系 | 強アルカリ系 | 鉄分にごり湯系 | 塩化物泉・高温系 | 硫酸塩泉系（未指定時は泉質名から推定）',
+        'verification.status': 'verified | needs_recheck | unverified',
+        'spring_quality': '構造化泉質。画面表示は name / ph / source_temp_c / is_free_flowing / has_chlorination / has_dilution / has_heating から生成',
+        'day_use': '構造化日帰り情報。available / hours_note / fee_jpy から表示を生成'
+      },
+      record_example: {
+        id: 'hirayama-ryusenso',
+        name: '平山温泉 龍泉荘「御殿乳母の湯」',
+        area: '中部',
+        city: '静岡市葵区',
+        coordinates: { lat: 35.0355, lng: 138.4310 },
+        category: '硫黄・冷鉱泉系',
+        spring_quality: {
+          name: '単純硫黄冷鉱泉',
+          ph: null,
+          source_temp_c: null,
+          is_free_flowing: null,
+          has_chlorination: null,
+          has_dilution: null,
+          has_heating: null
+        },
+        mood_tags: ['ぬる湯で長湯', '硫黄・にごり湯', '秘湯・静寂'],
+        day_use: {
+          available: null,
+          hours_note: '要事前確認',
+          fee_jpy: null
+        },
+        local_rules: ['石鹸・シャンプー使用禁止'],
+        flow: '源泉から隣の湯船へ段階的に温度が下がる構造',
+        highlight_summary: '40℃→39℃→38℃と段階的に温度が下がる湯船構造...',
+        verification: {
+          status: 'needs_recheck',
+          last_checked_at: '2026-12-29T19:00:00+09:00',
+          source_urls: ['https://example.com/official-page'],
+          evidence_quotes: [],
+          discrepancies: []
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. Application State
+    // =========================================================================
+    const state = {
+      area: 'すべて',
+      selectedTags: new Set(),
+      tagMatchMode: 'all',
+      searchQuery: '',
+      selectedId: null,
+      activeDetailId: null
+    };
+
+    // =========================================================================
+    // 3. Map Initialization (Leaflet + CartoDB Positron)
+    // =========================================================================
+    const map = L.map('map', {
+      zoomControl: true,
+      scrollWheelZoom: true,
+      fadeAnimation: false
+    }).setView([34.98, 138.45], 9);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const markerMap = new Map();
+
+    // =========================================================================
+    // 4. DOM References
+    // =========================================================================
+    const moodChipsEl = document.getElementById('moodChips');
+    const onsenListEl = document.getElementById('onsenList');
+    const resultCountEl = document.getElementById('resultCount');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const tagModeToggle = document.getElementById('tagModeToggle');
+    const areaTabsEl = document.getElementById('areaTabs');
+    const fitBoundsBtn = document.getElementById('fitBoundsBtn');
+
+    // Header / status refs
+    const dataStatusBadge = document.getElementById('dataStatusBadge');
+    const dataStatusDot = document.getElementById('dataStatusDot');
+    const dataStatusText = document.getElementById('dataStatusText');
+
+    // Detail Modal refs
+    const detailModal = document.getElementById('detailModal');
+    const closeDetailBtn = document.getElementById('closeDetailBtn');
+    const detailAccentBar = document.getElementById('detailAccentBar');
+    const detailAreaBadge = document.getElementById('detailAreaBadge');
+    const detailCategoryBadge = document.getElementById('detailCategoryBadge');
+    const detailName = document.getElementById('detailName');
+    const detailCity = document.getElementById('detailCity');
+    const detailTags = document.getElementById('detailTags');
+    const detailNoteBox = document.getElementById('detailNoteBox');
+    const detailNoteText = document.getElementById('detailNoteText');
+    const detailDesc = document.getElementById('detailDesc');
+    const detailSpringSpec = document.getElementById('detailSpringSpec');
+    const detailDayUse = document.getElementById('detailDayUse');
+    const detailFlow = document.getElementById('detailFlow');
+    const detailVerification = document.getElementById('detailVerification');
+    const detailSources = document.getElementById('detailSources');
+    const detailDiscrepanciesBox = document.getElementById('detailDiscrepanciesBox');
+    const detailDiscrepanciesList = document.getElementById('detailDiscrepanciesList');
+    const focusMapBtn = document.getElementById('focusMapBtn');
+    const detailMapLink = document.getElementById('detailMapLink');
+
+    // Schema Modal refs
+    const schemaModal = document.getElementById('schemaModal');
+    const openSchemaBtn = document.getElementById('openSchemaBtn');
+    const closeSchemaBtn = document.getElementById('closeSchemaBtn');
+    const schemaCode = document.getElementById('schemaCode');
+    const copySchemaBtn = document.getElementById('copySchemaBtn');
+    const copyStatus = document.getElementById('copyStatus');
+
+    // =========================================================================
+    // 5. Render Functions
+    // =========================================================================
+    function renderMoodChips() {
+      moodChipsEl.innerHTML = '';
+      MOOD_TAGS.forEach(tag => {
+        const isActive = state.selectedTags.has(tag);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = tag;
+        btn.className = isActive
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-ink text-white border border-ink transition shadow-sm'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-surface text-muted border border-line hover:border-ink/40 hover:text-ink transition';
+        btn.addEventListener('click', () => {
+          if (state.selectedTags.has(tag)) {
+            state.selectedTags.delete(tag);
+          } else {
+            state.selectedTags.add(tag);
+          }
+          renderMoodChips();
+          updateView();
+        });
+        moodChipsEl.appendChild(btn);
+      });
+    }
+
+    function getFilteredData() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return ONSEN_DATA.filter(item => {
+        const matchArea = state.area === 'すべて' || item.area === state.area;
+        const selected = Array.from(state.selectedTags);
+        const matchTags = selected.length === 0 ||
+          (state.tagMatchMode === 'all'
+            ? selected.every(t => item.tags.includes(t))
+            : selected.some(t => item.tags.includes(t)));
+        const haystack = [
+          item.name, item.city, item.category, item.desc,
+          item.springSpec, item.dayUse, item.flow, item.note,
+          ...item.tags, ...item.localRules
+        ].join(' ').toLowerCase();
+        const matchQuery = !q || haystack.includes(q);
+        return matchArea && matchTags && matchQuery;
+      });
+    }
+
+    function createMarkerIcon(category, isActive, status) {
+      const color = CATEGORY_COLORS[category] || '#4A6B6E';
+      const html = status === 'unverified'
+        ? `<div style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;"><div class="onsen-pin-unverified">?</div></div>`
+        : `<div class="onsen-pin" style="background-color:${color};"><div class="onsen-pin-inner"></div></div>`;
+      return L.divIcon({
+        className: `onsen-marker-wrapper ${isActive ? 'active' : ''}`,
+        html,
+        iconSize: [30, 30],
+        iconAnchor: [15, 30]
+      });
+    }
+
+    function renderMarkers(items) {
+      markersLayer.clearLayers();
+      markerMap.clear();
+
+      items.forEach(item => {
+        const marker = L.marker([item.lat, item.lng], {
+          icon: createMarkerIcon(item.category, item.id === state.selectedId, item.verification.status)
+        });
+
+        marker.bindTooltip(
+          `<span style="font-weight:600;">${escapeHtml(item.name)}</span>`,
+          { direction: 'top', offset: [0, -26], className: 'onsen-tooltip' }
+        );
+
+        marker.on('click', () => {
+          selectOnsen(item.id, { pan: false, openModal: true });
+        });
+
+        marker.addTo(markersLayer);
+        markerMap.set(item.id, marker);
+      });
+    }
+
+    function renderList(items) {
+      resultCountEl.textContent = items.length;
+      onsenListEl.innerHTML = '';
+
+      if (items.length === 0) {
+        onsenListEl.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <p class="text-sm font-medium text-ink">条件に合う温泉が見つかりませんでした</p>
+            <p class="text-xs text-muted mt-1">エリアやこだわり条件を少し緩めてお試しください。</p>
+            <button id="emptyResetBtn" type="button" class="mt-3 px-3 py-1.5 rounded-lg border border-line bg-surface hover:bg-paper text-xs font-medium text-ink transition shadow-sm">絞り込みを解除</button>
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach(item => {
+        const color = CATEGORY_COLORS[item.category] || '#4A6B6E';
+        const isSelected = item.id === state.selectedId;
+        const verMeta = VERIFICATION_META[item.verification.status];
+        const card = document.createElement('article');
+        card.id = `card-${item.id}`;
+        card.className = `onsen-card ${isSelected ? 'selected' : ''} bg-surface border border-line rounded-2xl p-4 cursor-pointer hover:border-ink/40 transition shadow-sm`;
+
+        const noteBadge = item.note
+          ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-medium">※${escapeHtml(item.note)}</span>`
+          : '';
+
+        const tagHtml = item.tags.map(t =>
+          `<span class="px-2 py-0.5 rounded-md bg-paper text-muted text-[10px] font-medium">${escapeHtml(t)}</span>`
+        ).join('');
+
+        // すべての外部由来文字列は escapeHtml 済み、色は固定パレット由来
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-1.5 text-[11px] text-muted font-medium">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color};"></span>
+              <span>${escapeHtml(item.area)}</span>
+              <span>·</span>
+              <span>${escapeHtml(item.city)}</span>
+              <span class="inline-flex items-center gap-1 ml-0.5" title="${escapeHtml(verMeta.label)}">
+                <span class="w-1.5 h-1.5 rounded-full ${verMeta.dot}"></span>
+                <span class="text-[10px] font-normal">${escapeHtml(verMeta.label)}</span>
+              </span>
+            </div>
+            <span class="text-[10px] font-medium px-2 py-0.5 rounded-full text-white shrink-0" style="background-color:${color};">
+              ${escapeHtml(item.category)}
+            </span>
+          </div>
+          <h3 class="font-serif text-[15px] font-bold text-ink mt-1.5 leading-snug">${escapeHtml(item.name)}</h3>
+          <p class="text-xs text-muted mt-1.5 leading-relaxed line-clamp-2">${escapeHtml(item.desc)}</p>
+          <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+            ${tagHtml}
+            ${noteBadge}
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          selectOnsen(item.id, { pan: true, openModal: true });
+        });
+
+        onsenListEl.appendChild(card);
+      });
+    }
+
+    function updateView(fitMap = false) {
+      const hasFilters = state.area !== 'すべて' || state.selectedTags.size > 0 || state.searchQuery.trim() !== '';
+      resetFiltersBtn.classList.toggle('hidden', !hasFilters);
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.trim() === '');
+
+      const filtered = getFilteredData();
+      renderList(filtered);
+      renderMarkers(filtered);
+
+      if (fitMap && filtered.length > 0) {
+        const bounds = L.latLngBounds(filtered.map(i => [i.lat, i.lng]));
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 12 });
+      }
+    }
+
+    // =========================================================================
+    // 6. Interaction & Modal Handlers
+    // =========================================================================
+    function selectOnsen(id, { pan = true, openModal = true } = {}) {
+      const item = ONSEN_DATA.find(o => o.id === id);
+      if (!item) return;
+
+      state.selectedId = id;
+
+      // Update card active styles & scroll into view
+      document.querySelectorAll('.onsen-card').forEach(el => el.classList.remove('selected'));
+      const cardEl = document.getElementById(`card-${id}`);
+      if (cardEl) {
+        cardEl.classList.add('selected');
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      // Refresh marker active styling
+      const filtered = getFilteredData();
+      renderMarkers(filtered);
+
+      const marker = markerMap.get(id);
+      if (pan) {
+        map.setView([item.lat, item.lng], Math.max(map.getZoom(), 11), { animate: false });
+      }
+
+      if (openModal) {
+        openDetailModal(item);
+      }
+    }
+
+    function openDetailModal(item) {
+      state.activeDetailId = item.id;
+      const color = CATEGORY_COLORS[item.category] || '#4A6B6E';
+      const verMeta = VERIFICATION_META[item.verification.status];
+      detailAccentBar.style.backgroundColor = color;
+      detailAreaBadge.textContent = item.area;
+      detailCategoryBadge.textContent = item.category;
+      detailCategoryBadge.style.backgroundColor = color;
+      detailName.textContent = item.name;
+      detailCity.textContent = `静岡県 ${item.city}`;
+      detailDesc.textContent = item.desc;
+      detailSpringSpec.textContent = item.springSpec;
+      detailDayUse.textContent = item.dayUse;
+      detailFlow.textContent = item.flow;
+      detailMapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.name + ' ' + item.city)}`;
+
+      detailTags.innerHTML = '';
+      item.tags.forEach(t => {
+        const chip = document.createElement('span');
+        chip.className = 'px-2.5 py-1 rounded-full bg-paper border border-line text-[11px] font-medium text-ink';
+        chip.textContent = t;
+        detailTags.appendChild(chip);
+      });
+
+      if (item.note) {
+        detailNoteText.textContent = item.note;
+        detailNoteBox.classList.remove('hidden');
+      } else {
+        detailNoteBox.classList.add('hidden');
+      }
+
+      const checkedAt = item.verification.last_checked_at
+        ? `（${item.verification.last_checked_at.slice(0, 10)} 照合）`
+        : '';
+      detailVerification.innerHTML = '';
+      const dot = document.createElement('span');
+      dot.className = `w-1.5 h-1.5 rounded-full ${verMeta.dot}`;
+      const label = document.createElement('span');
+      label.className = `font-medium ${verMeta.statusText}`;
+      label.textContent = `最終確認ステータス：${verMeta.label}${checkedAt}`;
+      detailVerification.append(dot, label);
+
+      detailSources.innerHTML = '';
+      item.verification.source_urls.forEach((url, idx) => {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'text-ink hover:underline';
+        a.textContent = `出典${idx + 1} ↗`;
+        detailSources.appendChild(a);
+      });
+
+      const discrepancies = item.verification.discrepancies;
+      if (discrepancies.length > 0) {
+        detailDiscrepanciesBox.querySelector('summary').textContent =
+          `検証メモ・公式間の食い違い（${discrepancies.length}件）`;
+        detailDiscrepanciesList.innerHTML = '';
+        discrepancies.forEach(text => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          detailDiscrepanciesList.appendChild(li);
+        });
+        detailDiscrepanciesBox.classList.remove('hidden');
+      } else {
+        detailDiscrepanciesBox.classList.add('hidden');
+      }
+
+      detailModal.classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      detailModal.classList.add('hidden');
+    }
+
+    function fitAllShizuoka() {
+      const filtered = getFilteredData();
+      const target = filtered.length > 0 ? filtered : ONSEN_DATA;
+      const bounds = L.latLngBounds(target.map(i => [i.lat, i.lng]));
+      map.fitBounds(bounds, { padding: [55, 55], maxZoom: 11 });
+    }
+
+    // Event Listeners
+    areaTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.area-tab');
+      if (!btn) return;
+      state.area = btn.dataset.area;
+      areaTabsEl.querySelectorAll('.area-tab').forEach(b => {
+        b.className = b === btn
+          ? 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm'
+          : 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink';
+      });
+      updateView(true);
+    });
+
+    searchInputEl.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      updateView(false);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      updateView(true);
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      state.area = 'すべて';
+      state.selectedTags.clear();
+      state.tagMatchMode = 'all';
+      tagModeToggle.textContent = 'すべて一致';
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      areaTabsEl.querySelectorAll('.area-tab').forEach(b => {
+        b.className = b.dataset.area === 'すべて'
+          ? 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition bg-ink text-white shadow-sm'
+          : 'area-tab flex-1 py-1.5 text-xs font-medium rounded-lg transition text-muted hover:text-ink';
+      });
+      renderMoodChips();
+      updateView(true);
+    });
+
+    tagModeToggle.addEventListener('click', () => {
+      state.tagMatchMode = state.tagMatchMode === 'all' ? 'any' : 'all';
+      tagModeToggle.textContent = state.tagMatchMode === 'all' ? 'すべて一致' : 'いずれか一致';
+      tagModeToggle.title = state.tagMatchMode === 'all'
+        ? '選択した条件をすべて満たす温泉を表示（クリックで切替）'
+        : '選択した条件のいずれかを満たす温泉を表示（クリックで切替）';
+      updateView(false);
+    });
+
+    onsenListEl.addEventListener('click', (e) => {
+      if (e.target.closest('#emptyResetBtn')) resetFiltersBtn.click();
+    });
+
+    focusMapBtn.addEventListener('click', () => {
+      const item = ONSEN_DATA.find(o => o.id === state.activeDetailId);
+      closeDetailModal();
+      if (!item) return;
+      selectOnsen(item.id, { pan: false, openModal: false });
+      map.setView([item.lat, item.lng], 13, { animate: false });
+    });
+
+    fitBoundsBtn.addEventListener('click', fitAllShizuoka);
+
+    closeDetailBtn.addEventListener('click', closeDetailModal);
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeDetailModal();
+    });
+
+    // Schema modal handlers
+    schemaCode.textContent = JSON.stringify(AGENT_JSON_SCHEMA, null, 2);
+
+    openSchemaBtn.addEventListener('click', () => {
+      schemaModal.classList.remove('hidden');
+    });
+    closeSchemaBtn.addEventListener('click', () => {
+      schemaModal.classList.add('hidden');
+    });
+    schemaModal.addEventListener('click', (e) => {
+      if (e.target === schemaModal) schemaModal.classList.add('hidden');
+    });
+
+    copySchemaBtn.addEventListener('click', async () => {
+      const text = schemaCode.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textarea);
+        }
+        copyStatus.classList.remove('opacity-0');
+        setTimeout(() => copyStatus.classList.add('opacity-0'), 2200);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+    });
+
+    // ESC key closes modals
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailModal();
+        schemaModal.classList.add('hidden');
+      }
+    });
+
+    // Initial Render
+    function loadOnsenData() {
+      setOnsenData(EMBEDDED_ONSEN_DATA, '内蔵データ');
+      renderMoodChips();
+      updateView(true);
+      requestAnimationFrame(() => map.invalidateSize());
+    }
+
+    loadOnsenData();
+
+    // Ensure Leaflet properly calculates size after layout
+    window.addEventListener('resize', () => {
+      map.invalidateSize();
+    });
+  </script>
+</body>
+</html>
