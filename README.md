@@ -6,7 +6,7 @@
 
 **1990年代の個人ホームページ文化 × 公開オープンデータ分析**
 
-[公開サイト](https://s-toshio-lab.github.io/secret-base/) · [まちの入口](https://s-toshio-lab.github.io/secret-base/towns.html) · [全ページ検索](https://s-toshio-lab.github.io/secret-base/search.html) · [テーマ17の作り方](theme17-method/) · [データ置き場](https://s-toshio-lab.github.io/secret-base/data.html)
+[公開サイト](https://s-toshio-lab.github.io/secret-base/) · [まちの入口](https://s-toshio-lab.github.io/secret-base/towns.html) · [全ページ検索](https://s-toshio-lab.github.io/secret-base/search.html) · [テーマ17の作り方](theme17-method/) · [スクリプト](scripts/) · [データ置き場](https://s-toshio-lab.github.io/secret-base/data.html)
 
 [English](README.en.md) · [繁體中文](README.zh-Hant.md)
 
@@ -25,7 +25,7 @@
 - 街のデータを見る: [まちの入口](https://s-toshio-lab.github.io/secret-base/towns.html)から市を選んでください（つくば・秩父・沼津・浜松の17テーマもここから行けます）
 - 言葉で探す: [全ページ検索](https://s-toshio-lab.github.io/secret-base/search.html)（421ページの題名と見出しから探せます。本文は対象外です）
 - 温泉を見る: [静岡・選んだ9湯マップ](shizuoka-onsen/)、[静岡・温泉40件マップ](shizuoka-onsen-40/)、[温泉40選 水彩一覧](shizuoka-onsen-list/)
-- 作り方を知る: [テーマ17の作り方](theme17-method/)（流れとスクリプト）
+- 作り方を知る: [テーマ17の作り方](theme17-method/)（流れとスクリプト）、[空き家・地域ストックの品質ゲート](akiya-method/)、[スクリプト置き場](scripts/)（リンク点検・温泉データの照合と変換）
 
 ## できること・できないこと
 
@@ -55,6 +55,8 @@
 | shizuoka-onsen-list/ | 静岡県の温泉地・日帰り温泉40選 水彩一覧 |
 | search.html | 全ページ検索（索引421件、2027年1月1日時点） |
 | theme17-method/ | テーマ17の作り方（流れとスクリプト） |
+| akiya-method/ | 空き家・地域ストックの品質ゲート（実際に使ったスクリプト） |
+| scripts/ | リンク点検・温泉データ照合などのスクリプト置き場 |
 | links.html | サイト内リンク集 |
 | method.html / sources.html | 分析手法・出典 |
 
@@ -156,7 +158,8 @@ flowchart LR
 2. 入口へリンクを足すか決める。確認する場所は、トップ（index.html）、まちの入口（towns.html）、リンク集（links.html）、データ置き場（data.html）、このREADMEのページ一覧です。置く場所はページの性格で決め、全部へ機械的に足しません
 3. 全ページ検索の索引を作り直す。索引は各ページの題名と見出しから作り、search.html に埋め込みます。作り直しには [theme17-method/scripts/build_search_index.py](theme17-method/scripts/build_search_index.py) を使います。終わったら、search.html の件数表示とこのREADMEの索引件数・最終更新日を合わせます
 4. 公開前にスキャンする。[theme17-method/scripts/check_publish.py](theme17-method/scripts/check_publish.py) で、個人情報、キー、トークン、パスワード、ローカルパスが混ざっていないか走査します。1件でも疑わしければ公開を止めて、中身を確かめてから進めます
-5. 公開したら、実ページを開いてリンクの向き（入口からページへ、ページから入口へ）と表示を確認します
+5. リンクを点検する。[scripts/check_links.py](scripts/check_links.py) で、内部リンクの行き先と全ページ検索の索引が実ファイルと合っているか確かめます。温泉40件データを変えたときは [scripts/onsen_data.py](scripts/onsen_data.py) でJSONと埋め込みの照合もします
+6. 公開したら、実ページを開いてリンクの向き（入口からページへ、ページから入口へ）と表示を確認します
 
 最終更新：2027年1月1日
 
