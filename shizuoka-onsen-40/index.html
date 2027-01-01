@@ -29,7 +29,10 @@
   @media (min-width: 768px) {
     #filterPanel { display: block !important; }
   }
+  .onsen-list-link { margin: 8px 0 0; font-size: 14px; pointer-events: auto; }
   @media (max-width: 767px) {
+    .onsen-list-link { margin-top: 52px; }
+    .onsen-list-link a { display: inline-block; background: rgba(255,255,255,.95); border: 1px solid #e2e8f0; border-radius: 9999px; padding: 6px 12px; box-shadow: 0 4px 14px rgba(15,23,42,.12); }
     #filterPanel {
       display: none;
       position: fixed;
@@ -93,7 +96,7 @@
         <div id="mobileDataSource" class="mt-1 text-slate-500"></div>
       </div>
     </div>
-  <p style="margin:8px 0 0;font-size:14px;"><a href="../shizuoka-onsen-list/" style="color:#2563eb;text-decoration:underline;">一覧で見る（水彩一覧版）</a></p>
+  <p class="onsen-list-link"><a href="../shizuoka-onsen-list/" style="color:#2563eb;text-decoration:underline;">一覧で見る（水彩一覧版）</a></p>
     </header>
 
   <button type="button" id="mobileFilterToggle" class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[600] min-h-[48px] px-5 rounded-full bg-slate-900 text-white text-sm font-semibold shadow-lg flex items-center justify-center gap-2" aria-expanded="false" aria-controls="filterPanel">
